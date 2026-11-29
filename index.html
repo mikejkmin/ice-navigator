@@ -392,7 +392,7 @@ h2.sec:first-child{margin-top:0}
 .tile .s{display:block;font-size:.75rem;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mbar{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;margin:4px 0 6px}
 .mbar i{display:block;height:100%;min-width:0}
-.mk1{background:var(--accent)}.mk2{background:var(--hl-a);background:color-mix(in srgb,var(--accent) 40%,var(--screen))}.mk3{background:var(--rule-2)}
+.mk1{background:var(--accent)}.mk5{background:color-mix(in srgb,var(--accent) 70%,var(--screen))}.mk4{background:var(--warn)}.mk2{background:var(--hl-a);background:color-mix(in srgb,var(--accent) 40%,var(--screen))}.mk3{background:var(--rule-2)}
 .mleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.75rem;color:var(--ink-2);margin-bottom:10px}
 .mleg span{display:inline-flex;align-items:center;gap:5px}.mleg i{width:9px;height:9px;border-radius:2px;display:inline-block}
 .spark{display:flex;align-items:flex-end;gap:2px;height:60px;border-bottom:1px solid var(--rule-2);padding-top:4px}
@@ -485,6 +485,7 @@ h2.sec:first-child{margin-top:0}
 .qopt.wrong{border-color:var(--warn);background:var(--warn-soft)}
 .retype{margin:12px 0 0;padding:10px 12px;border:1px dashed var(--rule-2);border-radius:8px;background:var(--screen-2)}
 .retype .finput{max-width:26rem}
+.retype .finput.shake{animation:trshake .25s;border-color:var(--warn)}.hintline.bad{color:var(--warn)}
 .retype .finput.ok{border-color:#2E8B57;background:rgba(46,139,87,.08)}
 .track{font-family:var(--mono);font-size:1.25rem;line-height:1.6;letter-spacing:.02em;margin:0 0 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--screen);word-break:break-word}
 .track.sm{font-size:1rem;padding:6px 10px;margin:6px 0 8px}
@@ -495,8 +496,17 @@ h2.sec:first-child{margin-top:0}
 @keyframes trshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .qfb{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:.875rem;line-height:1.55}
 .qfb.ok{background:rgba(46,139,87,.12);border-left:3px solid #2E8B57}
+.dup,.dup b{color:#2E8B57}[data-theme="dark"] .dup,[data-theme="dark"] .dup b{color:#5CC48C}.ddown,.ddown b{color:var(--ink)}
 .qfb.no{background:var(--warn-soft);border-left:3px solid var(--warn)}
 .qex{margin-top:6px;color:var(--ink-2);font-size:.8125rem}
+.clist{list-style:none;margin:6px 0 0;padding:0;columns:2 210px;column-gap:20px}
+.clist li{break-inside:avoid;padding:2px 0;line-height:1.35}
+.clist li.me b{color:var(--ink)}
+.clist li.me{background:var(--accent-soft);border-radius:4px;padding:2px 6px;margin:0 -6px}
+.qforms{margin-top:8px;font-size:.8125rem;color:var(--ink-2)}
+.qforms summary{cursor:pointer;font-weight:600;color:var(--ink-2);list-style:revert}
+.qfl{margin-top:4px;line-height:1.45}
+.qfl .fh{font-weight:600;color:var(--ink);margin-top:4px}
 .qcard ul{font-size:.8125rem;color:var(--ink-2);padding-left:18px}
 
 @media (min-width:1024px){.shell{--w:36rem}.shell.wide{--w:56rem}}
@@ -1814,18 +1824,49 @@ h2.sec:first-child{margin-top:0}
   if(!QSET.focus)QSET.focus=QSET.miss?"miss":"all";
   function isObj(v){return !!v&&typeof v==="object"&&!Array.isArray(v);}
   var SKEY="nav.fdl.stat",HKEY="nav.fdl.hist",STAT=loadJ(SKEY,{});if(!isObj(STAT))STAT={};
-  function mastered(id){var z=STAT[id];return !!(z&&z[2]>=3);}
+  /* ---- spaced review, modelled on Anki (SM-2): New -> Learning -> Reviewing -> Mastered; a miss on a learned item sends it to Relearning ----
+     Every answer schedules the item's next due day. One result counts per item per day; a miss later the same day overrides an earlier right answer. */
+  var RKEY="nav.fdl.srs",SRS=loadJ(RKEY,{});if(!isObj(SRS))SRS={};
+  var MATURE=7,TOUGH=4,GRAD=3,RELRN=2;
+  function tdy(){return ymd(today0());}
+  function srsCard(id){var c=SRS[id];if(c)return c;var z=STAT[id];if(!z||!z[0])return null;
+    var t=z[3]?new Date(z[3]):today0(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+    return z[2]>=3?{s:"r",iv:MATURE,ef:2.5,due:ymd(addDays(d0,MATURE)),lp:0,fd:0}:{s:"l",iv:0,ef:2.5,due:ymd(addDays(d0,1)),lp:0,fd:z[1]<z[0]?1:0};}
+  function srsCat(id){var c=srsCard(id);if(!c)return "nw";return c.s==="x"?"re":c.s==="l"?"le":c.iv>=MATURE?"ma":"yo";}
+  function srsDue(id){var c=srsCard(id);return !!c&&c.due<=tdy();}
+  function srsTough(id){var c=srsCard(id);return !!c&&(c.fd||0)>=TOUGH;}
+  function examDay(){try{var o=(loadJ("nav.plan",{})||{})[year],e=o&&pday(o.exam);return e&&dayDiff(today0(),e)>1?e:null;}catch(x){return null;}}
+  function srsAnswer(id,ok){var t=tdy(),c=SRS[id]||srsCard(id),cp=function(x){x=JSON.parse(JSON.stringify(x));delete x.pv;return x;};
+    if(c&&c.d===t){if(ok||!c.ok)return c;c=c.pv?cp(c.pv):null;}
+    var pv=c?cp(c):null;c=c?cp(c):{s:"n",iv:0,ef:2.5,lp:0,fd:0};var gap;
+    if(!ok){c.fd=(c.fd||0)+1;if(c.s==="r"){c.s="x";c.lp=(c.lp||0)+1;c.ef=Math.max(1.3,c.ef-0.2);}else if(c.s!=="x")c.s="l";c.iv=0;gap=1;}
+    else if(c.s==="n"){c.s="l";gap=1;}
+    else if(c.s==="l"){c.s="r";c.iv=GRAD;gap=GRAD;}
+    else if(c.s==="x"){c.s="r";c.iv=RELRN;gap=RELRN;}
+    else{c.iv=Math.max(c.iv+1,Math.round(c.iv*c.ef));gap=c.iv;}
+    var due=addDays(today0(),gap),ex=examDay();if(ex){var last=addDays(ex,-1);if(dayDiff(last,due)>0)due=last;}
+    c.due=ymd(due);c.d=t;c.ok=ok;c.pv=pv;SRS[id]=c;saveJ(RKEY,SRS);return c;}
+  function sortDue(items){var w={re:0,le:1,yo:2,ma:3};return items.slice().sort(function(a,b){var x=w[srsCat(a.id)],y=w[srsCat(b.id)];return x-y||(srsCard(a.id).due<srsCard(b.id).due?-1:1);});}
+  function dueFirst(items,n){var d=sortDue(items.filter(function(it){return srsDue(it.id);})),r=items.filter(function(it){return !srsDue(it.id);});return d.slice(0,n).concat(d.length<n?weightPick(r,n-d.length):[]);}
+  function mastered(id){return srsCat(id)==="ma";}
   function recordStat(id,ok){var z=STAT[id]||[0,0,0,0];z[0]++;if(ok){z[1]++;z[2]++;}else z[2]=0;z[3]=Date.now();STAT[id]=z;saveJ(SKEY,STAT);return z;}
   function hist(){var h=loadJ(HKEY,[]);return Array.isArray(h)?h:[];}
-  function kindKey(){return QSET.set==="drugs"||QSET.set==="mock"?QSET.set+"|"+year:QSET.set;}
-  function scopeItems(){return QSET.set==="drugs"||QSET.set==="mock"?FD.filter(inQuiz).map(function(d){return {id:d.id,d:d};}):itemsFor(QSET.set);}
-  function scopeName(){var n=SETS.filter(function(x){return x[0]===QSET.set;})[0][1];if(QSET.set!=="drugs"&&QSET.set!=="mock")return n;return n+" · "+(year==="PY3"?QSET.lists.map(listName).join(" + "):year==="PY2"?(QSET.p2==="211"?"PHRM 211 scope":"PY1 + PY2"):"PY1");}
+  function kindKey(){return QSET.set==="combo"?"combo|"+QSET.sets.slice().sort().join("+")+"|"+year:QSET.set==="drugs"||QSET.set==="mock"?QSET.set+"|"+year:QSET.set;}
+  function scopeItems(){if(QSET.set==="combo"){var o=[];QSET.sets.forEach(function(k){o=o.concat(k==="drugs"?FD.filter(inQuiz).map(function(d){return {id:d.id,d:d};}):k==="calc"?[]:itemsFor(k));});return o;}
+    return QSET.set==="drugs"||QSET.set==="mock"?FD.filter(inQuiz).map(function(d){return {id:d.id,d:d};}):itemsFor(QSET.set);}
+  function scopeName(){if(QSET.set==="combo")return QSET.sets.map(function(k){return {drugs:"Drugs",latin:"Latin",med:"Medical abbreviations",med2:"Medical abbreviations (red)",parts:"Word parts",terms:"Medical terms",ismp:"ISMP",calc:"Calculations"}[k]||k;}).join(" + ");var n=SETS.filter(function(x){return x[0]===QSET.set;})[0][1];if(QSET.set!=="drugs"&&QSET.set!=="mock")return n;return n+" · "+(year==="PY3"?QSET.lists.map(listName).join(" + "):year==="PY2"?(QSET.p2==="211"?"PHRM 211 scope":"PY1 + PY2"):"PY1");}
   function weakScore(id,m){var z=STAT[id];return (m[id]?3:0)+(z?2*(1-z[1]/z[0])+(z[2]===0?1:0):1)+Math.random()*0.6;}
   function misses(){var m=loadJ(MKEY,{});return isObj(m)?m:{};}
   function markMiss(id,wrong){var m=misses();if(wrong)m[id]=(m[id]||0)+1;else if(m[id]){m[id]--;if(m[id]<=0)delete m[id];}saveJ(MKEY,m);}
 
   var SETS=[["drugs","Drugs"],["latin","Latin abbreviations"],["med","Medical abbreviations"],["med2","Medical abbreviations (in red)"],["parts","Word parts"],["terms","Medical terms"],["ismp","ISMP error-prone"],["calc","Pharmaceutical calculations"],["mock","Mock exam (50 questions, 50 min)"]];
   if(!SETS.some(function(x){return x[0]===QSET.set;}))QSET.set="drugs";
+  /* "What to practice" picks one or more lists; they're mixed into one quiz like the real exam. Mock exam stands alone. */
+  if(!Array.isArray(QSET.sets)){QSET.sets=[QSET.set];if(QSET.set==="drugs"&&QSET.mixTerms)QSET.sets.push("terms","parts");}
+  QSET.mixTerms=false;
+  function okSets(){return QSET.sets.filter(function(k){return SETS.some(function(x){return x[0]===k;})&&!(year==="PY1"&&k==="ismp")&&!(year!=="PY2"&&k==="med2");});}
+  function syncSet(){var a=okSets();if(!a.length)a=["drugs"];QSET.sets=a;QSET.set=a.length===1?a[0]:"combo";}
+  syncSet();
   if(!QSET.styles)QSET.styles="exam";if(!QSET.p2)QSET.p2="211";
   var TYPES=[["bg","Brand → generic"],["gb","Generic → brand"],["cl","Therapeutic class"],["fm","Forms & strengths"],["ic","Indications & contraindications"]];
   function curTypes(){var a=availTypes(),t=QSET.types.filter(function(x){return a.indexOf(x)>-1;});return t.length?t:a;}
@@ -1917,15 +1958,22 @@ h2.sec:first-child{margin-top:0}
     q.ex='<b>'+esc(x.w)+'</b> — '+esc(x.d)+' <span class="dim">(suggested meaning)</span>';return q;
   }
   function buildQuiz(){
+    if(QSET.set!=="combo")return buildOne();
+    var keep={set:QSET.set,len:QSET.len},ks=QSET.sets,W=ks.map(function(k){return k==="drugs"?Math.max(1,ks.length-1):1;}),tw=W.reduce(function(a,b){return a+b;},0),n=ks.map(function(k,i){return Math.max(1,Math.round(keep.len*W[i]/tw));}),qs=[];
+    var diff=keep.len-n.reduce(function(a,b){return a+b;},0),di=ks.indexOf("drugs")>-1?ks.indexOf("drugs"):0;n[di]=Math.max(1,n[di]+diff);
+    ks.forEach(function(k,i){QSET.set=k;QSET.len=n[i];var z=buildOne();if(z)qs=qs.concat(z.qs);});
+    QSET.set=keep.set;QSET.len=keep.len;if(!qs.length)return null;
+    return {qs:shuffle(qs),i:0,score:0,log:[],set:"combo",mode:QSET.mode,practice:QSET.mode==="practice",done:false,t:Date.now(),k:kindKey(),nm:scopeName(),focus:QSET.focus,fixed:0,newM:0};}
+  function buildOne(){
     if(QSET.set==="mock"){var mz=buildCustom(FD.filter(inQuiz).map(function(d){return d.id;}),wordItems().map(function(it){return it.id;}),50,{mock:1,weak:QSET.focus==="weak",k:kindKey(),nm:scopeName()});if(mz)mz.set="mock";return mz;}
     var items=itemsFor(QSET.set),m=misses();
     QSET.miss=QSET.focus==="miss";
     if(QSET.miss)items=items.filter(function(it){return m[it.id];});
     var weak=QSET.focus==="weak";
-    if(weak){items=items.filter(function(it){return !mastered(it.id);});items.forEach(function(it){it.w=weakScore(it.id,m);});items.sort(function(a,b){return b.w-a.w;});items=items.slice(0,Math.max(QSET.len,Math.ceil(QSET.len*1.5)));}
+    if(weak){items=items.filter(function(it){return !mastered(it.id)||srsDue(it.id);});items.forEach(function(it){it.w=weakScore(it.id,m);});items.sort(function(a,b){return b.w-a.w;});items=items.slice(0,Math.max(QSET.len,Math.ceil(QSET.len*1.5)));}
     var icMiss=QSET.set==="drugs"&&curTypes().indexOf("ic")>-1&&ICQ.some(function(z){return m["i"+z.i];});
     var tItems=[];
-    if(QSET.set==="drugs"&&QSET.mixTerms){tItems=itemsFor("terms").concat(itemsFor("parts"));if(QSET.miss)tItems=tItems.filter(function(it){return m[it.id];});if(weak)tItems=tItems.filter(function(it){return !mastered(it.id);});}
+    if(QSET.set==="drugs"&&QSET.mixTerms){tItems=itemsFor("terms").concat(itemsFor("parts"));if(QSET.miss)tItems=tItems.filter(function(it){return m[it.id];});if(weak)tItems=tItems.filter(function(it){return !mastered(it.id)||srsDue(it.id);});}
     if(!items.length&&!(QSET.miss&&icMiss)&&!tItems.length)return null;
     var noDrug=!items.length,onlyIc=noDrug&&QSET.miss&&icMiss;if(noDrug)items=[{id:"_ic"}];
     var types=QSET.set==="calc"?["calc"]:QSET.set==="drugs"?(onlyIc?["ic"]:curTypes()):QSET.set==="parts"?["fwd","rev"]:QSET.set==="ismp"?["fwd","rev","rev","cor","tf"]:["fwd","rev","tf"];
@@ -1958,12 +2006,16 @@ h2.sec:first-child{margin-top:0}
     return {qs:qs,i:0,score:0,log:[],set:QSET.set,mode:QSET.mode,practice:QSET.mode==="practice",done:false,t:Date.now(),k:kindKey(),nm:scopeName(),focus:QSET.focus,fixed:0,newM:0};
   }
   function fmtD(t){var d=new Date(t);return d.toLocaleDateString(undefined,{month:"short",day:"numeric"});}
+  function srsCount(items){var C={nw:0,le:0,yo:0,ma:0,re:0,due:0,tough:0};items.forEach(function(it){C[srsCat(it.id)]++;if(srsDue(it.id))C.due++;if(srsTough(it.id))C.tough++;});return C;}
+  function srsBar(C){var seg=function(k,c){return C[k]?'<i class="'+c+'" style="flex:'+C[k]+'"></i>':'';};
+    return '<div class="mbar" role="img" aria-label="'+C.ma+' mastered, '+C.yo+' reviewing, '+C.le+' learning, '+C.re+' relearning, '+C.nw+' new">'+seg("ma","mk1")+seg("yo","mk5")+seg("le","mk2")+seg("re","mk4")+seg("nw","mk3")+'</div>'+
+      '<div class="mleg"><span><i class="mk1"></i>Mastered '+C.ma+'</span><span><i class="mk5"></i>Reviewing '+C.yo+'</span><span><i class="mk2"></i>Learning '+C.le+'</span><span><i class="mk4"></i>Relearning '+C.re+'</span><span><i class="mk3"></i>New '+C.nw+'</span></div>';}
   function progHTML(){
-    var items=scopeItems(),N=items.length,ma=0,le=0,seen=0,right=0;
-    items.forEach(function(it){var z=STAT[it.id];if(!z)return;seen+=z[0];right+=z[1];if(z[2]>=3)ma++;else le++;});
-    var nw=N-ma-le,H=hist().filter(function(x){return x.k===kindKey();});
+    var items=scopeItems(),N=items.length,seen=0,right=0,C=srsCount(items),ma=C.ma,le=C.le+C.yo+C.re;
+    items.forEach(function(it){var z=STAT[it.id];if(!z)return;seen+=z[0];right+=z[1];});
+    var nw=C.nw,H=hist().filter(function(x){return x.k===kindKey();});
     var h='<div class="prog"><div class="prog-h"><p class="lbl">Your progress</p><span class="sc">'+esc(scopeName())+'</span></div>';
-    if(!H.length&&!seen)return h+'<p class="hintline" style="margin:0">No scores yet. Finish a quiz and your score, accuracy and mastery show up here. A question counts as <b>mastered</b> once you get it right 3 times in a row.</p></div>';
+    if(!H.length&&!seen)return h+'<p class="hintline" style="margin:0">No scores yet. Finish a quiz and your score, accuracy and mastery show up here. Reviews are spaced like Anki: get something right and it comes back in 1 day, then 3, then longer. It counts as <b>mastered</b> once you’ve kept it right for about a week.</p></div>';
     var pc=function(a,b){return b?Math.round(100*a/b):0;};
     var last=H.slice(-5),prev=H.slice(-10,-5),avg=function(a){return a.length?Math.round(a.reduce(function(s,x){return s+pc(x.s,x.n);},0)/a.length):0;};
     var best=H.reduce(function(b,x){return Math.max(b,pc(x.s,x.n));},0);
@@ -1974,24 +2026,24 @@ h2.sec:first-child{margin-top:0}
       tile("Accuracy",seen?pc(right,seen)+'%':'—',seen+' answer'+(seen===1?'':'s'))+
       tile("Recent avg",H.length?avg(last)+'%':'—',dl===null?(H.length?'last '+last.length+' quiz'+(last.length===1?'':'zes'):'no quizzes yet'):(dl>0?'▲ '+dl+' pts vs before':dl<0?'▼ '+(-dl)+' pts vs before':'same as before'))+
       tile("Best",H.length?best+'%':'—',H.length+' quiz'+(H.length===1?'':'zes')+' done')+'</div>';
-    h+='<div class="mbar" role="img" aria-label="'+ma+' mastered, '+le+' learning, '+nw+' not seen yet">'+(ma?'<i class="mk1" style="flex:'+ma+'"></i>':'')+(le?'<i class="mk2" style="flex:'+le+'"></i>':'')+(nw?'<i class="mk3" style="flex:'+nw+'"></i>':'')+'</div>'+
-      '<div class="mleg"><span><i class="mk1"></i>Mastered '+ma+'</span><span><i class="mk2"></i>Learning '+le+'</span><span><i class="mk3"></i>Not seen '+nw+'</span></div>';
+    h+=srsBar(C);
     if(H.length){var L=H.slice(-12);
       h+='<p class="lbl" style="margin-top:4px">Recent scores</p><div class="spark" role="img" aria-label="Last '+L.length+' quiz scores">'+L.map(function(x){var p=pc(x.s,x.n);return '<i style="height:'+Math.max(p,3)+'%" title="'+fmtD(x.t)+' · '+x.s+'/'+x.n+' ('+p+'%)'+(x.f==="weak"?' · improve':x.f==="miss"?' · misses':'')+'"></i>';}).join("")+'</div>'+
         '<div class="sparkax"><span>'+fmtD(L[0].t)+'</span><span>0–100%</span><span>'+fmtD(L[L.length-1].t)+'</span></div>';}
-    if(QSET.set==="drugs"){var by={},ord=[];items.forEach(function(it){var k=topicKey(it.d);if(!by[k]){by[k]={n:0,m:0,s:0};ord.push(k);}by[k].n++;var z=STAT[it.id];if(z){if(z[2]>=3)by[k].m++;else by[k].s++;}});
+    if(QSET.set==="drugs"){var by={},ord=[];items.forEach(function(it){var k=topicKey(it.d);if(!by[k]){by[k]={n:0,m:0,s:0};ord.push(k);}by[k].n++;var ct=srsCat(it.id);if(ct==="ma")by[k].m++;else if(ct!=="nw")by[k].s++;});
       h+='<details class="tdet"><summary class="lbl" style="cursor:pointer;margin:6px 0">Mastery by topic</summary><p class="hintline" style="margin:0 0 6px">Dark = mastered, light = learning. Improve runs a quiz on that topic’s weakest drugs.</p>'+ord.map(function(k){var o=by[k];return '<div class="trow"><span title="'+esc(k)+'">'+esc(k)+'</span><span class="tb" title="'+o.m+' mastered, '+o.s+' learning, '+(o.n-o.m-o.s)+' not seen"><i class="mk1" style="width:'+pc(o.m,o.n)+'%"></i><i class="mk2" style="width:'+pc(o.s,o.n)+'%"></i></span><span class="tp">'+o.m+'/'+o.n+'</span><button class="btn" data-tp="'+esc(k)+'">Improve</button></div>';}).join("")+'</details>';}
     return h+'<div style="margin-top:10px"><button class="linkbtn" id="qreset">Reset progress for this list</button></div></div>';
   }
   function startQuiz(){var z=buildQuiz();if(!z||!z.qs.length)return false;QS=z;QS.showing=true;saveJ(QKEY,QS);drawQ();return true;}
   function drawQuiz(){
     if(QS&&!QS.done&&QS.showing){drawQ();return;}
-    if((year==="PY1"&&QSET.set==="ismp")||(year!=="PY2"&&QSET.set==="med2"))QSET.set="drugs";
+    syncSet();var hasD=QSET.sets.indexOf("drugs")>-1;
     var m=misses(),mc=Object.keys(m).length;
     var h=progHTML()+'<div class="qsetup">'+
-      '<p class="lbl">What to practice</p>'+chipRow("set",SETS.filter(function(x){return (year!=="PY1"||x[0]!=="ismp")&&(year==="PY2"||x[0]!=="med2");}).map(function(x){return x[0]==="med"&&year!=="PY1"?[x[0],"Medical abbreviations (full list)"]:x;}),QSET.set,false);
+      '<p class="lbl">What to practice</p>'+chipRow("set",SETS.filter(function(x){return (year!=="PY1"||x[0]!=="ismp")&&(year==="PY2"||x[0]!=="med2");}).map(function(x){return x[0]==="med"&&year!=="PY1"?[x[0],"Medical abbreviations (full list)"]:x;}),QSET.sets,true)+
+      '<p class="hintline" style="margin-top:-4px">'+(QSET.set==="mock"?'':QSET.set==="combo"?'Mixed into one quiz, like the real exam. Drugs get about half the questions when they’re picked.':'Pick more than one to mix them into one quiz, like the real exam.')+'</p>';
     if(QSET.set==="mock")h+='<p class="hintline" style="margin-top:-4px">Built like the real FDL quiz: about two-thirds typed answers, select-all-that-apply with part marks, True/False and EXCEPT questions, strengths and devices, class examples and one calculation. Spelling is strict, like Canvas.</p>';
-    if(QSET.set==="drugs"){
+    if(hasD){
       var tops=topicsOf(FD.filter(inQuiz));if(QSET.topic&&tops.indexOf(QSET.topic)<0)QSET.topic="";
       var clss=[];FD.filter(function(d){return inQuiz(d)&&QSET.topic&&topicKey(d)===QSET.topic;}).forEach(function(d){if(clss.indexOf(clsKey(d))<0)clss.push(clsKey(d));});if(QSET.cls&&clss.indexOf(QSET.cls)<0)QSET.cls="";
       var av=availTypes(),ct=curTypes();
@@ -2000,23 +2052,26 @@ h2.sec:first-child{margin-top:0}
       h+='<p class="lbl">Question types</p>'+chipRow("types",TYPES.filter(function(t){return av.indexOf(t[0])>-1;}).map(function(t){return year==="PY3"&&t[0]==="fm"?[t[0],t[1]+" (311/312 only)"]:t;}),ct,true)+
         '<p class="lbl">Question style</p>'+chipRow("styles",[["exam","Exam style (EXCEPT, odd one out, True/False…)"],["basic","Basic only"]],QSET.styles,false)+
         '<p class="lbl">Module &amp; class</p><div class="frow"><select id="qtopic" class="fselect" aria-label="Module"><option value="">All modules ('+(year==="PY1"?"PY1":year==="PY2"?"PY1 + PY2":"selected lists")+')</option>'+tops.map(function(t){return '<option'+(t===QSET.topic?' selected':'')+'>'+esc(t)+'</option>';}).join("")+'</select>'+
-        (QSET.topic?'<select id="qcls" class="fselect" aria-label="Class"><option value="">All classes</option>'+clss.map(function(c){return '<option value="'+esc(c)+'"'+(c===QSET.cls?' selected':'')+'>'+esc(c.split(" › ")[1])+'</option>';}).join("")+'</select>':'')+'</div>'+
-        '<p class="lbl">Medical terminology</p>'+chipRow("mix",[["0","Drugs only"],["1","Mix in medical terms"]],QSET.mixTerms?"1":"0",false)+'<p class="hintline" style="margin-top:-4px">Mix in: about 1 in 4 questions come from the medical terms and word parts (prefixes, suffixes, roots).</p>';
+        (QSET.topic?'<select id="qcls" class="fselect" aria-label="Class"><option value="">All classes</option>'+clss.map(function(c){return '<option value="'+esc(c)+'"'+(c===QSET.cls?' selected':'')+'>'+esc(c.split(" › ")[1])+'</option>';}).join("")+'</select>':'')+'</div>';
     }
     h+='<p class="lbl">Answer by</p>'+chipRow("mode",[["mc","Multiple choice"],["mix","Mix"],["typed","Typing"],["practice","Typing practice"]],QSET.mode,false)+
-      '<p class="hintline" style="margin-top:-4px">'+(QSET.mode==="practice"?'Typing practice: the answer is shown and you type it out, letter by letter, to build memory and spelling. It doesn’t count toward your scores or mastery. Press Enter on an empty box to skip.':QSET.mode==="typed"?(QSET.set==="ismp"?'ISMP questions can’t be typed, so this list stays multiple choice.':'Typing only asks questions you can type: brand and generic names, the abbreviation, term or word part from its meaning, and calculations.'):'Fill in the blank is used for brand and generic names, Latin and medical abbreviations, medical terms, word parts and calculations. Everything else is multiple choice or True/False.')+'</p>'+
+      '<p class="hintline" style="margin-top:-4px">'+(QSET.mode==="practice"?'Typing practice: the answer is shown and you type it out, letter by letter, to build memory and spelling. It doesn’t count toward your scores or mastery. Press Enter on an empty box to skip.':QSET.mode==="typed"?(QSET.set==="ismp"||QSET.sets.indexOf("ismp")>-1?'ISMP questions can’t be typed, so they stay multiple choice.':'Typing only asks questions you can type: brand and generic names, the abbreviation, term or word part from its meaning, and calculations.'):'Fill in the blank is used for brand and generic names, Latin and medical abbreviations, medical terms, word parts and calculations. Everything else is multiple choice or True/False.')+'</p>'+
       '<p class="lbl">Length</p>'+chipRow("len",[["10","10"],["20","20"],["40","40"]],String(QSET.len),false)+
       '<p class="lbl">Focus</p>'+chipRow("focus",[["all","Everything"],["weak","Improve my score"],["miss","Only my misses ("+mc+")"]],QSET.focus,false)+
       '<p class="hintline" style="margin-top:-4px">Improve my score: skips what you’ve mastered and starts with what you miss most.</p>'+
       '<div class="btnrow" style="justify-content:flex-start">'+
-        (QS&&!QS.done?((QS.mode||"mc")!==QSET.mode||QS.set!==QSET.set?'<button class="btn primary" id="qstart">Start new quiz</button><button class="btn" id="qresume">Resume old quiz ('+(QS.i+1)+' / '+QS.qs.length+')</button>':'<button class="btn primary" id="qresume">Resume ('+(QS.i+1)+' / '+QS.qs.length+')</button><button class="btn" id="qstart">New quiz</button>'):'<button class="btn primary" id="qstart">Start</button>')+
+        (QS&&!QS.done?((QS.mode||"mc")!==QSET.mode||(QS.set==="custom"||(QS.k||"")!==kindKey())?'<button class="btn primary" id="qstart">Start new quiz</button><button class="btn" id="qresume">Resume old quiz ('+(QS.i+1)+' / '+QS.qs.length+')</button>':'<button class="btn primary" id="qresume">Resume ('+(QS.i+1)+' / '+QS.qs.length+')</button><button class="btn" id="qstart">New quiz</button>'):'<button class="btn primary" id="qstart">Start</button>')+
         (mc?'<button class="btn" id="qclear">Clear misses</button>':'')+
       '</div><p class="hintline">Progress and misses are saved on this device — close the tab and pick up where you left off.</p></div>';
     fdlEl.innerHTML=h;
     fdlEl.querySelectorAll("[data-q]").forEach(function(row){row.addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;var k=row.getAttribute("data-q"),v=b.getAttribute("data-v");
       if(k==="types"){var ct2=curTypes().slice(),i=ct2.indexOf(v);if(i>-1){if(ct2.length>1)ct2.splice(i,1);}else ct2.push(v);QSET.types=ct2;}
       else if(k==="lists"){var l2=QSET.lists.slice(),j=l2.indexOf(v);if(j>-1){if(l2.length>1)l2.splice(j,1);}else l2.push(v);QSET.lists=l2;}
-      else if(k==="mix")QSET.mixTerms=v==="1";
+      else if(k==="set"){var a=QSET.sets.slice(),j2=a.indexOf(v);
+        if(v==="mock")a=j2>-1&&a.length>1?a.filter(function(x){return x!=="mock";}):["mock"];
+        else if(j2>-1){if(a.length>1)a.splice(j2,1);}
+        else{a=a.filter(function(x){return x!=="mock"&&!(v==="med"&&x==="med2")&&!(v==="med2"&&x==="med");});a.push(v);}
+        var ord=SETS.map(function(x){return x[0];});QSET.sets=a.sort(function(x,y){return ord.indexOf(x)-ord.indexOf(y);});syncSet();}
       else if(k==="len")QSET.len=parseInt(v,10);else QSET[k]=v;
       saveJ("nav.fdl.set",QSET);drawQuiz();});});
     var ts=document.getElementById("qtopic");if(ts)ts.addEventListener("change",function(){QSET.topic=ts.value;QSET.cls="";saveJ("nav.fdl.set",QSET);drawQuiz();});
@@ -2024,7 +2079,7 @@ h2.sec:first-child{margin-top:0}
     document.getElementById("qstart").addEventListener("click",function(){if(!startQuiz())fdlEl.insertAdjacentHTML("beforeend",'<p class="empty">No questions for that selection'+(QSET.focus==="miss"?' — you have no misses here yet.':QSET.focus==="weak"?' — you’ve mastered everything here. Nice.':'.')+'</p>');});
     fdlEl.querySelectorAll("[data-tp]").forEach(function(b){b.addEventListener("click",function(){QSET.topic=b.getAttribute("data-tp");QSET.cls="";QSET.focus="weak";saveJ("nav.fdl.set",QSET);if(!startQuiz()){drawQuiz();fdlEl.insertAdjacentHTML("beforeend",'<p class="empty">You’ve mastered everything in that topic.</p>');}});});
     var rs=document.getElementById("qreset");if(rs)rs.addEventListener("click",function(){if(rs.getAttribute("data-arm")!=="1"){rs.setAttribute("data-arm","1");rs.textContent="Tap again to reset — this clears scores and mastery for this list";return;}
-      scopeItems().forEach(function(it){delete STAT[it.id];});saveJ(SKEY,STAT);var kk=kindKey();saveJ(HKEY,hist().filter(function(x){return x.k!==kk;}));drawQuiz();});
+      scopeItems().forEach(function(it){delete STAT[it.id];delete SRS[it.id];});saveJ(SKEY,STAT);saveJ(RKEY,SRS);var kk=kindKey();saveJ(HKEY,hist().filter(function(x){return x.k!==kk;}));drawQuiz();});
     var r=document.getElementById("qresume");if(r)r.addEventListener("click",function(){QS.showing=true;saveJ(QKEY,QS);drawQ();});
     var c=document.getElementById("qclear");if(c)c.addEventListener("click",function(){saveJ(MKEY,{});drawQuiz();});
   }
@@ -2054,15 +2109,16 @@ h2.sec:first-child{margin-top:0}
       h+='<div class="qopts">'+q.o.map(function(o,i){var cls="";if(ans){if(nrm(o)===nrm(q.a)||q.acc.some(function(a){return nrm(a)===nrm(o);}))cls=" right";else if(ans.v===o)cls=" wrong";}
         return '<button class="qopt'+cls+'" data-i="'+i+'"'+(ans?' disabled':'')+'><span class="qn">'+letter(i)+'</span>'+esc(o)+'</button>';}).join("")+'</div>';
     }
-    if(ans){h+='<div class="qfb '+(ans.ok?'ok':'no')+'">'+(ans.ok?'Correct.':(ans.pts>0?'Partly right ('+sc2(ans.pts)+' / 1). ':ans.near&&!q.nonear?(q.num?'Close, but check your math and rounding. ':'Almost — check the spelling. '):'Not quite. ')+(q.multi?'Correct answers: ':'Answer: ')+'<b>'+esc(q.a)+'</b>')+(q.alsoShow&&q.type==="gb"?'<br><span class="dim">All brands: '+esc(q.alsoShow)+'</span>':'')+'<div class="qex">'+q.ex+'</div></div>'+
-      (canRetype(q,ans)?'<div class="retype"><label class="lbl" for="qre">Type it to remember it</label><div class="track sm" id="qretrack">'+trackHTML(q.a,"")+'</div><div class="frow"><input id="qre" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the answer, or press Enter to skip"'+(q.num?' inputmode="decimal"':'')+'></div><p class="hintline" id="qremsg" style="margin-top:6px">Optional. Typing it once helps it stick.</p></div>':'')+
+    if(ans&&!q.exA){q.exA=pickDefault(q);saveJ(QKEY,QS);}
+    if(ans){h+='<div class="qfb '+(ans.ok?'ok':'no')+'">'+(ans.ok?'Correct.':(ans.pts>0?'Partly right ('+sc2(ans.pts)+' / 1). ':ans.near&&!q.nonear?(q.num?'Close, but check your math and rounding. ':'Almost — check the spelling. '):'Not quite. ')+(q.multi?'Correct answers: ':q.type==="onex"?'Any one below works, for example ':'Answer: ')+'<b>'+esc(q.typed&&!q.multi&&q.exA?q.exA:q.a)+'</b>'+(q.typed&&q.exA&&q.type!=="onex"&&nrm(q.exA)!==nrm(q.a)?' <span class="dim">(other answers below also work)</span>':''))+(q.alsoShow&&q.type==="gb"?'<br><span class="dim">All brands: '+esc(q.alsoShow)+'</span>':'')+'<div class="qex">'+q.ex+'</div>'+formsBox(q)+'</div>'+
+      (canRetype(q,ans)?'<div class="retype"><label class="lbl" for="qre">Type it to remember it</label><div class="track sm" id="qretrack">'+trackHTML(q.exA||q.a,"")+'</div><div class="frow"><input id="qre" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the answer, then Enter"'+(q.num?' inputmode="decimal"':'')+'></div><p class="hintline" id="qremsg" style="margin-top:6px">Optional. Leave it empty and press Enter to skip. If you type it, it has to be spelled right to go on.</p></div>':'')+
       '<div class="btnrow" style="justify-content:flex-start"><button class="btn primary" id="qnext">'+(QS.i+1<QS.qs.length?'Next':'Finish')+'</button></div>';}
-    h+='</div><p class="hintline">Keys: a–e (or 1–5) to answer · Enter for next.</p>';
+    h+='</div><p class="hintline">Keys: '+(function(n){return 'a–'+"abcdef".charAt(n-1)+' or 1–'+n;})(q.o&&!q.typed?q.o.length:4)+' to answer · Enter for next.</p>';
     fdlEl.innerHTML=h;
     document.getElementById("qquit").addEventListener("click",function(){QS.showing=false;saveJ(QKEY,QS);drawQuiz();});
     if(!ans&&QS.practice){
       var pin=document.getElementById("qpr"),tr=document.getElementById("qtrack");pin.focus();
-      pin.addEventListener("input",function(){tr.innerHTML=trackHTML(q.a,pin.value);tr.classList.toggle("done",typedMatch(q.a,pin.value));});
+      pin.addEventListener("input",function(){var t=trackTarget(q,pin.value);tr.innerHTML=trackHTML(t,pin.value);tr.classList.toggle("done",typedMatch(t,pin.value));});
       pin.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();var v=pin.value;
         if(!v.trim()){QS.log[QS.i]={v:"",ok:false,skip:1};QS.i++;saveJ(QKEY,QS);drawQ();return;}
         if(typedMatch(q.a,v)){QS.log[QS.i]={v:v,ok:true};QS.score=Math.round((QS.score+1)*100)/100;QS.i++;saveJ(QKEY,QS);drawQ();}
@@ -2082,14 +2138,12 @@ h2.sec:first-child{margin-top:0}
         document.getElementById("qcheck").addEventListener("click",chk);
         inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();chk();}});
       } else fdlEl.querySelectorAll(".qopt").forEach(function(b){b.addEventListener("click",function(){var o=q.o[+b.getAttribute("data-i")];answer({v:o,ok:nrm(o)===nrm(q.a)||q.acc.some(function(a){return nrm(a)===nrm(o);})});});});
-    } else {document.getElementById("qnext").addEventListener("click",nextQ);
-      var re=document.getElementById("qre");
+    } else {var re=document.getElementById("qre");
+      var go=function(){if(re&&re.value.trim()&&!retypeOk(q,re.value)){re.classList.remove("shake");void re.offsetWidth;re.classList.add("shake");re.focus();return;}nextQ();};
+      document.getElementById("qnext").addEventListener("click",go);
       if(re){var done=false,msg=document.getElementById("qremsg"),rt=document.getElementById("qretrack");
-        re.addEventListener("input",function(){rt.innerHTML=trackHTML(q.a,re.value);rt.classList.toggle("done",typedMatch(q.a,re.value));});
-        re.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();var v=re.value.trim();
-          if(!v||done){nextQ();return;}
-          if(retypeOk(q,v)){done=true;re.classList.add("ok");msg.innerHTML='✓ Got it. Press Enter for the next question.';}
-          else{msg.innerHTML='Not quite. Check the answer above and try again, or clear the box and press Enter to skip.';re.select();}});}
+        re.addEventListener("input",function(){var t=trackTarget(q,re.value);rt.innerHTML=trackHTML(t,re.value);rt.classList.toggle("done",typedMatch(t,re.value));});
+        re.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();go();});}
     }
   }
   function tyMode(){return QSET.mode==="typed"||QSET.mode==="practice";}
@@ -2098,8 +2152,17 @@ h2.sec:first-child{margin-top:0}
     for(i=0;i<t.length;i++){var c=t.charAt(i),cls=i>=v.length?"tp":(v.charAt(i).toLowerCase()===c.toLowerCase()?"tk":"tx");h+='<span class="'+cls+(i===v.length?' tc':'')+'">'+(c===" "?"&nbsp;":esc(c))+'</span>';}
     for(i=t.length;i<v.length;i++)h+='<span class="tx">'+esc(v.charAt(i))+'</span>';
     return h;}
-  function typedMatch(t,v){return String(v).trim().toLowerCase().replace(/\s+/g," ")===String(t).trim().toLowerCase().replace(/\s+/g," ");}
-  function canRetype(q,ans){return !!ans&&!ans.ok&&!q.multi&&!(q.o&&q.o.length===2&&q.o[0]==="True");}
+  /* when several answers are accepted (name ONE example, brand or generic), the tracker follows the one you are typing */
+  function trackTarget(q,v){var a=String(q.a||""),cl=function(x){return String(x||"").replace(/\s*\((d\/c|dormant|tabs d\/c)\)/ig,"").trim();};
+    v=String(v||"").trim().toLowerCase().replace(/\s+/g," ");if(!v)return a;
+    var c=[cl(a)].concat((q.acc||[]).map(cl).filter(function(x){return x&&/[A-Z]/.test(x);})),best=a,bl=0;
+    c.slice().forEach(function(x){var y=x.replace(/(\d)\s+(?=[^\d\s])/g,"$1");if(y!==x)c.push(y);});
+    c.forEach(function(x){var l=x.toLowerCase(),n=0;while(n<l.length&&n<v.length&&l.charAt(n)===v.charAt(n))n++;if(n>bl){bl=n;best=x;}});
+    return bl>0&&best.length?best:(q.exA||a);}
+  function pickDefault(q){if(!q.typed||q.num||q.multi)return q.a;var cl=function(x){return String(x||"").replace(/\s*\((d\/c|dormant|tabs d\/c)\)/ig,"").trim();},seen={},c=[];
+    [q.a].concat(q.acc||[]).map(cl).forEach(function(x){var k=nrm(x);if(x&&!seen[k]&&(/[A-Z]/.test(x)||/\d/.test(x))){seen[k]=1;c.push(x);}});return c.length?pick(c):q.a;}
+  function typedMatch(t,v){var f=function(x){return String(x).trim().toLowerCase().replace(/\s+/g," ").replace(/(\d) (?=[^\d ])/g,"$1");};return f(v)===f(t);}
+  function canRetype(q,ans){return !!ans&&!ans.ok&&!q.multi&&!(q.o&&q.o.length===2&&q.o[0]==="True")&&!/\bNOT\b|EXCEPT|different therapeutic class/.test(q.p||"");}
   function retypeOk(q,v){
     if(q.num){var mm=v.replace(/,/g,"").match(/-?\d*\.?\d+/),mv=mm?parseFloat(mm[0]):NaN;return Math.abs(mv-q.val)<=q.tol+1e-9;}
     var nv=nrm(q.abbr?v.replace(/\./g,""):v);
@@ -2107,7 +2170,8 @@ h2.sec:first-child{margin-top:0}
   }
   function sc2(v){return String(Math.round(v*100)/100);}
   function answer(a){var q=QS.qs[QS.i];QS.log[QS.i]=a;QS.score=Math.round((QS.score+(a.pts!=null?a.pts:(a.ok?1:0)))*100)/100;
-    var wasMiss=!!misses()[q.id],wasM=mastered(q.id),z=recordStat(q.id,a.ok);if(a.ok&&wasMiss)QS.fixed=(QS.fixed||0)+1;if(!wasM&&z[2]>=3)QS.newM=(QS.newM||0)+1;
+    var wasMiss=!!misses()[q.id],wasM=mastered(q.id),srsd=q.type!=="calc"?srsAnswer(q.id,a.ok):null,z=recordStat(q.id,a.ok);if(a.ok&&wasMiss)QS.fixed=(QS.fixed||0)+1;if(!wasM&&mastered(q.id))QS.newM=(QS.newM||0)+1;
+    if(wasM&&!a.ok)QS.slip=(QS.slip||0)+1;
     markMiss(q.id,!a.ok);saveJ(QKEY,QS);drawQ();var re=document.getElementById("qre"),n=document.getElementById("qnext");if(re)re.focus();else if(n)n.focus();}
   function nextQ(){QS.i++;saveJ(QKEY,QS);drawQ();}
   function drawSummary(){
@@ -2116,8 +2180,8 @@ h2.sec:first-child{margin-top:0}
     var H=hist().filter(function(x){return x.k===(QS.k||kindKey());}),before=H.slice(0,-1),pv=before[before.length-1];
     var pp=function(x){return x.n?Math.round(100*x.s/x.n):0;},best=before.reduce(function(b,x){return Math.max(b,pp(x));},-1);
     var dtxt=!pv?'First quiz for <b>'+esc(QS.nm||scopeName())+'</b> — this is your baseline.':
-      (pct>pp(pv)?'▲ <b>+'+(pct-pp(pv))+' points</b> vs your last quiz ('+pp(pv)+'%)':pct<pp(pv)?'▼ <b>'+(pp(pv)-pct)+' points</b> vs your last quiz ('+pp(pv)+'%) — the misses are saved for “Improve my score”.':'Same as your last quiz ('+pp(pv)+'%).');
-    var wins=[];if(before.length&&pct>best)wins.push("New best");if(QS.fixed)wins.push("Fixed "+QS.fixed+" earlier miss"+(QS.fixed===1?"":"es"));if(QS.newM)wins.push(QS.newM+" newly mastered");
+      (pct>pp(pv)?'<span class="dup">▲ <b>+'+(pct-pp(pv))+' points</b> vs your last quiz ('+pp(pv)+'%)</span>':pct<pp(pv)?'<span class="ddown">▼ <b>'+(pp(pv)-pct)+' points</b> vs your last quiz ('+pp(pv)+'%)</span> — the misses are saved for “Improve my score”.':'Same as your last quiz ('+pp(pv)+'%).');
+    var wins=[];if(before.length&&pct>best)wins.push("New best");if(QS.fixed)wins.push("Fixed "+QS.fixed+" earlier miss"+(QS.fixed===1?"":"es"));if(QS.newM)wins.push(QS.newM+" newly mastered");if(QS.slip)wins.push(QS.slip+" moved to Relearning");
     if(QS.practice)dtxt='Typing practice: you typed out <b>'+QS.score+'</b> of '+QS.qs.length+'. Practice doesn’t change your scores or mastery.';
     if(QS.plan)dtxt=pct>=PASS?'✓ <b>Checked off:</b> Day '+QS.plan.day+' · '+esc(QS.plan.lab)+'.':'You need <b>'+PASS+'%</b> to check off Day '+QS.plan.day+' · '+esc(QS.plan.lab)+'. Retake it from the day page: questions change each time.';
     fdlEl.innerHTML='<div class="qcard"><p class="qp">'+QS.score+' / '+QS.qs.length+' <span class="dim">('+pct+'%)</span></p>'+
@@ -2229,18 +2293,34 @@ h2.sec:first-child{margin-top:0}
   function classMates(d,scoped){var cn=nrm(d.c);if(!cn)return [];return FD.filter(function(y){return nrm(y.c)===cn&&(scoped?inQuiz(y):inYear(y))&&!y.nr;});}
   function listAnd(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
   var DEVICES=["Diskus","Turbuhaler","Handihaler","Respimat","Ellipta","Breezhaler","Genuair","Twisthaler","Aerosphere"];
-  function multiQ(q,prompt,opts,right,ex){q.multi=true;q.p=prompt+' <span class="dim">(Select all that apply)</span>';q.o=opts;q.ans=right;q.a=right.join(", ");q.acc=right.slice();q.ex=ex;return q;}
+  function multiQ(q,prompt,opts,right,ex){var at=function(x){var i=opts.indexOf(x);return i<0?99:i;};right=right.slice().sort(function(a,b){return at(a)-at(b);});
+    if(/<br>/.test(ex)){var ln=ex.split("<br>"),ix=function(l){var m=l.match(/^<b>(.*?)<\/b>/);if(!m)return 99;for(var i=0;i<opts.length;i++)if(esc(String(opts[i]))===m[1])return i;return 99;};
+      ex=ln.map(function(l,i){return [ix(l),i,l];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(z){return z[2];}).join("<br>");}
+    q.multi=true;q.p=prompt+' <span class="dim">(Select all that apply)</span>';q.o=opts;q.ans=right;q.a=right.join(", ");q.acc=right.slice();q.ex=ex;return q;}
   function fakeStrengths(d,s,need){var taken={};sameGen(d).forEach(function(y){strengthLines(y).forEach(function(z){if(z.unit===s.unit)z.vals.forEach(function(v){taken[v]=1;});});});
     var mn=Math.min.apply(null,s.vals),mx=Math.max.apply(null,s.vals),cand=[];
     poolNear(d).forEach(function(y){strengthLines(y).forEach(function(z){if(z.unit===s.unit)z.vals.forEach(function(v){if(!taken[v]&&v>=mn/4&&v<=mx*4&&cand.indexOf(v)<0)cand.push(v);});});});
     cand=shuffle(cand);[mx*2,mn/2,mx+mn,mx*4].forEach(function(v){v=Math.round(v*100)/100;if(!taken[v]&&cand.indexOf(v)<0)cand.push(v);});
     return cand.slice(0,need);}
+  function classList(d,M){var G=[],dc=/\(d\/c\)|discontinued/i;
+    [d].concat(M.filter(function(y){return y!==d;})).forEach(function(y){var k=y.k,kl=k.toLowerCase(),g=null;
+      G.forEach(function(x){var xl=x.k.toLowerCase();if(kl.indexOf(xl+" ")===0||xl.indexOf(kl+" ")===0)g=x;});
+      if(!g){g={k:k,b:[],me:false};G.push(g);}else if(k.length<g.k.length)g.k=k;
+      y.b.forEach(function(b){if(g.b.indexOf(b)<0)g.b.push(b);});});
+    var rows=G.slice(0,12).map(function(g){var live=g.b.filter(function(b){return !dc.test(b);}),old=g.b.filter(function(b){return dc.test(b);}).map(function(b){return b.replace(/\s*\((d\/c|tabs d\/c)\)/ig,"");});
+      return '<li'+(g.me?' class="me"':'')+'><b>'+esc(g.k)+'</b>'+(live.length?' '+esc(live.join(", ")):'')+(old.length?' <span class="dim">'+esc(old.join(", "))+' (d/c)</span>':'')+'</li>';});
+    return '<b>'+esc(d.c)+'</b><ul class="clist">'+rows.join("")+'</ul>'+(G.length>12?'<span class="dim">+'+(G.length-12)+' more</span>':'');}
+  /* forms and strengths, folded away so the answer stays simple */
+  var FORMQ={bg:1,gb:1,gbc:1,cb:1,cx:1,clab:1,tfb:1};
+  function formsBox(q){var d=FDBY[q.id];if(!d||!FORMQ[q.type]||!d.f)return "";var op=false;try{op=localStorage.getItem("nav.fdl.forms")==="1";}catch(e){}
+    var rows=String(d.f).split("\n").filter(function(l){return l.trim();}).map(function(l){return /:\s*$/.test(l)?'<div class="fh">'+esc(l.replace(/:\s*$/,""))+'</div>':'<div>'+esc(l)+'</div>';}).join("");
+    return '<details class="qforms"'+(op?' open':'')+' ontoggle="try{localStorage.setItem(\'nav.fdl.forms\',this.open?\'1\':\'0\')}catch(e){}"><summary>Forms and strengths</summary><div class="qfl">'+rows+'</div></details>';}
   function makeE(it,sub){
     var d=it.d;if(!d)return null;var q={id:it.id,type:sub,typed:false},M,P,i;
     if(sub==="onex"){M=classMates(d,false);if(M.length<2)return null;var useB=Math.random()<0.6&&M.every(function(y){return y.b.length;});
       var all=[];M.forEach(function(y){(useB?y.b:[y.k,y.g]).forEach(function(v){if(v&&all.indexOf(v)<0)all.push(v);});});
       if(useB&&!lb(d).length)return null;q.typed=true;q.p='Name ONE example of '+aN(d.c)+' <b>'+esc(d.c)+'</b>. <span class="dim">('+(useB?'brand':'generic')+' name only)</span>';q.a=useB?lb(d)[0]:d.k;q.acc=all;
-      q.ex='<b>'+esc(d.c)+'</b>: '+esc(distinct(M.map(function(y){return y.k+(y.b.length?' ('+y.b.join(", ")+')':'');}),12).join(" · "));return q;}
+      q.ex=classList(d,M);return q;}
     if(sub==="clab"){var ab=clsAbbr(d.c);if(!ab||!lb(d).length)return null;var br=pick(lb(d));
       q.typed=true;q.abbr=true;q.p='What is the <b>abbreviation</b> of the therapeutic class for <b>'+esc(br)+'</b>?';q.a=ab;q.acc=[ab];q.ex='<b>'+esc(br)+'</b> ('+esc(d.k)+') · '+esc(d.c);return q;}
     if(sub==="cmbin"){if(!isCombo(d)||!lb(d).length)return null;var parts=comboParts(d);if(parts.length<2)return null;var ti=rnd(parts.length),tgt=parts[ti],rest=parts.filter(function(x,j){return j!==ti;});
@@ -2563,10 +2643,22 @@ h2.sec:first-child{margin-top:0}
   function startCheck(plan,sig,x,c){
     var o={plan:{sig:sig,key:x.key+":"+c.k,day:x.n,lab:c.lab},k:"plan|"+year,nm:"Day "+x.n+" · "+c.lab,weak:x.t!=="new"};
     var z=c.k==="drugs"?buildCustom(x.drugs,[],c.n,o):c.k==="words"?buildCustom([],x.words,c.n,o):c.k==="mock"?buildCustom(x.drugs,x.words,50,(o.mock=1,o)):buildCustom(x.drugs,x.words,c.n-2,(o.nd=x.words.length?Math.round(c.n*0.7):c.n-2,o.calc=2,o));
-    if(z&&c.extra){var old=c.k==="drugs"?buildCustom(weightPick(x.prevD.map(drugItem),c.extra).map(function(it){return it.id;}),[],c.extra,{}):buildCustom([],weightPick(x.prevW.map(function(id){return WMAP()[id];}).filter(Boolean),c.extra).map(function(it){return it.id;}),c.extra,{});
+    if(z&&c.extra){var old=c.k==="drugs"?buildCustom(dueFirst(x.prevD.map(drugItem),c.extra).map(function(it){return it.id;}),[],c.extra,{}):buildCustom([],dueFirst(x.prevW.map(function(id){return WMAP()[id];}).filter(Boolean),c.extra).map(function(it){return it.id;}),c.extra,{});
       if(old){old.qs.forEach(function(q){q.old=1;});z.qs=shuffle(z.qs.concat(old.qs));}}
     startQS(z);
   }
+  var REVCAP=40;
+  function planItems(o){return FD.filter(function(d){return inYear(d)&&!d.nr&&o.mods.indexOf(modKey(d))>-1;}).map(function(d){return drugItem(d.id);}).concat(o.words?wordItems():[]);}
+  function srsPlanBox(o){var I=planItems(o),C=srsCount(I),dueI=I.filter(function(it){return srsDue(it.id);}),D={re:0,le:0,yo:0,ma:0};dueI.forEach(function(it){D[srsCat(it.id)]++;});
+    var nextD=null,nextN=0;if(!C.due)I.forEach(function(it){var c=srsCard(it.id);if(!c)return;if(!nextD||c.due<nextD){nextD=c.due;nextN=1;}else if(c.due===nextD)nextN++;});
+    var parts=[];if(D.re)parts.push(D.re+' relearning');if(D.le)parts.push(D.le+' learning');if(D.yo+D.ma)parts.push((D.yo+D.ma)+' check-in'+(D.yo+D.ma>1?'s':'')+' on things you know');
+    var h='<div class="prog srsbox"><div class="prog-h"><p class="lbl">Daily review</p><span class="sc">spaced like Anki</span></div>';
+    if(C.nw===I.length)h+='<p style="margin:0 0 6px;font-size:.9375rem">Nothing to review yet. Everything you answer in a day’s check or a quiz gets scheduled here.</p>';
+    else if(C.due)h+='<p style="margin:0 0 8px;font-size:.9375rem"><b>'+C.due+' due today</b>'+(parts.length?': '+esc(parts.join(", ")):'')+'.</p><div class="btnrow" style="justify-content:flex-start;margin:0 0 8px"><button class="btn primary" data-srs="due">Start reviews'+(C.due>REVCAP?' ('+REVCAP+' of '+C.due+')':' ('+C.due+')')+'</button></div>';
+    else h+='<p style="margin:0 0 6px;font-size:.9375rem"><b>All caught up.</b>'+(nextD?' Next review: '+nextN+' on '+esc(fmtDay(pday(nextD)))+'.':'')+'</p>';
+    if(C.nw<I.length)h+=srsBar(C);
+    if(C.tough)h+='<p style="margin:0 0 4px;font-size:.875rem"><b>Tough ones: '+C.tough+'</b> <span class="dim">missed on '+TOUGH+' or more different days</span> <button class="linkbtn" data-srs="tough">Quiz them</button></p>';
+    return h+'<p class="hintline">Right answers come back after 1 day, then 3, then longer each time. A miss on something you knew moves it to <b>Relearning</b> and brings it back tomorrow. Nothing is scheduled past the day before your exam.</p></div>';}
   function drawPlan(){
     var c=planCfg(),o=c.o,P=genPlan(o),sig=planSig(o),dn=planDone(sig);
     if(planDay!=null&&P.days[planDay]){drawDay(P,sig,dn,P.days[planDay]);return;}
@@ -2577,8 +2669,8 @@ h2.sec:first-child{margin-top:0}
     var h='<div class="prog"><div class="prog-h"><p class="lbl">Your roadmap</p><span class="sc">'+done+' of '+P.days.length+' days checked off</span></div>'+
       '<p class="plan-left">'+(left>1?'<b>'+left+' days</b> until your exam on '+esc(fmtDay(ex,true)):left===1?'Your exam is <b>tomorrow</b>. Good luck!':left===0?'Your exam is <b>today</b>. Good luck!':'Your exam date has passed. Set a new one in Plan settings.')+'</p>'+
       '<div class="mbar" role="img" aria-label="'+done+' of '+P.days.length+' days done"><i class="mk1" style="flex:'+done+'"></i><i class="mk3" style="flex:'+(P.days.length-done)+'"></i></div>'+
-      (next?'<div class="btnrow" style="justify-content:flex-start;margin-top:10px"><button class="btn primary" data-day="'+(next.n-1)+'">'+(done?'Continue: ':'Start: ')+'Day '+next.n+'</button>'+(todayX&&todayX!==next?'<button class="btn" data-day="'+(todayX.n-1)+'">Today: Day '+todayX.n+'</button>':'')+'</div>':'<p style="margin:8px 0 0"><b>Every day is checked off.</b> Keep using the Quiz tab with “Improve my score” until the exam.</p>')+
-      '<p class="hintline">A day gets its check mark when you score '+PASS+'% or more on its check. No hints, same as the real exam.</p></div>';
+      (next?'<div class="btnrow" style="justify-content:flex-start;margin-top:10px"><button class="btn primary" data-day="'+(next.n-1)+'">'+(done?'Continue: ':'Start: ')+'Day '+next.n+'</button>'+(todayX&&todayX!==next?'<button class="btn" data-day="'+(todayX.n-1)+'">Today: Day '+todayX.n+'</button>':'')+'</div>':'<p style="margin:8px 0 0"><b>Every day is checked off.</b> Keep doing your daily reviews below until the exam.</p>')+
+      '<p class="hintline">A day gets its check mark when you score '+PASS+'% or more on its check. No hints, same as the real exam.</p></div>'+srsPlanBox(o);
     h+='<details class="plan-set"'+(done?'':' open')+'><summary class="lbl" style="cursor:pointer">Plan settings</summary>'+
       '<p class="lbl" style="margin-top:10px">Exam</p><div class="chips" data-ps="preset">'+pre.map(function(p){return '<button data-v="'+p[0]+'" aria-pressed="'+(cur&&cur[0]===p[0])+'">'+esc(p[1])+'</button>';}).join("")+(cur?'':'<button aria-pressed="true" disabled>Custom</button>')+'</div>'+
       '<details style="margin:6px 0 10px"><summary class="hintline" style="cursor:pointer;margin:0">Modules in this plan ('+o.mods.length+' of '+am.length+') · tap to change</summary><div class="modpick">'+am.map(function(k){return '<label><input type="checkbox" data-mod="'+esc(k)+'"'+(o.mods.indexOf(k)>-1?' checked':'')+'> '+esc(k)+'</label>';}).join("")+'</div></details>'+
@@ -2592,6 +2684,9 @@ h2.sec:first-child{margin-top:0}
     h+='<h2 class="sec">Day by day <span class="dim" style="font-weight:400;letter-spacing:0;text-transform:none">'+done+'/'+P.days.length+'</span></h2><ul class="links">'+P.days.map(function(x){var ok=dayDone(x,dn),tag={new:"New",rev:"Review",final:"Final review",mock:"Mock exam"}[x.t],isT=x===todayX;
         return '<li><button class="link dayrow'+(ok?' ok':'')+(next===x?' next':'')+(isT?' today':'')+'" data-day="'+(x.n-1)+'"><span class="ck" aria-label="'+(ok?'done':'not done')+'">'+(ok?'✓':'')+'</span><span><span class="n">Day '+x.n+' · '+esc(fmtDay(x.date))+(isT?' <span class="macs">Today</span>':'')+'</span><span class="d">'+tag+': '+esc(x.title)+'</span></span><span class="go">'+(x.t==="mock"?'50 Q · 50 min':(x.drugs.length?x.drugs.length+' drugs':'')+(x.words.length?(x.drugs.length?' · ':'')+x.words.length+' words':''))+' ›</span></button></li>';}).join("")+'</ul>';
     fdlEl.innerHTML=h;
+    fdlEl.querySelectorAll("[data-srs]").forEach(function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-srs"),I=planItems(o),L=k==="due"?sortDue(I.filter(function(it){return srsDue(it.id);})).slice(0,REVCAP):weightPick(I.filter(function(it){return srsTough(it.id);}),REVCAP);
+      if(!L.length)return;var dd=L.filter(function(it){return FDBY[it.id];}).map(function(it){return it.id;}),ww=L.filter(function(it){return !FDBY[it.id];}).map(function(it){return it.id;});
+      startQS(buildCustom(dd,ww,L.length,{nd:dd.length,k:"plan|"+year,nm:k==="due"?"Today’s reviews":"Tough ones"}));});});
     fdlEl.querySelectorAll("[data-day]").forEach(function(b){b.addEventListener("click",function(){planDay=+b.getAttribute("data-day");drawPlan();window.scrollTo(0,document.getElementById("p-fdl").offsetTop-10);});});
     fdlEl.querySelectorAll("[data-ps]").forEach(function(row){row.addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b||b.disabled)return;var k=row.getAttribute("data-ps"),v=b.getAttribute("data-v");
       if(k==="preset")o.mods=pre.filter(function(p){return p[0]===v;})[0][2].slice();else if(k==="words")o.words=v==="1";else if(k==="medset")o.medset=v;
@@ -3065,6 +3160,10 @@ h2.sec:first-child{margin-top:0}
   }
 
   /* ================= actions ================= */
+  /* keys pick an answer during a round: a-f or 1-6 */
+  document.addEventListener("keydown",function(e){if(G.view!=="game"||e.ctrlKey||e.metaKey||e.altKey)return;var t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;
+    var k=/^[1-6]$/.test(e.key)?+e.key-1:/^[a-fA-F]$/.test(e.key)?"abcdef".indexOf(e.key.toLowerCase()):-1;if(k<0)return;
+    var b=panel.querySelector('.qopt[data-v="'+k+'"]');if(b&&!b.disabled){e.preventDefault();b.click();}});
   panel.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT"||b.disabled)return;act(b.getAttribute("data-a"),b.getAttribute("data-v"));});
   panel.addEventListener("change",function(e){var b=e.target;if(b&&b.getAttribute&&b.getAttribute("data-a")==="open"&&amHost()){G.api.set(igPath("open"),!!b.checked).catch(function(){});toast(b.checked?"Open to Quick match":"Invite link only");}});
   panel.addEventListener("input",function(e){if(e.target&&e.target.id==="ig-uname")G.nameDraft=e.target.value;});
