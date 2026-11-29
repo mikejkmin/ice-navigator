@@ -2154,11 +2154,11 @@ h2.sec:first-child{margin-top:0}
     return h;}
   /* when several answers are accepted (name ONE example, brand or generic), the tracker follows the one you are typing */
   function trackTarget(q,v){var a=String(q.a||""),cl=function(x){return String(x||"").replace(/\s*\((d\/c|dormant|tabs d\/c)\)/ig,"").trim();};
-    v=String(v||"").trim().toLowerCase().replace(/\s+/g," ");if(!v)return a;
-    var c=[cl(a)].concat((q.acc||[]).map(cl).filter(function(x){return x&&/[A-Z]/.test(x);})),best=a,bl=0;
+    v=String(v||"").trim().toLowerCase().replace(/\s+/g," ");if(!v){q._t="";return q.exA||a;}
+    var cur=q._t||q.exA||a,c=[cl(cur),cl(a)].concat((q.acc||[]).map(cl).filter(function(x){return x&&/[A-Z]/.test(x);})),best=a,bl=0;
     c.slice().forEach(function(x){var y=x.replace(/(\d)\s+(?=[^\d\s])/g,"$1");if(y!==x)c.push(y);});
     c.forEach(function(x){var l=x.toLowerCase(),n=0;while(n<l.length&&n<v.length&&l.charAt(n)===v.charAt(n))n++;if(n>bl){bl=n;best=x;}});
-    return bl>0&&best.length?best:(q.exA||a);}
+    if(bl>0&&best.length){q._t=best;return best;}return q.exA||a;}
   function pickDefault(q){if(!q.typed||q.num||q.multi)return q.a;var cl=function(x){return String(x||"").replace(/\s*\((d\/c|dormant|tabs d\/c)\)/ig,"").trim();},seen={},c=[];
     [q.a].concat(q.acc||[]).map(cl).forEach(function(x){var k=nrm(x);if(x&&!seen[k]&&(/[A-Z]/.test(x)||/\d/.test(x))){seen[k]=1;c.push(x);}});return c.length?pick(c):q.a;}
   function typedMatch(t,v){var f=function(x){return String(x).trim().toLowerCase().replace(/\s+/g," ").replace(/(\d) (?=[^\d ])/g,"$1");};return f(v)===f(t);}
@@ -2180,7 +2180,7 @@ h2.sec:first-child{margin-top:0}
     var H=hist().filter(function(x){return x.k===(QS.k||kindKey());}),before=H.slice(0,-1),pv=before[before.length-1];
     var pp=function(x){return x.n?Math.round(100*x.s/x.n):0;},best=before.reduce(function(b,x){return Math.max(b,pp(x));},-1);
     var dtxt=!pv?'First quiz for <b>'+esc(QS.nm||scopeName())+'</b> — this is your baseline.':
-      (pct>pp(pv)?'<span class="dup">▲ <b>+'+(pct-pp(pv))+' points</b> vs your last quiz ('+pp(pv)+'%)</span>':pct<pp(pv)?'<span class="ddown">▼ <b>'+(pp(pv)-pct)+' points</b> vs your last quiz ('+pp(pv)+'%)</span> — the misses are saved for “Improve my score”.':'Same as your last quiz ('+pp(pv)+'%).');
+      (pct>pp(pv)?'<span class="dup">▲ <b>+'+(pct-pp(pv))+' points</b></span> since your last quiz ('+pp(pv)+'%)':pct<pp(pv)?'<span class="ddown">▼ <b>'+(pp(pv)-pct)+' points</b> since your last quiz ('+pp(pv)+'%)</span> — the misses are saved for “Improve my score”.':'Same as your last quiz ('+pp(pv)+'%).');
     var wins=[];if(before.length&&pct>best)wins.push("New best");if(QS.fixed)wins.push("Fixed "+QS.fixed+" earlier miss"+(QS.fixed===1?"":"es"));if(QS.newM)wins.push(QS.newM+" newly mastered");if(QS.slip)wins.push(QS.slip+" moved to Relearning");
     if(QS.practice)dtxt='Typing practice: you typed out <b>'+QS.score+'</b> of '+QS.qs.length+'. Practice doesn’t change your scores or mastery.';
     if(QS.plan)dtxt=pct>=PASS?'✓ <b>Checked off:</b> Day '+QS.plan.day+' · '+esc(QS.plan.lab)+'.':'You need <b>'+PASS+'%</b> to check off Day '+QS.plan.day+' · '+esc(QS.plan.lab)+'. Retake it from the day page: questions change each time.';
