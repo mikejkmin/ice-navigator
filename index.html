@@ -483,6 +483,16 @@ h2.sec:first-child{margin-top:0}
 .qopt .qn{flex:none;font-family:var(--mono);font-size:.6875rem;color:var(--ink-3);border:1px solid var(--rule-2);border-radius:4px;padding:1px 6px;margin-top:2px}
 .qopt.right{border-color:#2E8B57;background:rgba(46,139,87,.12)}
 .qopt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.retype{margin:12px 0 0;padding:10px 12px;border:1px dashed var(--rule-2);border-radius:8px;background:var(--screen-2)}
+.retype .finput{max-width:26rem}
+.retype .finput.ok{border-color:#2E8B57;background:rgba(46,139,87,.08)}
+.track{font-family:var(--mono);font-size:1.25rem;line-height:1.6;letter-spacing:.02em;margin:0 0 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--screen);word-break:break-word}
+.track.sm{font-size:1rem;padding:6px 10px;margin:6px 0 8px}
+.track .tp{color:var(--ink-3)}.track .tk{color:#2E8B57}.track .tx{color:var(--warn);background:var(--warn-soft);border-radius:2px}
+.track .tc{box-shadow:inset 0 -2px 0 var(--accent)}
+.track.done{border-color:#2E8B57;background:rgba(46,139,87,.06)}
+.track.shake{animation:trshake .3s}
+@keyframes trshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .qfb{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:.875rem;line-height:1.55}
 .qfb.ok{background:rgba(46,139,87,.12);border-left:3px solid #2E8B57}
 .qfb.no{background:var(--warn-soft);border-left:3px solid var(--warn)}
@@ -598,11 +608,11 @@ h2.sec:first-child{margin-top:0}
           <li>Always confirm with the original source.</li>
           <li>Check your exam rules for permitted resources.</li>
           <li>Rules and coverage reflect BC as of September 2026.</li>
-          <li>No sign-up. Anonymous stats help us improve the site, and your progress stays in your browser.</li>
+          <li>No sign-up and no tracking. Your progress stays in your browser.</li>
         </ul>
 
         <p class="lbl ab-h">Special thanks</p>
-        <ul class="ab-thanks"><li>Taylor Ko</li><li>Hanseong Kim</li><li>Lance Go</li><li>Iris Han</li><li>Jay Dorani</li></ul>
+        <ul class="ab-thanks"><li>Taylor Ko</li><li>Alex Kim</li><li>Lance Go</li><li>Iris Han</li><li>Jay Dorani</li><li>Tina Nguyen</li></ul>
 
         <p class="ab-mail"><span class="lbl">Feedback</span><br><a href="mailto:mikemin@student.ubc.ca">mikemin@student.ubc.ca</a></p>
         <p class="ab-fine">Independent student project. Not affiliated with or endorsed by UBC or the Faculty of Pharmaceutical Sciences. Linked resources and trademarks belong to their owners; to request a change or removal, email above.</p>
@@ -635,6 +645,7 @@ h2.sec:first-child{margin-top:0}
     {id:"medsask",g:"General",n:"medSask",d:"Minor ailment &amp; contraception algorithms · free BCPhA account needed",u:"https://member.bcpharmacy.ca/BCP/Contact_Management/Sign_In.aspx?WebsiteKey=5d0b6fee-4ff7-4dca-8a6a-10484c27f6fc&LoginRedirect=true&returnurl=%2fbcp%2fSSO%2fMedSSO.aspx%3fSAMLRequest%3dfVNdb9owFH3vr0B5JwkZTYoFkTLYBxIliLBq2stk7JthLbEzX6ej%252F36OQ9toavGDJV%252Bfc%252B69x9dzpHXVkKw1J7mHPy2guRnZda4ricRdLrxWS6IoCiSS1oDEMFJk9xsS%252BSFptDKKqcr7j3adRRFBG6FkT1uvFl6%252B%252FbTJv6y3P%252BNkVsZlPJ3ehdNyErHjrGRRlISUl5zTaZnwKGHsNumpD6DR6iw8K9tHdlo9Cg56a7MuvHvgBcXflzyILawlGiqNZYRRPA5n4yg5RB%252FIJCbh3Y8et7I2CEmNEz4Z0yAJghrqI2j%252FyJoT1TVlTz6jgT0FRZEHXZoi9yk255cqnC8fheRC%252Frpux7EHIfl6OOzGu7w49CLZs01LJbGtQRegHwWDb%252FvNsC6OtkO%252FdbutqbM%252FYD3DS53QvIsR175O3yW2Nts8GEJfyQ3p%252FFyvdqoS7MnFu%252FVZWSvM%252B91N%252FImLCD4uHZRATUWVca4B0XvRyapK%252FV1qoMa%252BmdEteKMgHSS%252FzCZwN6nWDgNnM1qquqFaYPdMcKbMXNp9bXkIX1Z27PZQplcnkxHW4Wz4%252B204u9jxpkxvTnClwPTm%252BXr4wdJ%252F%26RelayState%3d%252F%26SigAlg%3dhttp%253A%252F%252Fwww.w3.org%252F2001%252F04%252Fxmldsig-more%2523rsa-sha256%26Signature%3dCzvThwCDIiT%252B%252FTbHTcPt%252FnFfmcc0%252BhvJFIPTYdgzoujn8iXzCUh9xdGy7OUPw2J9xT1D%252BnjyGfJVzIeFywlGgQ57zXqZzxDUmy4RiQnXEFcFMIuYqNVzPDxhzgchwUyfpJmio41JjalffBEepX6YEcvDBtEJ01NtwiVWSgjCX3rDueR9vINxNQcV6i2j4INZOq0ZMHpbgckFccECcpQX4yGq86xefAKyTmItkjMJcZJ5%252Fa%252B0jcmS8kPJWz8uCmCmrnajkQHXQmmTa81ctunTsNs6qhX2xFTgVq4PeP3JEmx8iSTKSyYWkL34qGVBVo0fx2jpVYwckchQ5ROYQLMCwQ%253D%253D",lg:"BCPhA",alt:"https://www.bcpharmacy.ca/medsask",altd:"BCPhA medSask page",k:"medsask med sask minor ailment algorithm checklist self care macs prescribing saskatchewan bcpha"},
     {id:"antibiogram",g:"General",n:"Firstline",d:"Antibiograms",u:"https://app.firstline.org/en/locations",
       sub:[["Vancouver Coastal Health","https://app.firstline.org/en/clients/741-vancouver-coastal-health/teams"],["BC Children’s Hospital","https://app.firstline.org/en/clients/38-bc-childrens-hospital/teams"],["BC Women’s Hospital","https://app.firstline.org/en/clients/39-bc-womens-hospital/teams"],["Providence Health Care","https://app.firstline.org/en/clients/2-providence/teams"],["Azar Lab (addiction)","https://www.azarlab.com/firstline"]],k:"firstline antibiogram susceptibility sensitivity local resistance antimicrobial stewardship guidelines hospital health authority"},
+    {id:"vhtools",g:"General",n:"VCH Prescribing Tools",d:"Vancouver Acute Pharmaceutical Sciences dosing charts: renal dosing, vancomycin, opioid conversions, electrolytes",u:"https://www.vhpharmsci.com/prescribing-tools",k:"vch vgh vancouver acute pharmaceutical sciences prescribing tools dosing charts vancomycin renal creatinine clearance equianalgesic opioid potassium ace inhibitor comparison"},
     {id:"bccdc",g:"Infectious diseases",n:"BCCDC Communicable Disease Manual",d:"Provincial guidance including the immunization chapter.",u:"http://www.bccdc.ca/health-professionals/clinical-resources/communicable-disease-control-manual",k:"bccdc communicable disease immunization vaccine sti tb provincial"},
     {id:"betalactam",g:"Infectious diseases",n:"BCCDC beta-lactam allergy toolkit",d:"Cross-reactivity and delabelling — BC's own guidance.",u:"https://www.bccdc.ca/Documents/PACE%20Beta-lactam%20Allergy%20Delabeling%20Toolkit.pdf",k:"beta lactam penicillin cephalosporin allergy cross reactivity delabel"},
     {id:"drugsint",g:"Infectious diseases",n:"Drugs.com interaction checker",d:"Quick second opinion on a pair.",u:"https://www.drugs.com/drug_interactions.html",k:"interaction checker drug pair"},
@@ -1918,7 +1929,7 @@ h2.sec:first-child{margin-top:0}
     if(!items.length&&!(QSET.miss&&icMiss)&&!tItems.length)return null;
     var noDrug=!items.length,onlyIc=noDrug&&QSET.miss&&icMiss;if(noDrug)items=[{id:"_ic"}];
     var types=QSET.set==="calc"?["calc"]:QSET.set==="drugs"?(onlyIc?["ic"]:curTypes()):QSET.set==="parts"?["fwd","rev"]:QSET.set==="ismp"?["fwd","rev","rev","cor","tf"]:["fwd","rev","tf"];
-    if(QSET.mode==="typed"){ /* typing only: keep the question types that have a typed answer */
+    if(tyMode()){ /* typing only: keep the question types that have a typed answer */
       var tyOK=types.filter(function(t){return t==="calc"||t==="bg"||t==="gb"||t==="cl"||t==="fm"||(t==="rev"&&/^(latin|med|med2|terms|parts)$/.test(QSET.set))||(t==="fwd"&&/^(latin|med|med2)$/.test(QSET.set));});
       if(!tyOK.length&&QSET.set==="drugs")tyOK=["bg","gb"];
       if(tyOK.length)types=tyOK;
@@ -1933,18 +1944,18 @@ h2.sec:first-child{margin-top:0}
       if(d){if((tp==="bg"||tp==="gb")&&!d.b.length)continue;if(tp==="cl"&&!d.c)continue;if(tp==="fm"&&!formLines(d).length)continue;}
       if(d&&tp==="fm"&&year==="PY3"&&d.y<3)continue;
       var canType=(d&&(tp==="bg"||tp==="gb"||tp==="cl"||tp==="fm"))||(/^(latin|med|med2|terms|parts)$/.test(QSET.set)&&tp==="rev")||(/^(latin|med|med2)$/.test(QSET.set)&&tp==="fwd");
-      var typed=canType&&(QSET.mode==="typed"||(QSET.mode==="mix"&&Math.random()<0.4));
+      var typed=canType&&(tyMode()||(QSET.mode==="mix"&&Math.random()<0.4));
       var q=tp==="calc"?calcQ(it.calc):tp==="ic"?makeQ(it,tp,typed):makeAny(it,tp,typed);
       if(!q||(!q.typed&&(!q.o||q.o.length<2)))continue;
-      if(QSET.mode==="typed"&&canType&&!q.typed&&tries<QSET.len*5)continue; /* typing: skip True/False and other non-typed variants */
+      if(tyMode()&&canType&&!q.typed&&tries<QSET.len*5)continue; /* typing: skip True/False and other non-typed variants */
       if(qs.some(function(z){return z.id===q.id&&z.type===q.type;})&&tries<items.length*2)continue;
       qs.push(q);
     }
     var tt=0,nD=qs.length;
-    while(qs.length<nD+nT&&tt<nT*6){tt++;var tyMix=QSET.mode==="typed"||(QSET.mode==="mix"&&Math.random()<0.4);var tq=tyMix?makeAny(pick(tItems),"rev",true):makeAny(pick(tItems),pick(["fwd","rev","tf"]),false);
+    while(qs.length<nD+nT&&tt<nT*6){tt++;var tyMix=tyMode()||(QSET.mode==="mix"&&Math.random()<0.4);var tq=tyMix?makeAny(pick(tItems),"rev",true):makeAny(pick(tItems),pick(["fwd","rev","tf"]),false);
       if(!tq||(!tq.typed&&(!tq.o||tq.o.length<2)))continue;if(qs.some(function(z){return z.id===tq.id&&z.type===tq.type;})&&tt<nT*4)continue;qs.push(tq);}
     if(nT)qs=shuffle(qs);
-    return {qs:qs,i:0,score:0,log:[],set:QSET.set,mode:QSET.mode,done:false,t:Date.now(),k:kindKey(),nm:scopeName(),focus:QSET.focus,fixed:0,newM:0};
+    return {qs:qs,i:0,score:0,log:[],set:QSET.set,mode:QSET.mode,practice:QSET.mode==="practice",done:false,t:Date.now(),k:kindKey(),nm:scopeName(),focus:QSET.focus,fixed:0,newM:0};
   }
   function fmtD(t){var d=new Date(t);return d.toLocaleDateString(undefined,{month:"short",day:"numeric"});}
   function progHTML(){
@@ -1992,8 +2003,8 @@ h2.sec:first-child{margin-top:0}
         (QSET.topic?'<select id="qcls" class="fselect" aria-label="Class"><option value="">All classes</option>'+clss.map(function(c){return '<option value="'+esc(c)+'"'+(c===QSET.cls?' selected':'')+'>'+esc(c.split(" › ")[1])+'</option>';}).join("")+'</select>':'')+'</div>'+
         '<p class="lbl">Medical terminology</p>'+chipRow("mix",[["0","Drugs only"],["1","Mix in medical terms"]],QSET.mixTerms?"1":"0",false)+'<p class="hintline" style="margin-top:-4px">Mix in: about 1 in 4 questions come from the medical terms and word parts (prefixes, suffixes, roots).</p>';
     }
-    h+='<p class="lbl">Answer by</p>'+chipRow("mode",[["mc","Multiple choice"],["mix","Mix"],["typed","Typing"]],QSET.mode,false)+
-      '<p class="hintline" style="margin-top:-4px">'+(QSET.mode==="typed"?(QSET.set==="ismp"?'ISMP questions can’t be typed, so this list stays multiple choice.':'Typing only asks questions you can type: brand and generic names, the abbreviation, term or word part from its meaning, and calculations.'):'Fill in the blank is used for brand and generic names, Latin and medical abbreviations, medical terms, word parts and calculations. Everything else is multiple choice or True/False.')+'</p>'+
+    h+='<p class="lbl">Answer by</p>'+chipRow("mode",[["mc","Multiple choice"],["mix","Mix"],["typed","Typing"],["practice","Typing practice"]],QSET.mode,false)+
+      '<p class="hintline" style="margin-top:-4px">'+(QSET.mode==="practice"?'Typing practice: the answer is shown and you type it out, letter by letter, to build memory and spelling. It doesn’t count toward your scores or mastery. Press Enter on an empty box to skip.':QSET.mode==="typed"?(QSET.set==="ismp"?'ISMP questions can’t be typed, so this list stays multiple choice.':'Typing only asks questions you can type: brand and generic names, the abbreviation, term or word part from its meaning, and calculations.'):'Fill in the blank is used for brand and generic names, Latin and medical abbreviations, medical terms, word parts and calculations. Everything else is multiple choice or True/False.')+'</p>'+
       '<p class="lbl">Length</p>'+chipRow("len",[["10","10"],["20","20"],["40","40"]],String(QSET.len),false)+
       '<p class="lbl">Focus</p>'+chipRow("focus",[["all","Everything"],["weak","Improve my score"],["miss","Only my misses ("+mc+")"]],QSET.focus,false)+
       '<p class="hintline" style="margin-top:-4px">Improve my score: skips what you’ve mastered and starts with what you miss most.</p>'+
@@ -2022,13 +2033,16 @@ h2.sec:first-child{margin-top:0}
     if(left<=0){if(cur==="fdl"&&ftab==="quiz"&&QS.showing)drawQ();}else if(el)el.textContent=qmmss(left)+" left";},1000);
   function drawQ(){
     if(QS.deadline&&!QS.done&&Date.now()>QS.deadline&&QS.i<QS.qs.length){QS.timeUp=1;QS.i=QS.qs.length;}
-    if(QS.i>=QS.qs.length){if(!QS.rec){QS.rec=1;var H=hist();H.push({t:Date.now(),k:QS.k||kindKey(),n:QS.qs.length,s:QS.score,f:QS.focus||"all"});saveJ(HKEY,H.slice(-300));}
+    if(QS.i>=QS.qs.length){if(QS.practice)QS.rec=1;if(!QS.rec){QS.rec=1;var H=hist();H.push({t:Date.now(),k:QS.k||kindKey(),n:QS.qs.length,s:QS.score,f:QS.focus||"all"});saveJ(HKEY,H.slice(-300));}
       if(QS.plan&&!QS.planRec){QS.planRec=1;setDone(QS.plan.sig,QS.plan.key,QS.qs.length?Math.round(100*QS.score/QS.qs.length):0);}
       QS.done=true;QS.showing=false;saveJ(QKEY,QS);drawSummary();return;}
     var q=QS.qs[QS.i],ans=QS.log[QS.i];
     var h='<div class="qbar"><span>Question '+(QS.i+1)+' / '+QS.qs.length+'</span><span>Score '+QS.score+(QS.i||ans?' · '+Math.round(100*QS.score/(QS.i+(ans?1:0)||1))+'%':'')+'</span>'+(QS.deadline?'<span id="qtime" style="font-weight:700;color:var(--ink)">'+qmmss(QS.deadline-Date.now())+' left</span>':'')+'<button class="btn" id="qquit">'+(QS.deadline?'Pause view':'Save &amp; exit')+'</button></div>'+
       '<div class="qcard">'+(q.old?'<p class="lbl" style="margin:0 0 6px">From an earlier day</p>':'')+'<p class="qp">'+q.p+'</p>';
-    if(q.multi){
+    if(QS.practice&&!ans){
+      h+='<p class="lbl" style="margin:0 0 6px">Type the answer</p><div class="track" id="qtrack">'+trackHTML(q.a,"")+'</div>'+
+        '<div class="frow"><input id="qpr" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it exactly as shown"></div>';
+    } else if(q.multi){
       var sel=QS.sel||[];
       h+='<div class="qopts">'+q.o.map(function(o,i){var cls="",on=ans?(ans.sel||[]).indexOf(o)>-1:sel.indexOf(o)>-1;
         if(ans){if(q.ans.indexOf(o)>-1)cls=" right";else if(on)cls=" wrong";}else if(on)cls=" picked";
@@ -2041,11 +2055,19 @@ h2.sec:first-child{margin-top:0}
         return '<button class="qopt'+cls+'" data-i="'+i+'"'+(ans?' disabled':'')+'><span class="qn">'+letter(i)+'</span>'+esc(o)+'</button>';}).join("")+'</div>';
     }
     if(ans){h+='<div class="qfb '+(ans.ok?'ok':'no')+'">'+(ans.ok?'Correct.':(ans.pts>0?'Partly right ('+sc2(ans.pts)+' / 1). ':ans.near&&!q.nonear?(q.num?'Close, but check your math and rounding. ':'Almost — check the spelling. '):'Not quite. ')+(q.multi?'Correct answers: ':'Answer: ')+'<b>'+esc(q.a)+'</b>')+(q.alsoShow&&q.type==="gb"?'<br><span class="dim">All brands: '+esc(q.alsoShow)+'</span>':'')+'<div class="qex">'+q.ex+'</div></div>'+
+      (canRetype(q,ans)?'<div class="retype"><label class="lbl" for="qre">Type it to remember it</label><div class="track sm" id="qretrack">'+trackHTML(q.a,"")+'</div><div class="frow"><input id="qre" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the answer, or press Enter to skip"'+(q.num?' inputmode="decimal"':'')+'></div><p class="hintline" id="qremsg" style="margin-top:6px">Optional. Typing it once helps it stick.</p></div>':'')+
       '<div class="btnrow" style="justify-content:flex-start"><button class="btn primary" id="qnext">'+(QS.i+1<QS.qs.length?'Next':'Finish')+'</button></div>';}
     h+='</div><p class="hintline">Keys: a–e (or 1–5) to answer · Enter for next.</p>';
     fdlEl.innerHTML=h;
     document.getElementById("qquit").addEventListener("click",function(){QS.showing=false;saveJ(QKEY,QS);drawQuiz();});
-    if(!ans){
+    if(!ans&&QS.practice){
+      var pin=document.getElementById("qpr"),tr=document.getElementById("qtrack");pin.focus();
+      pin.addEventListener("input",function(){tr.innerHTML=trackHTML(q.a,pin.value);tr.classList.toggle("done",typedMatch(q.a,pin.value));});
+      pin.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();var v=pin.value;
+        if(!v.trim()){QS.log[QS.i]={v:"",ok:false,skip:1};QS.i++;saveJ(QKEY,QS);drawQ();return;}
+        if(typedMatch(q.a,v)){QS.log[QS.i]={v:v,ok:true};QS.score=Math.round((QS.score+1)*100)/100;QS.i++;saveJ(QKEY,QS);drawQ();}
+        else tr.classList.add("shake"),setTimeout(function(){tr.classList.remove("shake");},350);});
+    } else if(!ans){
       if(q.multi){
         fdlEl.querySelectorAll(".qopt").forEach(function(b){b.addEventListener("click",function(){var o=q.o[+b.getAttribute("data-i")],sel=QS.sel||[];var j=sel.indexOf(o);if(j>-1)sel.splice(j,1);else sel.push(o);QS.sel=sel;drawQ();});});
         document.getElementById("qsubmit").addEventListener("click",function(){var sel=(QS.sel||[]).slice();if(!sel.length)return;
@@ -2060,12 +2082,33 @@ h2.sec:first-child{margin-top:0}
         document.getElementById("qcheck").addEventListener("click",chk);
         inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();chk();}});
       } else fdlEl.querySelectorAll(".qopt").forEach(function(b){b.addEventListener("click",function(){var o=q.o[+b.getAttribute("data-i")];answer({v:o,ok:nrm(o)===nrm(q.a)||q.acc.some(function(a){return nrm(a)===nrm(o);})});});});
-    } else document.getElementById("qnext").addEventListener("click",nextQ);
+    } else {document.getElementById("qnext").addEventListener("click",nextQ);
+      var re=document.getElementById("qre");
+      if(re){var done=false,msg=document.getElementById("qremsg"),rt=document.getElementById("qretrack");
+        re.addEventListener("input",function(){rt.innerHTML=trackHTML(q.a,re.value);rt.classList.toggle("done",typedMatch(q.a,re.value));});
+        re.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();var v=re.value.trim();
+          if(!v||done){nextQ();return;}
+          if(retypeOk(q,v)){done=true;re.classList.add("ok");msg.innerHTML='✓ Got it. Press Enter for the next question.';}
+          else{msg.innerHTML='Not quite. Check the answer above and try again, or clear the box and press Enter to skip.';re.select();}});}
+    }
+  }
+  function tyMode(){return QSET.mode==="typed"||QSET.mode==="practice";}
+  /* live letter-by-letter tracker, like typing practice */
+  function trackHTML(t,v){t=String(t||"");v=String(v||"");var h="",i;
+    for(i=0;i<t.length;i++){var c=t.charAt(i),cls=i>=v.length?"tp":(v.charAt(i).toLowerCase()===c.toLowerCase()?"tk":"tx");h+='<span class="'+cls+(i===v.length?' tc':'')+'">'+(c===" "?"&nbsp;":esc(c))+'</span>';}
+    for(i=t.length;i<v.length;i++)h+='<span class="tx">'+esc(v.charAt(i))+'</span>';
+    return h;}
+  function typedMatch(t,v){return String(v).trim().toLowerCase().replace(/\s+/g," ")===String(t).trim().toLowerCase().replace(/\s+/g," ");}
+  function canRetype(q,ans){return !!ans&&!ans.ok&&!q.multi&&!(q.o&&q.o.length===2&&q.o[0]==="True");}
+  function retypeOk(q,v){
+    if(q.num){var mm=v.replace(/,/g,"").match(/-?\d*\.?\d+/),mv=mm?parseFloat(mm[0]):NaN;return Math.abs(mv-q.val)<=q.tol+1e-9;}
+    var nv=nrm(q.abbr?v.replace(/\./g,""):v);
+    return [q.a].concat(q.acc||[]).some(function(a){return nrm(q.abbr?String(a).replace(/\./g,""):a)===nv;});
   }
   function sc2(v){return String(Math.round(v*100)/100);}
   function answer(a){var q=QS.qs[QS.i];QS.log[QS.i]=a;QS.score=Math.round((QS.score+(a.pts!=null?a.pts:(a.ok?1:0)))*100)/100;
     var wasMiss=!!misses()[q.id],wasM=mastered(q.id),z=recordStat(q.id,a.ok);if(a.ok&&wasMiss)QS.fixed=(QS.fixed||0)+1;if(!wasM&&z[2]>=3)QS.newM=(QS.newM||0)+1;
-    markMiss(q.id,!a.ok);saveJ(QKEY,QS);drawQ();var n=document.getElementById("qnext");if(n)n.focus();}
+    markMiss(q.id,!a.ok);saveJ(QKEY,QS);drawQ();var re=document.getElementById("qre"),n=document.getElementById("qnext");if(re)re.focus();else if(n)n.focus();}
   function nextQ(){QS.i++;saveJ(QKEY,QS);drawQ();}
   function drawSummary(){
     var wrong=QS.qs.filter(function(q,i){return !QS.log[i]||!QS.log[i].ok;}),unans=QS.qs.filter(function(q,i){return !QS.log[i];}).length;
@@ -2075,6 +2118,7 @@ h2.sec:first-child{margin-top:0}
     var dtxt=!pv?'First quiz for <b>'+esc(QS.nm||scopeName())+'</b> — this is your baseline.':
       (pct>pp(pv)?'▲ <b>+'+(pct-pp(pv))+' points</b> vs your last quiz ('+pp(pv)+'%)':pct<pp(pv)?'▼ <b>'+(pp(pv)-pct)+' points</b> vs your last quiz ('+pp(pv)+'%) — the misses are saved for “Improve my score”.':'Same as your last quiz ('+pp(pv)+'%).');
     var wins=[];if(before.length&&pct>best)wins.push("New best");if(QS.fixed)wins.push("Fixed "+QS.fixed+" earlier miss"+(QS.fixed===1?"":"es"));if(QS.newM)wins.push(QS.newM+" newly mastered");
+    if(QS.practice)dtxt='Typing practice: you typed out <b>'+QS.score+'</b> of '+QS.qs.length+'. Practice doesn’t change your scores or mastery.';
     if(QS.plan)dtxt=pct>=PASS?'✓ <b>Checked off:</b> Day '+QS.plan.day+' · '+esc(QS.plan.lab)+'.':'You need <b>'+PASS+'%</b> to check off Day '+QS.plan.day+' · '+esc(QS.plan.lab)+'. Retake it from the day page: questions change each time.';
     fdlEl.innerHTML='<div class="qcard"><p class="qp">'+QS.score+' / '+QS.qs.length+' <span class="dim">('+pct+'%)</span></p>'+
       (QS.timeUp?'<p class="delta">⏱ <b>Time’s up.</b> '+unans+' question'+(unans===1?'':'s')+' left unanswered (counted as wrong).</p>':'')+'<p class="delta">'+dtxt+'</p>'+(wins.length?'<div class="wins">'+wins.map(function(w){return '<span>'+esc(w)+'</span>';}).join("")+'</div>':'')+
@@ -2365,7 +2409,7 @@ h2.sec:first-child{margin-top:0}
     var types=it.d?drugTypes(it.d):wordTypes(it);
     for(var k=0;k<6;k++){var tp=pick(types);
       var canType=(it.d&&(tp==="bg"||tp==="gb"||tp==="cl"||tp==="fm"))||("lmntp".indexOf(it.id.charAt(0))>-1&&tp==="rev")||("lmn".indexOf(it.id.charAt(0))>-1&&tp==="fwd");
-      var typed=canType&&(QSET.mode==="typed"||(QSET.mode==="mix"&&Math.random()<0.35));
+      var typed=canType&&(tyMode()||(QSET.mode==="mix"&&Math.random()<0.35));
       var q=makeAny(it,tp,typed);if(q)return q;}
     return null;
   }
@@ -3351,10 +3395,11 @@ h2.sec:first-child{margin-top:0}
   var refList=document.getElementById("reflist"),chipsEl=document.getElementById("chips"),grp="";
   /* pinned links: each student's own list, saved on this device */
   var redit=false,rresetArm=false;
-  var DEFPINS=["cps","lexi","bugs","pedmed","natmed","medsask","antibiogram","lcardp","dsr"];
+  var DEFPINS=["cps","lexi","bugs","pedmed","natmed","medsask","antibiogram","lcardp","dsr","vhtools"];
   function defPins(){return DEFPINS.filter(function(id){return REFS.some(function(r){return r.id===id;});});}
   function pinState(){var v=null;try{v=JSON.parse(S.get("nav.refs.pins","")||"null");}catch(e){}
     if(!v||!v.ids)v={ids:defPins(),own:[]};if(!v.own)v.own=[];
+    if(!S.get("nav.refs.add.vhtools","")){S.set("nav.refs.add.vhtools","1");if(v.ids.indexOf("vhtools")<0&&S.get("nav.refs.pins","")){v.ids.push("vhtools");savePins(v);}}
     v.ids=v.ids.filter(function(id){return id.indexOf("u:")===0?v.own.some(function(o){return o.id===id;}):REFS.some(function(r){return r.id===id;});});return v;}
   function savePins(v){S.set("nav.refs.pins",JSON.stringify(v));}
   function ownRefs(){var v;try{v=JSON.parse(S.get("nav.refs.pins","")||"null");}catch(e){}return ((v&&v.own)||[]).map(function(o){return {id:o.id,g:"Pinned",n:esc(o.n),d:esc(o.d||""),u:o.u,k:"",own:1};});}
@@ -3426,7 +3471,9 @@ h2.sec:first-child{margin-top:0}
      Only totals go to the database, as "+1 on this counter" for the month (u/YYYY-MM/category/key).
      No IDs, names, full links or anything about who did it. Not sent when testing from your own computer. */
   var UQ={},UN=0,UT=0,UMAX=400;
+  var UTRACK=false; /* usage counts are switched off. Set to true to turn them back on. */
   var UOK=(function(){try{
+    if(!UTRACK)return false;
     if(window.__UTEST)return true;
     if(location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))return false;
     return !!(FB_CONFIG&&FB_CONFIG.databaseURL);}catch(e){return false;}})();
