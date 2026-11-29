@@ -487,10 +487,10 @@ h2.sec:first-child{margin-top:0}
 .retype .finput{max-width:26rem}
 .retype .finput.shake{animation:trshake .25s;border-color:var(--warn)}.hintline.bad{color:var(--warn)}
 .retype .finput.ok{border-color:#2E8B57;background:rgba(46,139,87,.08)}
-.track{font-family:var(--mono);font-size:1.25rem;line-height:1.6;letter-spacing:.02em;margin:0 0 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--screen);word-break:break-word}
+.track{font-family:var(--ui);font-size:1.25rem;line-height:1.6;letter-spacing:.03em;margin:0 0 10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--screen);word-break:break-word}
 .track.sm{font-size:1rem;padding:6px 10px;margin:6px 0 8px}
 .track .tp{color:var(--ink-3)}.track .tk{color:#2E8B57}.track .tx{color:var(--warn);background:var(--warn-soft);border-radius:2px}
-.track .tc{box-shadow:inset 0 -2px 0 var(--accent)}
+.track .tc{box-shadow:0 3px 0 -1px var(--accent)}
 .track.done{border-color:#2E8B57;background:rgba(46,139,87,.06)}
 .track.shake{animation:trshake .3s}
 @keyframes trshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
@@ -1906,7 +1906,7 @@ h2.sec:first-child{margin-top:0}
           if(Math.random()<0.4)q.p+=' <span class="dim">(generic name only)</span>';}q.a=d.k;q.acc=[d.k,d.g].concat(FD.filter(function(y){return y.b.some(function(b){return nrm(b)===nrm(br);});}).map(function(y){return y.k;}));
         q.typed=typed;if(!typed)q.o=mcFrom(d.k,poolPrefer(R.cls.concat(R.top),R.all,function(y){return y.k;}),q.acc);}
       else if(type==="gb"){var ans=pick(d.b);q.p=(typed&&Math.random()<0.5?'What is the brand name for <b>'+esc(d.k)+'</b>?':'Brand name for <b>'+esc(d.k)+'</b>?')+(d.b.length>1?' <span class="dim">(any listed brand)</span>':typed&&Math.random()<0.3?' <span class="dim">(brand name only)</span>':'');q.a=ans;
-        var sameGen=FD.filter(function(y){return first(y.k)===first(d.k);});q.acc=[].concat.apply([],sameGen.map(function(y){return y.b;}));q.alsoShow=d.b.join(", ");
+        var ck=function(y){return comboParts(y).map(first).join("+");},sameGen=FD.filter(function(y){return isCombo(d)?isCombo(y)&&ck(y)===ck(d):!isCombo(y)&&first(y.k)===first(d.k);});q.acc=[].concat.apply([],sameGen.map(function(y){return y.b;}));q.alsoShow=d.b.join(", ");
         q.typed=typed;if(!typed)q.o=mcFrom(ans,poolPrefer(R.cls.concat(R.top),R.all,function(y){return y.b.length?pick(y.b):"";}).filter(Boolean),q.acc);}
       else if(type==="cl"){q.p='Therapeutic class of <b>'+esc(d.k)+'</b>?';q.a=d.c;q.acc=[d.c];
         q.o=mcFrom(d.c,poolPrefer(R.top.filter(function(y){return y.c!==d.c;}),R.all,function(y){return y.c;}).filter(Boolean),FD.filter(function(y){return first(y.k)===first(d.k);}).map(function(y){return y.c;}));}
