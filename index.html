@@ -1892,6 +1892,8 @@ h2.sec:first-child{margin-top:0}
   }
   function poolPrefer(prim,sec,f){var a=shuffle(prim.map(f)),b=shuffle(sec.map(f));return a.concat(b);}
 
+  /* a "brand" that is just the generic name (Cefazolin, Colchicine, Acetaminophen with Codeine Elixir) gives the answer away */
+  function gname(b,d){var nb=nrm(b);return comboParts(d).concat([d.k,d.g]).some(function(x){var f=nrm(first(x));return f.length>3&&nb.indexOf(f)>-1;});}
   function makeQ(it,type,typed){
     var d=it.d,x=it.x,q={id:it.id,type:type,typed:false};
     if(it.ic){var r=it.ic,pa=plain(r.b.replace(/<br\s*\/?>/gi," · "));q.p=r.f;q.a=pa;q.acc=[pa];
@@ -1900,13 +1902,14 @@ h2.sec:first-child{margin-top:0}
       q.ex=r.f.replace(/<br\s*\/?>/gi," ")+' → <b>'+r.b+'</b>';return q;}
     if(d){
       var R=relatedDrugs(d);
-      if(type==="bg"){var br=pick(d.b);q.p='Generic name for <b>'+esc(br)+'</b>?';
+      if(type==="bg"||type==="gb"){var realB=d.b.filter(function(b){return !gname(b,d);});if(!realB.length)return null;}
+      if(type==="bg"){var br=pick(realB);q.p='Generic name for <b>'+esc(br)+'</b>?';
         if(typed&&Math.random()<0.45){var sl0=strengthLines(d).filter(function(z){return z.unit!=="%";}),st0=sl0.length&&Math.random()<0.5?pick(sl0):null;
           q.p=st0?'Your patient asks you for <b>'+esc(br)+'</b> '+fmtN(pick(st0.vals))+' '+esc(st0.unit)+' '+esc(formWord(st0.lab))+'. What is the generic name for this product?':pick(['Your patient asks for a refill of their <b>'+esc(br)+'</b>. What is the generic name for this drug?','What is the generic name of <b>'+esc(br)+'</b>?']);
           if(Math.random()<0.4)q.p+=' <span class="dim">(generic name only)</span>';}q.a=d.k;q.acc=[d.k,d.g].concat(FD.filter(function(y){return y.b.some(function(b){return nrm(b)===nrm(br);});}).map(function(y){return y.k;}));
         q.typed=typed;if(!typed)q.o=mcFrom(d.k,poolPrefer(R.cls.concat(R.top),R.all,function(y){return y.k;}),q.acc);}
-      else if(type==="gb"){var ans=pick(d.b);q.p=(typed&&Math.random()<0.5?'What is the brand name for <b>'+esc(d.k)+'</b>?':'Brand name for <b>'+esc(d.k)+'</b>?')+(d.b.length>1?' <span class="dim">(any listed brand)</span>':typed&&Math.random()<0.3?' <span class="dim">(brand name only)</span>':'');q.a=ans;
-        var ck=function(y){return comboParts(y).map(first).join("+");},sameGen=FD.filter(function(y){return isCombo(d)?isCombo(y)&&ck(y)===ck(d):!isCombo(y)&&first(y.k)===first(d.k);});q.acc=[].concat.apply([],sameGen.map(function(y){return y.b;}));q.alsoShow=d.b.join(", ");
+      else if(type==="gb"){var ans=pick(realB);q.p=(typed&&Math.random()<0.5?'What is the brand name for <b>'+esc(d.k)+'</b>?':'Brand name for <b>'+esc(d.k)+'</b>?')+(d.b.length>1?' <span class="dim">(any listed brand)</span>':typed&&Math.random()<0.3?' <span class="dim">(brand name only)</span>':'');q.a=ans;
+        var ck=function(y){return comboParts(y).map(first).join("+");},sameGen=FD.filter(function(y){return isCombo(d)?isCombo(y)&&ck(y)===ck(d):!isCombo(y)&&first(y.k)===first(d.k);});q.acc=[].concat.apply([],sameGen.map(function(y){return y.b;})).filter(function(b){return !gname(b,d);});q.alsoShow=d.b.join(", ");
         q.typed=typed;if(!typed)q.o=mcFrom(ans,poolPrefer(R.cls.concat(R.top),R.all,function(y){return y.b.length?pick(y.b):"";}).filter(Boolean),q.acc);}
       else if(type==="cl"){q.p='Therapeutic class of <b>'+esc(d.k)+'</b>?';q.a=d.c;q.acc=[d.c];
         q.o=mcFrom(d.c,poolPrefer(R.top.filter(function(y){return y.c!==d.c;}),R.all,function(y){return y.c;}).filter(Boolean),FD.filter(function(y){return first(y.k)===first(d.k);}).map(function(y){return y.c;}));}
@@ -1928,8 +1931,8 @@ h2.sec:first-child{margin-top:0}
       var all=FDL.latin;
       if(type==="rev"&&hasAb){q.p='Abbreviation for <b>'+esc(x.e)+'</b>?';q.a=x.a.replace(/\*/g,"");q.acc=x.a.replace(/\*/g,"").split(/\s+or\s+/);q.acc=q.acc.concat(all.filter(function(y){return nrm(y.e)===nrm(x.e)&&y.a!=="...";}).map(function(y){return y.a.replace(/\*/g,"");}));
         q.typed=typed;q.abbr=true;if(!typed)q.o=mcFrom(q.a,shuffle(all.filter(function(y){return y.a!=="...";}).map(function(y){return y.a.replace(/\*/g,"");})),q.acc);}
-      else {q.p=hasAb?'What does <b>'+esc(x.a.replace(/\*/g,""))+'</b> mean?':'What does the Latin <b>'+esc(x.l)+'</b> mean?';q.a=x.e;q.acc=[x.e].concat(all.filter(function(y){return hasAb&&y.a===x.a;}).map(function(y){return y.e;}));
-        if(typed&&hasAb&&shortMeaning(x.e)){q.typed=true;q.p='What is the English meaning of the Latin abbreviation <b>'+esc(x.a.replace(/\*/g,""))+'</b>?';q.acc=meaningVariants(q.acc);}
+      else {q.p=hasAb?'What does <b>'+esc(x.a.replace(/\*/g,""))+'</b> mean?':'What does the Latin <b>'+esc(x.l)+'</b> mean?';q.a=x.e;q.acc=[x.e].concat(all.filter(function(y){return hasAb&&y.a!=="..."&&y.a.replace(/\*/g,"")===x.a.replace(/\*/g,"");}).map(function(y){return y.e;}));
+        if(typed&&hasAb&&shortMeaning(x.e)){q.typed=true;q.p='What is the English meaning of the Latin abbreviation <b>'+esc(x.a.replace(/\*/g,""))+'</b>?';q.acc=meaningVariants(q.acc,true);}
         else q.o=mcFrom(x.e,shuffle(all.map(function(y){return y.e;})),q.acc);}
       q.ex='<b>'+esc(x.a)+'</b> · '+esc(x.e)+' · <i>'+esc(x.l)+'</i>';return q;
     }
@@ -2095,7 +2098,7 @@ h2.sec:first-child{margin-top:0}
     var h='<div class="qbar"><span>Question '+(QS.i+1)+' / '+QS.qs.length+'</span><span>Score '+QS.score+(QS.i||ans?' · '+Math.round(100*QS.score/(QS.i+(ans?1:0)||1))+'%':'')+'</span>'+(QS.deadline?'<span id="qtime" style="font-weight:700;color:var(--ink)">'+qmmss(QS.deadline-Date.now())+' left</span>':'')+'<button class="btn" id="qquit">'+(QS.deadline?'Pause view':'Save &amp; exit')+'</button></div>'+
       '<div class="qcard">'+(q.old?'<p class="lbl" style="margin:0 0 6px">From an earlier day</p>':'')+'<p class="qp">'+q.p+'</p>';
     if(QS.practice&&!ans){
-      h+='<p class="lbl" style="margin:0 0 6px">Type the answer</p><div class="track" id="qtrack">'+trackHTML(q.a,"")+'</div>'+
+      h+='<p class="lbl" style="margin:0 0 6px">Type the answer</p><div class="track" id="qtrack">'+trackHTML(noBr(q.a),"")+'</div>'+
         '<div class="frow"><input id="qpr" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it exactly as shown"></div>';
     } else if(q.multi){
       var sel=QS.sel||[];
@@ -2111,17 +2114,17 @@ h2.sec:first-child{margin-top:0}
     }
     if(ans&&!q.exA){q.exA=pickDefault(q);saveJ(QKEY,QS);}
     if(ans){h+='<div class="qfb '+(ans.ok?'ok':'no')+'">'+(ans.ok?'Correct.':(ans.pts>0?'Partly right ('+sc2(ans.pts)+' / 1). ':ans.near&&!q.nonear?(q.num?'Close, but check your math and rounding. ':'Almost — check the spelling. '):'Not quite. ')+(q.multi?'Correct answers: ':q.type==="onex"?'Any one below works, for example ':'Answer: ')+'<b>'+esc(q.typed&&!q.multi&&q.exA?q.exA:q.a)+'</b>'+(q.typed&&q.exA&&q.type!=="onex"&&nrm(q.exA)!==nrm(q.a)?' <span class="dim">(other answers below also work)</span>':''))+(q.alsoShow&&q.type==="gb"?'<br><span class="dim">All brands: '+esc(q.alsoShow)+'</span>':'')+'<div class="qex">'+q.ex+'</div>'+formsBox(q)+'</div>'+
-      (canRetype(q,ans)?'<div class="retype"><label class="lbl" for="qre">Type it to remember it</label><div class="track sm" id="qretrack">'+trackHTML(q.exA||q.a,"")+'</div><div class="frow"><input id="qre" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the answer, then Enter"'+(q.num?' inputmode="decimal"':'')+'></div><p class="hintline" id="qremsg" style="margin-top:6px">Optional. Leave it empty and press Enter to skip. If you type it, it has to be spelled right to go on.</p></div>':'')+
+      (canRetype(q,ans)?'<div class="retype"><label class="lbl" for="qre">Type it to remember it</label><div class="track sm" id="qretrack">'+trackHTML(q.exA||noBr(q.a),"")+'</div><div class="frow"><input id="qre" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the answer, then Enter"'+(q.num?' inputmode="decimal"':'')+'></div><p class="hintline" id="qremsg" style="margin-top:6px">Optional. Press Enter on an empty box, or click Next, to move on.</p></div>':'')+
       '<div class="btnrow" style="justify-content:flex-start"><button class="btn primary" id="qnext">'+(QS.i+1<QS.qs.length?'Next':'Finish')+'</button></div>';}
     h+='</div><p class="hintline">Keys: '+(function(n){return 'a–'+"abcdef".charAt(n-1)+' or 1–'+n;})(q.o&&!q.typed?q.o.length:4)+' to answer · Enter for next.</p>';
-    fdlEl.innerHTML=h;
+    fdlEl.innerHTML=h;shownAt=Date.now();
     document.getElementById("qquit").addEventListener("click",function(){QS.showing=false;saveJ(QKEY,QS);drawQuiz();});
     if(!ans&&QS.practice){
       var pin=document.getElementById("qpr"),tr=document.getElementById("qtrack");pin.focus();
       pin.addEventListener("input",function(){var t=trackTarget(q,pin.value);tr.innerHTML=trackHTML(t,pin.value);tr.classList.toggle("done",typedMatch(t,pin.value));});
-      pin.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();var v=pin.value;
+      pin.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();if(tooSoon(e))return;var v=pin.value;
         if(!v.trim()){QS.log[QS.i]={v:"",ok:false,skip:1};QS.i++;saveJ(QKEY,QS);drawQ();return;}
-        if(typedMatch(q.a,v)){QS.log[QS.i]={v:v,ok:true};QS.score=Math.round((QS.score+1)*100)/100;QS.i++;saveJ(QKEY,QS);drawQ();}
+        if(retypeOk(q,v)){QS.log[QS.i]={v:v,ok:true};QS.score=Math.round((QS.score+1)*100)/100;QS.i++;saveJ(QKEY,QS);drawQ();}
         else tr.classList.add("shake"),setTimeout(function(){tr.classList.remove("shake");},350);});
     } else if(!ans){
       if(q.multi){
@@ -2132,20 +2135,21 @@ h2.sec:first-child{margin-top:0}
       } else if(q.typed){var inp=document.getElementById("qin");inp.focus();
         var chk=function(){var v=inp.value.trim();if(!v)return;
           if(q.num){var mm=v.replace(/,/g,"").match(/-?\d*\.?\d+/),mv=mm?parseFloat(mm[0]):NaN,okn=Math.abs(mv-q.val)<=q.tol+1e-9;answer({v:v,ok:okn,near:!okn&&Math.abs(mv-q.val)<=Math.max(q.val*0.05,0.5)});return;}
-          var nv=nrm(v);var acc=q.acc.map(function(a){return nrm(q.abbr?a.replace(/\./g,""):a);});
+          var nv=nrm(canonM(v));var acc=q.acc.concat(q.acc.map(noBr)).map(function(a){return nrm(canonM(q.abbr?a.replace(/\./g,""):a));});
           var ok=acc.indexOf(q.abbr?nv.replace(/\./g,""):nv)>-1||(!q.abbr&&!q.strict&&acc.some(function(a){return a&&nv.length>=4&&a.indexOf(nv)===0&&nv.length>=first(q.a).length;}));
           var near=!ok&&acc.some(function(a){return lev(nv,a)<=2;});answer({v:v,ok:ok,near:near});};
         document.getElementById("qcheck").addEventListener("click",chk);
-        inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();chk();}});
+        inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();if(!tooSoon(e))chk();}});
       } else fdlEl.querySelectorAll(".qopt").forEach(function(b){b.addEventListener("click",function(){var o=q.o[+b.getAttribute("data-i")];answer({v:o,ok:nrm(o)===nrm(q.a)||q.acc.some(function(a){return nrm(a)===nrm(o);})});});});
     } else {var re=document.getElementById("qre");
-      var go=function(){if(re&&re.value.trim()&&!retypeOk(q,re.value)){re.classList.remove("shake");void re.offsetWidth;re.classList.add("shake");re.focus();return;}nextQ();};
-      document.getElementById("qnext").addEventListener("click",go);
+      var go=function(viaKey){if(viaKey&&re&&re.value.trim()&&!retypeOk(q,re.value)){re.classList.remove("shake");void re.offsetWidth;re.classList.add("shake");re.focus();return;}nextQ();};
+      document.getElementById("qnext").addEventListener("click",function(){nextQ();});
       if(re){var done=false,msg=document.getElementById("qremsg"),rt=document.getElementById("qretrack");
         re.addEventListener("input",function(){var t=trackTarget(q,re.value);rt.innerHTML=trackHTML(t,re.value);rt.classList.toggle("done",typedMatch(t,re.value));});
-        re.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();go();});}
+        re.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();if(!tooSoon(e))go(true);});}
     }
   }
+  var shownAt=0;function tooSoon(e){return e.repeat||Date.now()-shownAt<350;}
   function tyMode(){return QSET.mode==="typed"||QSET.mode==="practice";}
   /* live letter-by-letter tracker, like typing practice */
   function trackHTML(t,v){t=String(t||"");v=String(v||"");var h="",i;
@@ -2153,20 +2157,22 @@ h2.sec:first-child{margin-top:0}
     for(i=t.length;i<v.length;i++)h+='<span class="tx">'+esc(v.charAt(i))+'</span>';
     return h;}
   /* when several answers are accepted (name ONE example, brand or generic), the tracker follows the one you are typing */
-  function trackTarget(q,v){var a=String(q.a||""),cl=function(x){return String(x||"").replace(/\s*\((d\/c|dormant|tabs d\/c)\)/ig,"").trim();};
+  /* typing targets drop bracketed bits: "Interleukin-5 (IL-5) Inhibitor" -> "Interleukin-5 Inhibitor" */
+  function noBr(x){var y=String(x||"").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim();return y||String(x||"").trim();}
+  function trackTarget(q,v){var a=noBr(q.a),cl=noBr;
     v=String(v||"").trim().toLowerCase().replace(/\s+/g," ");if(!v){q._t="";return q.exA||a;}
     var cur=q._t||q.exA||a,c=[cl(cur),cl(a)].concat((q.acc||[]).map(cl).filter(function(x){return x&&/[A-Z]/.test(x);})),best=a,bl=0;
     c.slice().forEach(function(x){var y=x.replace(/(\d)\s+(?=[^\d\s])/g,"$1");if(y!==x)c.push(y);});
     c.forEach(function(x){var l=x.toLowerCase(),n=0;while(n<l.length&&n<v.length&&l.charAt(n)===v.charAt(n))n++;if(n>bl){bl=n;best=x;}});
     if(bl>0&&best.length){q._t=best;return best;}return q.exA||a;}
-  function pickDefault(q){if(!q.typed||q.num||q.multi)return q.a;var cl=function(x){return String(x||"").replace(/\s*\((d\/c|dormant|tabs d\/c)\)/ig,"").trim();},seen={},c=[];
-    [q.a].concat(q.acc||[]).map(cl).forEach(function(x){var k=nrm(x);if(x&&!seen[k]&&(/[A-Z]/.test(x)||/\d/.test(x))){seen[k]=1;c.push(x);}});return c.length?pick(c):q.a;}
+  function pickDefault(q){if(!q.typed||q.num||q.multi)return noBr(q.a);var seen={},c=[];
+    [q.a].concat(q.acc||[]).map(noBr).forEach(function(x){var k=nrm(x);if(x&&!seen[k]&&(/[A-Z]/.test(x)||/\d/.test(x))){seen[k]=1;c.push(x);}});return c.length?pick(c):noBr(q.a);}
   function typedMatch(t,v){var f=function(x){return String(x).trim().toLowerCase().replace(/\s+/g," ").replace(/(\d) (?=[^\d ])/g,"$1");};return f(v)===f(t);}
   function canRetype(q,ans){return !!ans&&!ans.ok&&!q.multi&&!(q.o&&q.o.length===2&&q.o[0]==="True")&&!/\bNOT\b|EXCEPT|different therapeutic class/.test(q.p||"");}
   function retypeOk(q,v){
     if(q.num){var mm=v.replace(/,/g,"").match(/-?\d*\.?\d+/),mv=mm?parseFloat(mm[0]):NaN;return Math.abs(mv-q.val)<=q.tol+1e-9;}
-    var nv=nrm(q.abbr?v.replace(/\./g,""):v);
-    return [q.a].concat(q.acc||[]).some(function(a){return nrm(q.abbr?String(a).replace(/\./g,""):a)===nv;});
+    var nv=nrm(canonM(q.abbr?v.replace(/\./g,""):v));
+    var L=[q.a].concat(q.acc||[]);return L.concat(L.map(noBr)).some(function(a){return nrm(canonM(q.abbr?String(a).replace(/\./g,""):a))===nv;});
   }
   function sc2(v){return String(Math.round(v*100)/100);}
   function answer(a){var q=QS.qs[QS.i];QS.log[QS.i]=a;QS.score=Math.round((QS.score+(a.pts!=null?a.pts:(a.ok?1:0)))*100)/100;
@@ -2196,11 +2202,11 @@ h2.sec:first-child{margin-top:0}
     document.getElementById("qback").addEventListener("click",function(){QS.showing=false;drawQuiz();});
   }
   document.addEventListener("keydown",function(e){
-    if(cur!=="fdl"||ftab!=="quiz"||!QS||!QS.showing)return;
+    if(cur!=="fdl"||ftab!=="quiz"||!QS||!QS.showing||e.repeat)return;
     var t=e.target;if(t&&t.tagName==="INPUT")return;
     var ki=/^[1-6]$/.test(e.key)?+e.key-1:/^[a-fA-F]$/.test(e.key)?"abcdef".indexOf(e.key.toLowerCase()):-1;
     if(ki>-1){var b=fdlEl.querySelector('.qopt[data-i="'+ki+'"]');if(b&&!b.disabled){e.preventDefault();b.click();}}
-    else if(e.key==="Enter"){var sb=document.getElementById("qsubmit");if(sb){e.preventDefault();sb.click();return;}var n=document.getElementById("qnext");if(n){e.preventDefault();n.click();}}
+    else if(e.key==="Enter"){if(tooSoon(e)){e.preventDefault();return;}var sb=document.getElementById("qsubmit");if(sb){e.preventDefault();sb.click();return;}var n=document.getElementById("qnext");if(n){e.preventDefault();n.click();}}
   });
 
   /* ---- FDL structure: module > class > drug, dosage-form keywords, strengths ---- */
@@ -2283,7 +2289,14 @@ h2.sec:first-child{margin-top:0}
   function letter(i){return "abcdef".charAt(i);}
   /* ---- question styles modelled on the real PHRM 211 FDL quiz (styles only, no real questions) ---- */
   function shortMeaning(e){e=String(e||"");return e.length<=40&&e.split(/\s+/).length<=5;}
-  function meaningVariants(list){var o=[];list.forEach(function(m){m=String(m||"");[m,m.replace(/\([^)]*\)/g,"")].concat(m.split(/\s+or\s+|;|\s\/\s/)).forEach(function(v){v=v.trim();if(v&&o.indexOf(v)<0)o.push(v);});});return o;}
+  /* same meaning, different wording: "twice a day" = "twice daily", "when necessary" = "as needed", "a powder" = "powder" */
+  function canonM(s){s=" "+String(s||"").toLowerCase().replace(/[.,;:!?]+$/,"").replace(/\s+/g," ").trim()+" ";
+    var R=[[/^ (a|an|the|to) /," "],[/ (one time|once) (a|per|each) day /g," daily "],[/ once daily /g," daily "],[/ (every|each|per|a) day /g," daily "],
+      [/ two times (a|per|each) day | twice (a|per|each) day | two times daily /g," twice daily "],[/ (three|four|five|six) times (a|per|each) day /g," $1 times daily "],
+      [/ (when|as|if) (necessary|needed|required) /g," as needed "],[/ (before|after) (meals|food|eating|a meal) /g," $1 meals "],
+      [/ (mouth|eye|nose|ear) wash /g," $1wash "],[/ (at )?(bed ?time|the hour of sleep|hour of sleep) /g," at bedtime "],[/ (at once|right away|right now) /g," immediately "]];
+    R.forEach(function(r){s=s.replace(r[0],r[1]);});return s.trim();}
+  function meaningVariants(list,comma){var o=[];list.forEach(function(m){m=String(m||"");[m,m.replace(/\([^)]*\)/g,"")].concat(m.split(comma?/\s+or\s+|;|,|\s\/\s/:/\s+or\s+|;|\s\/\s/)).forEach(function(v){v=v.trim();if(v&&o.indexOf(v)<0)o.push(v);});});return o;}
   function formWord(lab){lab=String(lab||"");return /chew/i.test(lab)?"chewable tablets":/\bER\b|extended/i.test(lab)&&/tab/i.test(lab)?"extended-release tablets":/tab|cplt/i.test(lab)?"tablets":/cap/i.test(lab)?"capsules":lab.toLowerCase();}
   function isCombo(d){if(!/[A-Za-z)]\s*[\/-]\s*[A-Za-z]/.test(d.k)||/^co-/i.test(d.k))return false;var f=comboParts(d).map(first);return f.length>1&&f.some(function(x){return x!==f[0];});}
   function lb(y){var l=y.b.filter(function(b){return !/\(d\/c\)|discontinued/i.test(b);});return l.length?l:[];}
@@ -2324,7 +2337,7 @@ h2.sec:first-child{margin-top:0}
     if(sub==="clab"){var ab=clsAbbr(d.c);if(!ab||!lb(d).length)return null;var br=pick(lb(d));
       q.typed=true;q.abbr=true;q.p='What is the <b>abbreviation</b> of the therapeutic class for <b>'+esc(br)+'</b>?';q.a=ab;q.acc=[ab];q.ex='<b>'+esc(br)+'</b> ('+esc(d.k)+') · '+esc(d.c);return q;}
     if(sub==="cmbin"){if(!isCombo(d)||!lb(d).length)return null;var parts=comboParts(d);if(parts.length<2)return null;var ti=rnd(parts.length),tgt=parts[ti],rest=parts.filter(function(x,j){return j!==ti;});
-      var tgtD=FD.filter(function(y){return !isCombo(y)&&nk(y)===nrm(tgt);})[0],tab=tgtD?clsAbbr(tgtD.c):"";var br2=pick(lb(d));
+      var tgtD=FD.filter(function(y){return !isCombo(y)&&nk(y)===nrm(tgt);})[0],tab=tgtD?clsAbbr(tgtD.c):"";var br2=pick(lb(d));if(gname(br2,d))return null;
       q.typed=true;q.p=tab?'Which <b>'+esc(tab)+'</b> is in <b>'+esc(br2)+'</b>?':'<b>'+esc(br2)+'</b> contains '+esc(listAnd(rest))+' and which other ingredient?';
       q.a=tgt;q.acc=[tgt,first(tgt)];if(tgtD)q.acc.push(tgtD.k,tgtD.g);q.ex='<b>'+esc(br2)+'</b> = '+esc(d.k)+' · '+esc(d.c);return q;}
     if(sub==="sacl"){var cn=nrm(d.c);if(!cn)return null;M=distinct(shuffle(classMates(d,true)),6,nk);if(M.length<2)return null;
@@ -2366,7 +2379,7 @@ h2.sec:first-child{margin-top:0}
   function makeX(it,sub,typed){
     if(ESUBS.indexOf(sub)>-1)return makeE(it,sub);
     var d=it.d;if(!d)return null;var q={id:it.id,type:sub,typed:false},P,F,i;
-    if(sub==="gbc"){if(!d.b.length||!d.c)return null;q=makeQ(it,"gb",typed);q.type="gbc";q.p='Brand name of the '+esc(d.c.replace(/(^|[\s\/(-])([A-Z])([a-z]+)/g,function(m,p,a,b){return p+a.toLowerCase()+b;}))+', <b>'+esc(d.k)+'</b>?';return q;}
+    if(sub==="gbc"){if(!d.b.length||!d.c)return null;q=makeQ(it,"gb",typed);if(!q)return null;q.type="gbc";q.p='Brand name of the '+esc(d.c.replace(/(^|[\s\/(-])([A-Z])([a-z]+)/g,function(m,p,a,b){return p+a.toLowerCase()+b;}))+', <b>'+esc(d.k)+'</b>?';return q;}
     if(sub==="tfb"){if(!d.b.length)return null;var br=pick(liveBrands(d)),truth=Math.random()<0.5,g=d.k;
       if(!truth){P=poolNear(d).filter(function(y){return nrm(y.k)!==nrm(d.k)&&!y.b.some(function(b){return nrm(b)===nrm(br);});});if(!P.length)return null;g=P[0].k;}
       return tfQ(q,'<b>'+esc(br)+'</b> is a brand name for <b>'+esc(g)+'</b>.',truth,'<b>'+esc(br)+'</b> = '+esc(d.k)+' · '+esc(d.c));}
@@ -2750,7 +2763,8 @@ h2.sec:first-child{margin-top:0}
     if(DK)return DK;DK={};
     [1,2,3].forEach(function(y){
       DK["py"+y]={name:"PY"+y+" drugs",grp:"FDL",dirs:DRUGDIRS,cards:FDL.drugs.filter(function(d){return d.y===y&&!d.nr;}).map(function(d){
-        var b=uniq((d.b||[]).map(cleanBrand)).slice(0,4);return b.length?[d.g,b.join("|"),d.c||""]:null;}).filter(Boolean)};
+        var gw=[d.g,d.k].concat(String(d.k).split(/\s*\/\s*/)).map(function(x){return String(x||"").toLowerCase().split(/[\s\/-]/)[0];}).filter(function(x){return x.length>3;});
+        var b=uniq((d.b||[]).map(cleanBrand)).filter(function(x){var l=x.toLowerCase();return !gw.some(function(w){return l.indexOf(w)>-1;});}).slice(0,4);return b.length?[d.g,b.join("|"),d.c||""]:null;}).filter(Boolean)};
     });
     DK.latin={name:"Latin abbreviations",grp:"ICE",dirs:[["Abbreviation to meaning",0,1],["Meaning to abbreviation",1,0]],cards:FDL.latin.map(function(x){return [x.l,x.e];})};
     DK.medab={name:"Medical abbreviations",grp:"ICE",dirs:[["Abbreviation to meaning",0,1],["Meaning to abbreviation",1,0]],cards:FDL.med.concat(FDL.med2||[]).map(function(x){return [x.a,x.e];})};
