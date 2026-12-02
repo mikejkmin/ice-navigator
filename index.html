@@ -3062,7 +3062,7 @@ h2.sec:first-child{margin-top:0}
   function rows(v,score){return Object.keys(v||{}).map(function(u){var x=v[u]||{};return {u:u,n:String(x.n||"?"),s:score(x),t:+x.t||0,x:x};});}
   /* leaderboards: the old FDL 100 Game Center board (wood header, green felt, medals for the top 3) */
   function lbTable(list,cols,fmt){
-    if(!list.length)return '<p class="gc-empty">Nobody has played yet.<br>Be the first.</p>';
+    if(!list.length)return '<p class="gc-empty">Hmm, just ice so far.<br>Be the first.</p>';
     var me=-1,MED=["gold","silver","bronze"],many=cols.length>=3;list.forEach(function(r,i){if(r.u===G.uid)me=i;});
     var line=function(r,i){var c=fmt(r),m=MED[i]||"";return '<tr class="'+(m?'gc-'+m:'')+(r.u===G.uid?' gc-me':'')+'"><td class="gc-rk"><span class="gc-medal">'+(i+1)+'</span></td><td class="gc-nm"><span class="gc-line">'+esc2(r.n)+(r.u===G.uid?' <span class="gc-you">you</span>':'')+'</span>'+
       (many?'<span class="gc-sub2">'+c.slice(0,-1).map(function(x,k){return cols[k]+' '+x;}).join(' · ')+'</span>':'')+'</td>'+c.map(function(x,k){return '<td class="n'+(k<c.length-1&&many?' opt':'')+'">'+x+'</td>';}).join("")+'</tr>';};
