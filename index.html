@@ -478,6 +478,50 @@ h2.sec:first-child{margin-top:0}
 .yseg button{font:inherit;font-size:.9375rem;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:8px;border:1px solid var(--rule-2);background:var(--screen);color:var(--ink-2);cursor:pointer}
 .yseg button:hover{border-color:var(--accent);color:var(--accent)}
 .yseg button[aria-pressed="true"]{background:var(--fill);border-color:var(--hl-edge);color:#fff}
+/* Cram Mode */
+:root{--cram:#D2392B;--cram-edge:#A82A1F;--cram-soft:#FDECEA}
+:root[data-theme="dark"]{--cram:#E0574B;--cram-edge:#B23A30;--cram-soft:#2A1513}
+:root.cram{
+  --ground:#F6EEEC; --ground-2:#EEE2DF; --shell:#FFFBFA; --screen:#FFFCFB; --screen-2:#FAF1EF;
+  --rule:#EEDDD9; --rule-2:#E2CAC5; --hl-a:#F08A7E; --hl-b:#C0392B; --hl-edge:#A82A1F; --accent:#C0392B; --accent-soft:#FBE9E6; --fill:#C0392B;
+}
+:root.cram[data-theme="dark"]{
+  --ground:#0B0909; --ground-2:#060505; --shell:#161112; --screen:#120E0F; --screen-2:#1C1516;
+  --ink:#EDE3E2; --ink-2:#B9A6A4; --ink-3:#86716F; --rule:#2B2122; --rule-2:#3A2C2D;
+  --hl-a:#D9675C; --hl-b:#9E2F26; --hl-edge:#7E241D; --accent:#EE8A7F; --accent-soft:#2B1715; --fill:#A8352B;
+  --cram:#E0574B; --cram-edge:#B23A30; --cram-soft:#24110F;
+}
+#fcram{margin:0 0 12px}
+.crambtn{font:inherit;font-size:.9375rem;font-weight:700;letter-spacing:.02em;width:100%;padding:7px 10px;border-radius:8px;border:1.5px solid var(--cram);background:transparent;color:var(--cram);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.crambtn:hover{background:var(--cram-soft)}
+.crambtn[aria-pressed="true"]{background:var(--fill);border-color:var(--hl-edge);color:#fff}
+.crambtn[aria-pressed="true"]:hover{filter:brightness(1.06)}
+.fire{display:inline-block;transform-origin:50% 100%}
+:root.cram .fire{animation:flick .55s linear infinite}
+/* base stays put, only the top flutters: skew sways the tip, scaleY makes it leap */
+@keyframes flick{
+  0%{transform:skewX(0) scaleY(1)}
+  12%{transform:skewX(-5deg) scaleY(1.07)}
+  24%{transform:skewX(3deg) scaleY(.96)}
+  36%{transform:skewX(-2deg) scaleY(1.1)}
+  48%{transform:skewX(6deg) scaleY(1.02)}
+  60%{transform:skewX(-4deg) scaleY(.95)}
+  72%{transform:skewX(2deg) scaleY(1.08)}
+  84%{transform:skewX(-6deg) scaleY(1)}
+  100%{transform:skewX(0) scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.fire{animation:none}}
+.cramnote{border:1px solid var(--cram);background:var(--cram-soft);border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:.875rem;line-height:1.5;color:var(--ink-2)}
+.cramnote b{color:var(--cram)}
+.cram-lbl{color:var(--cram)!important}
+.qbar.cbar{flex-wrap:wrap;row-gap:6px}.qbar.cbar>span,.qbar.cbar .btn{white-space:nowrap}
+.cram-brk{margin:0 0 10px;padding:8px 12px;border-radius:8px;background:var(--cram-soft);border:1px solid var(--cram);font-size:.875rem;color:var(--ink)}
+.ays{margin-top:10px;padding:10px 12px;border:1px dashed var(--cram);border-radius:10px;background:var(--cram-soft)}
+.ays p{margin:0 0 8px;font-weight:700;color:var(--cram)}
+.ays .btnrow{justify-content:flex-start;margin:0}
+.cling{margin:6px 0 12px;padding-left:22px}
+.cling li{margin:0 0 9px}
+.cl-n{display:block;font-size:.8125rem;color:var(--ink-3);margin-bottom:1px}
+.cl-n b{color:var(--cram)}
 .acts{display:inline-flex;gap:6px;flex-wrap:wrap}
 .modbox{border:1px solid var(--rule);border-radius:10px;background:var(--screen);margin:0 0 10px;overflow:hidden}
 .modbox>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -596,6 +640,7 @@ h2.sec:first-child{margin-top:0}
 
     <!-- DRUG LIST -->
     <div class="page" id="p-fdl" hidden>
+      <div id="fcram"></div>
       <div id="fyear"></div>
       <p class="lede" id="fyrnote"></p>
       <div class="chips" id="ftabs"></div>
@@ -1354,7 +1399,7 @@ h2.sec:first-child{margin-top:0}
     PAGES.forEach(function(p){var el=document.getElementById("p-"+p);if(el)el.hidden=(p!==name);});
     var fromPage=cur;
     if(cur!==name||!UPG){UPG=1;U("pg",name);}
-    var prevPage=cur;cur=name;
+    var prevPage=cur;cur=name;if(typeof applyCram==="function")applyCram();
     if(name==="sources")PARENT.sources=(fromPage==="ice")?"ice":"home";
     var rl=document.getElementById("reslink");if(rl){rl.hidden=(name!=="cases");rl.href=location.href.split("#")[0]+"#sources";}
     title.textContent=TITLES[name];
@@ -1739,11 +1784,16 @@ h2.sec:first-child{margin-top:0}
   }
   function drawFdlTabs(){
     document.getElementById("ftabs").innerHTML=[["plan","Study plan"],["browse","Browse"],["quiz","Quiz"],["anki","Anki decks"],["abbr","Abbreviations"],["terms","Terminology"]].map(function(t){return '<button data-ft="'+t[0]+'" aria-pressed="'+(ftab===t[0])+'">'+t[1]+'</button>';}).join("");
+    document.getElementById("fcram").innerHTML='<button class="crambtn" id="crambtn" aria-pressed="'+CRAM+'"><span class="fire" aria-hidden="true">🔥</span>Cram Mode'+(CRAM?' on':'')+'</button>';
     document.getElementById("fyear").innerHTML='<div class="yseg-l"><p class="lbl">Your year</p><span>Picks which drug lists show up below</span></div><div class="yseg" role="group" aria-label="Year">'+["PY1","PY2","PY3"].map(function(y){return '<button data-yr="'+y+'" aria-pressed="'+(year===y)+'">'+y+'</button>';}).join("")+'</div>';
     document.getElementById("fyrnote").innerHTML=scopeBox();
     var ft=document.getElementById("fterm");
     if(ft)ft.addEventListener("click",function(e){var b=e.target.closest("[data-term]");if(!b)return;fterm=b.getAttribute("data-term");S.set("nav.fdl.term",fterm);drawFdl();});
   }
+  document.getElementById("fcram").addEventListener("click",function(e){if(!e.target.closest("#crambtn"))return;
+    if(QS&&QS.showing){QS.showing=false;saveJ(QKEY,QS);}
+    CRAM=!CRAM;S.set("nav.fdl.cram",CRAM?"1":"");QKEY=CRAM?CKEY:QKEY0;QS=loadQS();if(QS)QS.showing=false;
+    ftab="quiz";S.set("nav.fdl.tab",ftab);applyCram();drawFdl();});
   document.getElementById("fyear").addEventListener("click",function(e){var b=e.target.closest("[data-yr]");if(!b||b.getAttribute("data-yr")===year)return;
     year=b.getAttribute("data-yr");S.set("nav.year",year);yrBtn.textContent=year;planDay=null;drawConds();drawFdl();});
   document.getElementById("ftabs").addEventListener("click",function(e){var b=e.target.closest("[data-ft]");if(!b)return;var nt=b.getAttribute("data-ft");if(nt==="plan"&&ftab==="plan")planDay=null;ftab=nt;S.set("nav.fdl.tab",ftab);drawFdl();});
@@ -1862,6 +1912,10 @@ h2.sec:first-child{margin-top:0}
   function loadJ(k,d){try{var v=S.get(k,"");return v?JSON.parse(v):d;}catch(e){return d;}}
   function saveJ(k,v){S.set(k,JSON.stringify(v));}
   var QS=loadJ(QKEY,null);if(!QS||!Array.isArray(QS.qs)||!QS.qs.length||!Array.isArray(QS.log))QS=null;
+  /* Cram Mode keeps its own session so a normal quiz in progress isn't lost */
+  var CRAM=S.get("nav.fdl.cram","")==="1",QKEY0=QKEY,CKEY="nav.fdl.cram.qs";
+  function loadQS(){var z=loadJ(QKEY,null);return (!z||!Array.isArray(z.qs)||!z.qs.length||!Array.isArray(z.log))?null:z;}
+  if(CRAM){QKEY=CKEY;QS=loadQS();}
   var QDEF={set:"drugs",types:["bg","gb","cl","fm"],mode:"mix",len:20,topic:"",miss:false};
   var QSET=loadJ("nav.fdl.set",QDEF);if(!QSET||typeof QSET!=="object"||Array.isArray(QSET))QSET=JSON.parse(JSON.stringify(QDEF));
   Object.keys(QDEF).forEach(function(k){if(QSET[k]===undefined||(Array.isArray(QDEF[k])&&!Array.isArray(QSET[k])))QSET[k]=JSON.parse(JSON.stringify(QDEF[k]));});
@@ -2108,13 +2162,13 @@ h2.sec:first-child{margin-top:0}
       h+='<details class="tdet"><summary class="lbl" style="cursor:pointer;margin:6px 0">Mastery by topic</summary><p class="hintline" style="margin:0 0 6px">Dark = mastered, light = learning. Improve runs a quiz on that topic’s weakest drugs.</p>'+ord.map(function(k){var o=by[k];return '<div class="trow"><span title="'+esc(k)+'">'+esc(k)+'</span><span class="tb" title="'+o.m+' mastered, '+o.s+' learning, '+(o.n-o.m-o.s)+' not seen"><i class="mk1" style="width:'+pc(o.m,o.n)+'%"></i><i class="mk2" style="width:'+pc(o.s,o.n)+'%"></i></span><span class="tp">'+o.m+'/'+o.n+'</span><button class="btn" data-tp="'+esc(k)+'">Improve</button></div>';}).join("")+'</details>';}
     return h+'<div style="margin-top:10px"><button class="linkbtn" id="qreset">Reset progress for this list</button></div></div>';
   }
-  function startQuiz(){var z=buildQuiz();if(!z||!z.qs.length)return false;QS=z;QS.showing=true;saveJ(QKEY,QS);drawQ();return true;}
+  function startQuiz(){var z=CRAM?buildCram():buildQuiz();if(!z||!z.qs.length)return false;QS=z;QS.showing=true;saveJ(QKEY,QS);drawQ();return true;}
   function drawQuiz(){
     if(QS&&!QS.done&&QS.showing){drawQ();return;}
     syncSet();var hasD=QSET.sets.indexOf("drugs")>-1;
     var m=misses(),mc=Object.keys(m).length;
-    var h=progHTML()+'<div class="qsetup">'+
-      '<p class="lbl">What to practice</p>'+chipRow("set",SETS.filter(function(x){return (year!=="PY1"||x[0]!=="ismp")&&(year==="PY2"||x[0]!=="med2");}).map(function(x){return x[0]==="med"&&year!=="PY1"?[x[0],"Medical abbreviations (full list)"]:x;}),QSET.sets,true)+
+    var h=(CRAM?'<div class="cramnote"><b>🔥 Cram Mode.</b> You type the answers. Miss one and it keeps coming back, sooner each time, until you get it right 3 times in a row. Topics switch every '+CR_ROT+' new words, and look-alikes show up right after a miss. Tap Cram Mode again to turn it off.</div>':'')+progHTML()+'<div class="qsetup">'+
+      '<p class="lbl">What to practice</p>'+chipRow("set",SETS.filter(function(x){return (year!=="PY1"||x[0]!=="ismp")&&(year==="PY2"||x[0]!=="med2")&&!(CRAM&&x[0]==="mock");}).map(function(x){return x[0]==="med"&&year!=="PY1"?[x[0],"Medical abbreviations (full list)"]:x;}),QSET.sets,true)+
       '<p class="hintline" style="margin-top:-4px">'+(QSET.set==="mock"?'':QSET.set==="combo"?'Mixed into one quiz, like the real exam. Drugs get about half the questions when they’re picked.':'Pick more than one to mix them into one quiz, like the real exam.')+'</p>';
     if(QSET.set==="mock")h+='<p class="hintline" style="margin-top:-4px">Built like the real FDL quiz: about two-thirds typed answers, select-all-that-apply with part marks, True/False and EXCEPT questions, strengths and devices, class examples and one calculation. Spelling is strict, like Canvas.</p>';
     if(hasD){
@@ -2128,13 +2182,13 @@ h2.sec:first-child{margin-top:0}
         '<p class="lbl">Module &amp; class</p><div class="frow"><select id="qtopic" class="fselect" aria-label="Module"><option value="">All modules ('+(year==="PY1"?"PY1":year==="PY2"?"PY1 + PY2":"selected lists")+')</option>'+tops.map(function(t){return '<option'+(t===QSET.topic?' selected':'')+'>'+esc(t)+'</option>';}).join("")+'</select>'+
         (QSET.topic?'<select id="qcls" class="fselect" aria-label="Class"><option value="">All classes</option>'+clss.map(function(c){return '<option value="'+esc(c)+'"'+(c===QSET.cls?' selected':'')+'>'+esc(c.split(" › ")[1])+'</option>';}).join("")+'</select>':'')+'</div>';
     }
-    h+='<p class="lbl">Answer by</p>'+chipRow("mode",[["mc","Multiple choice"],["mix","Mix"],["typed","Typing"],["practice","Typing practice"]],QSET.mode,false)+
-      '<p class="hintline" style="margin-top:-4px">'+(QSET.mode==="practice"?'Typing practice: the answer is shown and you type it out, letter by letter, to build memory and spelling. It doesn’t count toward your scores or mastery. Press Enter on an empty box to skip.':QSET.mode==="typed"?(QSET.set==="ismp"||QSET.sets.indexOf("ismp")>-1?'ISMP questions can’t be typed, so they stay multiple choice.':'Typing only asks questions you can type: brand and generic names, the abbreviation, term or word part from its meaning, and calculations.'):'Fill in the blank is used for brand and generic names, Latin and medical abbreviations, medical terms, word parts and calculations. Everything else is multiple choice or True/False.')+'</p>'+
-      '<p class="lbl">Length</p>'+chipRow("len",[["10","10"],["20","20"],["40","40"]],String(QSET.len),false)+
+    h+=(CRAM?'':'<p class="lbl">Answer by</p>'+chipRow("mode",[["mc","Multiple choice"],["mix","Mix"],["typed","Typing"],["practice","Typing practice"]],QSET.mode,false)+
+      '<p class="hintline" style="margin-top:-4px">'+(QSET.mode==="practice"?'Typing practice: the answer is shown and you type it out, letter by letter, to build memory and spelling. It doesn’t count toward your scores or mastery. Press Enter on an empty box to skip.':QSET.mode==="typed"?(QSET.set==="ismp"||QSET.sets.indexOf("ismp")>-1?'ISMP questions can’t be typed, so they stay multiple choice.':'Typing only asks questions you can type: brand and generic names, the abbreviation, term or word part from its meaning, and calculations.'):'Fill in the blank is used for brand and generic names, Latin and medical abbreviations, medical terms, word parts and calculations. Everything else is multiple choice or True/False.')+'</p>')+
+      '<p class="lbl">'+(CRAM?'New words':'Length')+'</p>'+chipRow("len",[["10","10"],["20","20"],["40","40"]],String(QSET.len),false)+
       '<p class="lbl">Focus</p>'+chipRow("focus",[["all","Everything"],["weak","Improve my score"],["miss","Only my misses ("+mc+")"]],QSET.focus,false)+
-      '<p class="hintline" style="margin-top:-4px">Improve my score: skips what you’ve mastered, starts with what you miss most, and brings back anything you miss about 20 questions later until you get it right.</p>'+
+      (CRAM?'':'<p class="hintline" style="margin-top:-4px">Improve my score: skips what you’ve mastered, starts with what you miss most, and brings back anything you miss about 20 questions later until you get it right.</p>')+
       '<div class="btnrow" style="justify-content:flex-start">'+
-        (QS&&!QS.done?((QS.mode||"mc")!==QSET.mode||(QS.set==="custom"||(QS.k||"")!==kindKey())?'<button class="btn primary" id="qstart">Start new quiz</button><button class="btn" id="qresume">Resume old quiz ('+(QS.i+1)+' / '+QS.qs.length+')</button>':'<button class="btn primary" id="qresume">Resume ('+(QS.i+1)+' / '+QS.qs.length+')</button><button class="btn" id="qstart">New quiz</button>'):'<button class="btn primary" id="qstart">Start</button>')+
+        (CRAM?(QS&&!QS.done?'<button class="btn primary" id="qresume">Resume cram (card '+(QS.i+1)+')</button><button class="btn" id="qstart">New cram</button>':'<button class="btn primary" id="qstart">Start cramming</button>'):(QS&&!QS.done?((QS.mode||"mc")!==QSET.mode||(QS.set==="custom"||(QS.k||"")!==kindKey())?'<button class="btn primary" id="qstart">Start new quiz</button><button class="btn" id="qresume">Resume old quiz ('+(QS.i+1)+' / '+QS.qs.length+')</button>':'<button class="btn primary" id="qresume">Resume ('+(QS.i+1)+' / '+QS.qs.length+')</button><button class="btn" id="qstart">New quiz</button>'):'<button class="btn primary" id="qstart">Start</button>'))+
         (mc?'<button class="btn" id="qclear">Clear misses</button>':'')+
       '</div><p class="hintline">Progress and misses are saved on this device — close the tab and pick up where you left off.</p></div>';
     fdlEl.innerHTML=h;
@@ -2161,13 +2215,14 @@ h2.sec:first-child{margin-top:0}
   setInterval(function(){if(!QS||!QS.deadline||QS.done)return;var left=QS.deadline-Date.now(),el=document.getElementById("qtime");
     if(left<=0){if(cur==="fdl"&&ftab==="quiz"&&QS.showing)drawQ();}else if(el)el.textContent=qmmss(left)+" left";},1000);
   function drawQ(){
+    if(QS.cram&&!QS.end&&QS.i>=QS.qs.length){var nq=cramNext();if(nq){QS.qs.push(nq);saveJ(QKEY,QS);}}
     if(QS.deadline&&!QS.done&&Date.now()>QS.deadline&&QS.i<QS.qs.length){QS.timeUp=1;QS.i=QS.qs.length;}
     if(QS.i>=QS.qs.length){if(QS.practice)QS.rec=1;if(!QS.rec){QS.rec=1;var H=hist();H.push({t:Date.now(),k:QS.k||kindKey(),n:QS.qs.length,s:QS.score,f:QS.focus||"all"});saveJ(HKEY,H.slice(-300));}
       if(QS.plan&&!QS.planRec){QS.planRec=1;setDone(QS.plan.sig,QS.plan.key,QS.qs.length?Math.round(100*QS.score/QS.qs.length):0);}
       QS.done=true;QS.showing=false;saveJ(QKEY,QS);drawSummary();return;}
     var q=QS.qs[QS.i],ans=QS.log[QS.i];
-    var h='<div class="qbar"><span>Question '+(QS.i+1)+' / '+QS.qs.length+'</span><span>Score '+QS.score+(QS.i||ans?' · '+Math.round(100*QS.score/(QS.i+(ans?1:0)||1))+'%':'')+'</span>'+(QS.deadline?'<span id="qtime" style="font-weight:700;color:var(--ink)">'+qmmss(QS.deadline-Date.now())+' left</span>':'')+'<button class="btn" id="qquit">'+(QS.deadline?'Pause view':'Save &amp; exit')+'</button></div>'+
-      '<div class="qcard">'+(q.rep?'<p class="lbl" style="margin:0 0 6px">Again: you missed this one earlier</p>':q.old?'<p class="lbl" style="margin:0 0 6px">From an earlier day</p>':'')+'<p class="qp">'+q.p+'</p>';
+    var h=QS.cram?cramBar():'<div class="qbar"><span>Question '+(QS.i+1)+' / '+QS.qs.length+'</span><span>Score '+QS.score+(QS.i||ans?' · '+Math.round(100*QS.score/(QS.i+(ans?1:0)||1))+'%':'')+'</span>'+(QS.deadline?'<span id="qtime" style="font-weight:700;color:var(--ink)">'+qmmss(QS.deadline-Date.now())+' left</span>':'')+'<button class="btn" id="qquit">'+(QS.deadline?'Pause view':'Save &amp; exit')+'</button></div>';
+    h+='<div class="qcard">'+(QS.cram?cramBreak()+cramLabel(q):q.rep?'<p class="lbl" style="margin:0 0 6px">Again: you missed this one earlier</p>':q.old?'<p class="lbl" style="margin:0 0 6px">From an earlier day</p>':'')+'<p class="qp">'+q.p+'</p>';
     if(QS.practice&&!ans){
       h+='<p class="lbl" style="margin:0 0 6px">Type the answer</p><div class="track" id="qtrack">'+trackHTML(noBr(q.a),"")+'</div>'+
         '<div class="frow"><input id="qpr" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it exactly as shown"></div>';
@@ -2184,12 +2239,13 @@ h2.sec:first-child{margin-top:0}
         return '<button class="qopt'+cls+'" data-i="'+i+'"'+(ans?' disabled':'')+'><span class="qn">'+letter(i)+'</span>'+esc(o)+'</button>';}).join("")+'</div>';
     }
     if(ans&&!q.exA){q.exA=pickDefault(q);saveJ(QKEY,QS);}
-    if(ans){h+='<div class="qfb '+(ans.ok?'ok':'no')+'">'+(ans.ok?'Correct.':(ans.pts>0?'Partly right ('+sc2(ans.pts)+' / 1). ':ans.near&&!q.nonear?(q.num?'Close, but check your math and rounding. ':'Almost — check the spelling. '):'Not quite. ')+(q.multi?'Correct answers: ':q.type==="onex"?'Any one below works, for example ':'Answer: ')+'<b>'+esc(q.typed&&!q.multi&&q.exA?q.exA:q.a)+'</b>'+(q.typed&&q.exA&&q.type!=="onex"&&nrm(q.exA)!==nrm(q.a)?' <span class="dim">(other answers below also work)</span>':''))+(q.alsoShow&&q.type==="gb"?'<br><span class="dim">All brands: '+esc(q.alsoShow)+'</span>':'')+'<div class="qex">'+q.ex+'</div>'+formsBox(q)+rootsBox(q)+'</div>'+
+    if(ans){h+='<div class="qfb '+(ans.ok?'ok':'no')+'">'+(ans.conf?(ans.ok?'You were sure, and you were right. ':'You were sure about this one. Now it should stick. '):'')+(ans.ok?'Correct.':(ans.pts>0?'Partly right ('+sc2(ans.pts)+' / 1). ':ans.near&&!q.nonear?(q.num?'Close, but check your math and rounding. ':'Almost — check the spelling. '):'Not quite. ')+(q.multi?'Correct answers: ':q.type==="onex"?'Any one below works, for example ':'Answer: ')+'<b>'+esc(q.typed&&!q.multi&&q.exA?q.exA:q.a)+'</b>'+(q.typed&&q.exA&&q.type!=="onex"&&nrm(q.exA)!==nrm(q.a)?' <span class="dim">(other answers below also work)</span>':''))+(q.alsoShow&&q.type==="gb"?'<br><span class="dim">All brands: '+esc(q.alsoShow)+'</span>':'')+'<div class="qex">'+q.ex+'</div>'+formsBox(q)+rootsBox(q)+'</div>'+
       (canRetype(q,ans)?'<div class="retype"><label class="lbl" for="qre">Type it to remember it</label><div class="track sm" id="qretrack">'+trackHTML(q.exA||noBr(q.a),"")+'</div><div class="frow"><input id="qre" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the answer, then Enter"'+(q.num?' inputmode="decimal"':'')+'></div><p class="hintline" id="qremsg" style="margin-top:6px">Optional. Press Enter on an empty box, or click Next, to move on.</p></div>':'')+
       '<div class="btnrow" style="justify-content:flex-start"><button class="btn primary" id="qnext">'+(QS.i+1<QS.qs.length?'Next':'Finish')+'</button></div>';}
     h+='</div><p class="hintline">Keys: '+(function(n){return 'a–'+"abcdef".charAt(n-1)+' or 1–'+n;})(q.o&&!q.typed?q.o.length:4)+' to answer · Enter for next.</p>';
     fdlEl.innerHTML=h;shownAt=Date.now();
     document.getElementById("qquit").addEventListener("click",function(){QS.showing=false;saveJ(QKEY,QS);drawQuiz();});
+    var qe=document.getElementById("qend");if(qe)qe.addEventListener("click",function(){if(qe.getAttribute("data-arm")!=="1"){qe.setAttribute("data-arm","1");qe.textContent="Tap again to finish";return;}QS.end=1;QS.i=QS.qs.length;saveJ(QKEY,QS);drawQ();});
     if(!ans&&QS.practice){
       var pin=document.getElementById("qpr"),tr=document.getElementById("qtrack");pin.focus();
       pin.addEventListener("input",function(){var t=trackTarget(q,pin.value);tr.innerHTML=trackHTML(t,pin.value);tr.classList.toggle("done",typedMatch(t,pin.value));});
@@ -2204,14 +2260,18 @@ h2.sec:first-child{margin-top:0}
           var good=sel.filter(function(o){return q.ans.indexOf(o)>-1;}).length,bad=sel.length-good,pts=Math.max(0,(good-bad)/q.ans.length);pts=Math.round(pts*100)/100;
           QS.sel=[];answer({v:sel.join(", "),sel:sel,ok:pts>=1,pts:pts});});
       } else if(q.typed){var inp=document.getElementById("qin");inp.focus();
+        var fin=function(a){if(q.ays&&!q.aysDone){q.aysDone=1;cramAsk(inp,a);return;}answer(a);};
         var chk=function(){var v=inp.value.trim();if(!v)return;
-          if(q.num){var mm=v.replace(/,/g,"").match(/-?\d*\.?\d+/),mv=mm?parseFloat(mm[0]):NaN,okn=Math.abs(mv-q.val)<=q.tol+1e-9;answer({v:v,ok:okn,near:!okn&&Math.abs(mv-q.val)<=Math.max(q.val*0.05,0.5)});return;}
+          if(q.num){var mm=v.replace(/,/g,"").match(/-?\d*\.?\d+/),mv=mm?parseFloat(mm[0]):NaN,okn=Math.abs(mv-q.val)<=q.tol+1e-9;fin({v:v,ok:okn,near:!okn&&Math.abs(mv-q.val)<=Math.max(q.val*0.05,0.5)});return;}
           var nv=nrm(canonM(v));var acc=q.acc.concat(q.acc.map(noBr)).map(function(a){return nrm(canonM(q.abbr?a.replace(/\./g,""):a));});
           var ok=acc.indexOf(q.abbr?nv.replace(/\./g,""):nv)>-1||(!q.abbr&&!q.strict&&acc.some(function(a){return a&&nv.length>=4&&a.indexOf(nv)===0&&nv.length>=first(q.a).length;})&&!FD.some(function(y){var k=nrm(y.k);return k.indexOf(nv)===0&&!acc.some(function(a){return a===k;});}));
-          var near=!ok&&acc.some(function(a){return lev(nv,a)<=2;});answer({v:v,ok:ok,near:near});};
+          var near=!ok&&acc.some(function(a){return lev(nv,a)<=2;});fin({v:v,ok:ok,near:near});};
         document.getElementById("qcheck").addEventListener("click",chk);
         inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();if(!tooSoon(e))chk();}});
-      } else fdlEl.querySelectorAll(".qopt").forEach(function(b){b.addEventListener("click",function(){var o=q.o[+b.getAttribute("data-i")];answer({v:o,ok:nrm(o)===nrm(q.a)||q.acc.some(function(a){return nrm(a)===nrm(o);})});});});
+      } else fdlEl.querySelectorAll(".qopt").forEach(function(b){b.addEventListener("click",function(){var o=q.o[+b.getAttribute("data-i")],a={v:o,ok:nrm(o)===nrm(q.a)||q.acc.some(function(x){return nrm(x)===nrm(o);})};
+          if(q.ays&&!q.aysDone){q.aysDone=1;var box=fdlEl.querySelector(".qopts");box.querySelectorAll(".qopt").forEach(function(x){x.disabled=true;});b.classList.add("picked");
+            cramAsk(box,a,function(){b.classList.remove("picked");box.querySelectorAll(".qopt").forEach(function(x){x.disabled=false;});});return;}
+          answer(a);});});
     } else {var re=document.getElementById("qre");
       var go=function(viaKey){if(viaKey&&re&&re.value.trim()&&!retypeOk(q,re.value)){re.classList.remove("shake");void re.offsetWidth;re.classList.add("shake");re.focus();return;}nextQ();};
       document.getElementById("qnext").addEventListener("click",function(){nextQ();});
@@ -2247,16 +2307,127 @@ h2.sec:first-child{margin-top:0}
   }
   function sc2(v){return String(Math.round(v*100)/100);}
   function answer(a){var q=QS.qs[QS.i];QS.log[QS.i]=a;QS.score=Math.round((QS.score+(a.pts!=null?a.pts:(a.ok?1:0)))*100)/100;
-    markDay();var wasMiss=!!misses()[q.id],wasM=mastered(q.id),srsd=q.type!=="calc"?srsAnswer(q.id,a.ok):null,z=recordStat(q.id,a.ok);if(a.ok&&wasMiss)QS.fixed=(QS.fixed||0)+1;if(!wasM&&mastered(q.id))QS.newM=(QS.newM||0)+1;
+    markDay();var fresh=!QS.cram||!(QS.cards[q.id]&&QS.cards[q.id].seen);
+    var wasMiss=!!misses()[q.id],wasM=mastered(q.id),srsd=q.type!=="calc"&&fresh?srsAnswer(q.id,a.ok):null,z=fresh?recordStat(q.id,a.ok):null;if(a.ok&&wasMiss)QS.fixed=(QS.fixed||0)+1;if(!wasM&&mastered(q.id))QS.newM=(QS.newM||0)+1;
     if(wasM&&!a.ok)QS.slip=(QS.slip||0)+1;
     if(!a.ok&&QS.requeue)requeue(q);
-    markMiss(q.id,!a.ok);saveJ(QKEY,QS);drawQ();var re=document.getElementById("qre"),n=document.getElementById("qnext");if(re)re.focus();else if(n)n.focus();}
+    if(fresh)markMiss(q.id,!a.ok);if(QS.cram)cramAfter(q,a);saveJ(QKEY,QS);drawQ();var re=document.getElementById("qre"),n=document.getElementById("qnext");if(re)re.focus();else if(n)n.focus();}
+
+  /* ================= Cram Mode =================
+     Misses come back sooner each time (6, then 3, then every other card) and leave after 3 right in a row.
+     Topics rotate every few new words; a look-alike drug follows a miss; misses carry across topics. */
+  var CR_GAP=[6,3,2],CR_CLEAR=3,CR_ROT=8,CR_BREAK=20*60000,CIDX=null;
+  var CR_GROUPS=[["drugs","Drugs",["drugs"]],["abbr","Abbreviations",["latin","med","med2","ismp"]],["terms","Medical terms",["terms","parts"]],["calc","Calculations",["calc"]]];
+  function applyCram(){var on=!!CRAM&&cur==="fdl",r=document.documentElement;r.classList.toggle("cram",on);
+    var t=on?(S.get("nav.cram.theme","dark")==="light"?"light":"dark"):S.get("nav.theme","");
+    if(t==="dark"||t==="light")r.setAttribute("data-theme",t);else r.removeAttribute("data-theme");
+    try{paintTheme();}catch(e){}}
+  function cramSets(){var a=okSets().filter(function(k){return k!=="mock";});if(!a.length)a=["drugs","latin",year==="PY2"?"med2":"med","terms"];return a;}
+  function cramGroups(){var s=cramSets();return CR_GROUPS.map(function(g){return {k:g[0],n:g[1],s:g[2].filter(function(x){return s.indexOf(x)>-1;})};}).filter(function(g){return g.s.length;});}
+  function cramIdx(){if(CIDX&&CIDX.t===QS.t)return CIDX;var ix={t:QS.t,by:{}};
+    (QS.groups||[]).forEach(function(g){g.s.forEach(function(set){itemsFor(set).forEach(function(it){it.set=set;ix.by[it.id]=it;});});});CIDX=ix;return ix;}
+  function cramTypes(set){
+    if(set==="drugs"){var t=curTypes().filter(function(x){return ["bg","gb","cl","fm"].indexOf(x)>-1;});return t.length?t:["bg","gb"];}
+    if(set==="calc")return ["calc"];if(set==="ismp")return ["fwd","rev","cor"];if(set==="terms"||set==="parts")return ["rev"];return ["rev","fwd"];}
+  function buildCram(){
+    var groups=cramGroups(),m=misses(),pools={},any=0;
+    groups.forEach(function(g){var items=[];g.s.forEach(function(set){items=items.concat(itemsFor(set).map(function(it){return {id:it.id,w:0};}));});
+      if(QSET.focus==="miss")items=items.filter(function(x){return m[x.id];});
+      if(QSET.focus==="weak"){items=items.filter(function(x){return !mastered(x.id)||srsDue(x.id);});items.forEach(function(x){x.w=weakScore(x.id,m);});items.sort(function(a,b){return b.w-a.w;});}
+      else items=shuffle(items);
+      pools[g.k]=items.map(function(x){return x.id;});any+=items.length;});
+    groups=groups.filter(function(g){return pools[g.k].length;});
+    if(!any||!groups.length)return null;
+    var Z={cram:1,qs:[],log:[],i:0,score:0,set:"cram",mode:"typed",practice:false,done:false,t:Date.now(),k:kindKey(),nm:"Cram",focus:QSET.focus,fixed:0,newM:0,rec:1,
+      groups:groups,pools:pools,gi:0,gn:0,fresh:0,target:QSET.len,due:[],next:null,lkFrom:"",cards:{},brk:0};
+    var old=QS;QS=Z;CIDX=null;var q=cramNext();QS=old;if(!q)return null;Z.qs.push(q);return Z;}
+  function cramFresh(){var G=QS.groups,L=G.length,sw="";
+    if(QS.gn>=CR_ROT&&L>1){QS.gi=(QS.gi+1)%L;QS.gn=0;sw=G[QS.gi].n;}
+    for(var k=0;k<L;k++){var g=G[(QS.gi+k)%L],P=QS.pools[g.k];
+      while(P.length){var id=P.shift();if(!QS.cards[id]&&cramIdx().by[id]){if(k){QS.gi=(QS.gi+k)%L;QS.gn=0;sw=g.n;}QS.gn++;return {id:id,sw:sw};}}}
+    return null;}
+  function cramNext(){
+    var n=QS.i,pickDue=function(force){var b=-1;QS.due.forEach(function(d,j){if((force||d.at<=n)&&(b<0||d.at<QS.due[b].at))b=j;});return b<0?null:QS.due.splice(b,1)[0].id;};
+    for(var guard=0;guard<80;guard++){
+      var id=pickDue(false),kind="again",sw="";
+      if(!id&&QS.next){id=QS.next;QS.next=null;kind="look";}
+      if(!id&&QS.fresh<QS.target){var f=cramFresh();if(f){id=f.id;sw=f.sw;kind="new";}}
+      if(!id){id=pickDue(true);kind="again";}
+      if(!id)return null;
+      var q=cramQ(id,kind);
+      if(q){if(kind==="new")QS.fresh++;if(sw)q.sw=sw;return q;}
+      if(QS.cards[id])QS.cards[id].clr=n; /* no question can be made for it: drop it */
+    }
+    return null;}
+  function cramQ(id,kind){var it=cramIdx().by[id];if(!it)return null;
+    var c=QS.cards[id]||(QS.cards[id]={s:it.set,m:0,st:0,cm:0,conf:0,first:-1,clr:-1,seen:0,ays:0,tp:"",ex:""});
+    var mc=c.m>=2&&c.st===0,types=cramTypes(it.set),order=c.tp?[c.tp].concat(types.filter(function(t){return t!==c.tp;})):shuffle(types.slice()),q=null,keep=QSET.mode;
+    for(var a=0;a<2&&!q;a++){var wantTyped=a===0?!mc:mc;
+      for(var j=0;j<order.length&&!q;j++){var tp=order[j],z=null;
+        QSET.mode=wantTyped?"typed":"mc";
+        try{z=tp==="calc"?calcQ(it.calc):makeAny(it,tp,wantTyped);}catch(e){z=null;}
+        QSET.mode=keep;
+        if(z&&(z.typed||(z.o&&z.o.length>=2))&&(wantTyped||!z.typed||tp==="calc")){q=z;c.tp=tp;}}}
+    if(!q)return null;
+    q.ck=kind;q.cm=mc&&!q.typed?1:0;
+    /* "Are you sure?" only shows up now and then, on a word you keep missing in a row */
+    if(!q.num&&!q.multi&&c.cm>=2&&!c.ays&&Math.random()<0.5){q.ays=1;c.ays=1;}
+    if(kind==="look")q.lk=QS.lkFrom||"";
+    return q;}
+  function cramName(id){var it=cramIdx().by[id];if(!it)return "";if(it.d)return it.d.k;var x=it.x||{};
+    return x.a&&x.a!=="..."?String(x.a).replace(/\*/g,""):x.w||(x.p?x.p.join(", "):x.l||"");}
+  function lookAlike(id){var ix=cramIdx(),it=ix.by[id];if(!it||!it.d)return null;var d=it.d,f=first(d.k),
+      bp=d.b.map(function(b){return nrm(b).slice(0,4);}).filter(function(x){return x.length===4;}),gp=nrm(d.k).slice(0,6),cand=[[],[],[]];
+    Object.keys(ix.by).forEach(function(k){var y=ix.by[k].d;if(!y||y===d||k===id)return;var c=QS.cards[k];if(c&&c.clr<0&&c.m>0)return;
+      if(first(y.k)===f)cand[0].push(k);
+      else if(bp.length&&y.b.some(function(b){return bp.indexOf(nrm(b).slice(0,4))>-1;}))cand[1].push(k);
+      else if(gp.length===6&&nrm(y.k).slice(0,6)===gp)cand[2].push(k);});
+    for(var i=0;i<3;i++)if(cand[i].length)return pick(cand[i]);return null;}
+  function cramAfter(q,a){var c=QS.cards[q.id];if(!c)return;var n=QS.i;c.seen++;if(q.ex)c.ex=q.ex;
+    if(a.ok){if(!c.m){c.clr=n;return;}c.st++;c.cm=0;if(c.st>=CR_CLEAR){c.clr=n;return;}QS.due.push({id:q.id,at:n+(c.st===1?4:7)});return;}
+    c.m++;c.cm++;c.st=0;if(c.first<0)c.first=n;if(a.conf)c.conf++;
+    QS.due.push({id:q.id,at:n+CR_GAP[Math.min(c.m,CR_GAP.length)-1]});
+    if(c.m===1&&!QS.next&&q.ck!=="look"){var la=lookAlike(q.id);if(la){QS.next=la;QS.lkFrom=cramName(q.id);}}}
+  function cramFollowing(){return Object.keys(QS.cards).filter(function(k){var c=QS.cards[k];return c.m>0&&c.clr<0;}).length;}
+  function cramBar(){var left=Math.max(0,QS.target-QS.fresh),fol=cramFollowing();
+    return '<div class="qbar cbar"><span><span class="fire" aria-hidden="true">🔥</span> Card '+(QS.i+1)+'</span><span>'+left+' new left · '+fol+' following you</span><button class="btn" id="qend">Finish</button><button class="btn" id="qquit">Save &amp; exit</button></div>';}
+  function cramLabel(q){var c=QS.cards[q.id]||{},t=[];
+    if(q.sw)t.push('Switching to '+esc(q.sw));
+    if(q.ck==="again")t.push('Missed '+c.m+'×'+(c.st?' · '+c.st+' of 3 in a row':' · get it 3 in a row to clear'));
+    else if(q.ck==="look")t.push('Look-alike'+(q.lk?' of '+esc(q.lk):''));
+    if(q.cm)t.push('Multiple choice this time');
+    return t.length?'<p class="lbl cram-lbl" style="margin:0 0 6px">'+t.join(' · ')+'</p>':'';}
+  function cramBreak(){if(QS.brk===1&&QS.brkAt!==QS.i)QS.brk=2;
+    if(!QS.brk&&Date.now()-QS.t>CR_BREAK){QS.brk=1;QS.brkAt=QS.i;}
+    return QS.brk===1?'<div class="cram-brk">20 minutes in. Take 5 and come back, it sticks better after a break.</div>':'';}
+  function cramAsk(inp,a,undo){var row=inp.classList.contains("qopts")?inp:inp.parentNode,ck=document.getElementById("qcheck");if(ck)ck.disabled=true;
+    var box=document.createElement("div");box.className="ays";box.innerHTML='<p>Are you sure?</p><div class="btnrow"><button class="btn primary" id="aysy">Yes, lock it in</button><button class="btn" id="aysn">Let me think again</button></div>';
+    row.parentNode.insertBefore(box,row.nextSibling);document.getElementById("aysy").focus();
+    document.getElementById("aysy").addEventListener("click",function(){a.conf=1;answer(a);});
+    document.getElementById("aysn").addEventListener("click",function(){box.remove();if(ck)ck.disabled=false;if(undo)undo();else inp.focus();});}
+  function drawCramSummary(){var C=QS.cards,ids=Object.keys(C).filter(function(k){return C[k].seen;});
+    var cl=ids.filter(function(k){return C[k].m>0;}).map(function(k){var c=C[k];return {id:k,c:c,sp:Math.max(0,(c.clr>=0?c.clr:QS.i)-c.first),sc:c.m+c.conf};})
+      .sort(function(a,b){return b.sc-a.sc||b.sp-a.sp;});
+    var right1=ids.filter(function(k){return !C[k].m;}).length,fol=cl.filter(function(x){return x.c.clr<0;}).length;
+    var AT=loadJ("nav.fdl.clingers",[]);if(!Array.isArray(AT))AT=[];
+    if(!QS.atRec){cl.forEach(function(x){var e=AT.filter(function(y){return y.id===x.id;})[0];
+        if(e){if(x.sp>e.sp){e.sp=x.sp;e.m=x.c.m;e.ex=x.c.ex;e.t=Date.now();}}else AT.push({id:x.id,sp:x.sp,m:x.c.m,ex:x.c.ex,t:Date.now()});});
+      AT.sort(function(a,b){return b.sp-a.sp;});AT=AT.slice(0,10);saveJ("nav.fdl.clingers",AT);QS.atRec=1;saveJ(QKEY,QS);}
+    var row=function(m,sp,ex,still,conf){return '<li><span class="cl-n"><b>'+m+' miss'+(m===1?'':'es')+'</b> · followed you '+sp+' card'+(sp===1?'':'s')+(conf?' · you were sure':'')+(still?' · still following':'')+'</span>'+ex+'</li>';};
+    fdlEl.innerHTML='<div class="qcard"><p class="qp"><span class="fire" aria-hidden="true">🔥</span> Cram done</p>'+
+      '<p class="delta">'+ids.length+' words · '+right1+' right first try'+(cl.length?' · '+(cl.length-fol)+' of '+cl.length+' misses cleared':'')+(fol?' · <b>'+fol+' still following you</b>':'')+'</p>'+
+      (cl.length?'<p class="lbl">Clingers</p><p class="hintline" style="margin-top:-4px">The words that followed you the longest. They come back in Daily review too.</p><ol class="cling">'+cl.slice(0,10).map(function(x){return row(x.c.m,x.sp,x.c.ex,x.c.clr<0,x.c.conf);}).join("")+'</ol>':'<p>No misses. Nothing followed you.</p>')+
+      (AT.length?'<details class="tdet"><summary class="lbl" style="cursor:pointer;margin:6px 0">Longest ever</summary><ol class="cling">'+AT.map(function(x){return row(x.m,x.sp,x.ex,false,0);}).join("")+'</ol></details>':'')+
+      '<div class="btnrow" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn primary" id="qagain">Cram again</button><button class="btn" id="qback">Settings</button></div></div>';
+    document.getElementById("qagain").addEventListener("click",function(){if(!startQuiz()){QS.showing=false;drawQuiz();}});
+    document.getElementById("qback").addEventListener("click",function(){QS.showing=false;saveJ(QKEY,QS);drawQuiz();});}
   /* Improve my score and daily reviews: a missed question comes back about 20 questions later (or at the end), until you get it right */
   var REQ_GAP=20,REQ_MAX=4;
   function requeue(q){var n=(q.rep||0)+1;if(n>REQ_MAX)return;var c=JSON.parse(JSON.stringify(q));delete c.exA;delete c._t;delete c.old;c.rep=n;
     if(c.o&&!c.fixed&&!c.multi)c.o=shuffle(c.o);QS.qs.splice(Math.min(QS.i+1+REQ_GAP,QS.qs.length),0,c);}
   function nextQ(){QS.i++;saveJ(QKEY,QS);drawQ();}
   function drawSummary(){
+    if(QS.cram){drawCramSummary();return;}
     var wrong=QS.qs.filter(function(q,i){return !QS.log[i]||!QS.log[i].ok;}),unans=QS.qs.filter(function(q,i){return !QS.log[i];}).length;
     var pct=QS.qs.length?Math.round(100*QS.score/QS.qs.length):0;
     var H=hist().filter(function(x){return x.k===(QS.k||kindKey());}),before=H.slice(0,-1),pv=before[before.length-1];
@@ -3346,7 +3517,7 @@ h2.sec:first-child{margin-top:0}
   themeBtn.addEventListener("click",function(){
     var next=isDark()?"light":"dark";
     document.documentElement.setAttribute("data-theme",next);
-    S.set("nav.theme",next);paintTheme();
+    if(document.documentElement.classList.contains("cram"))S.set("nav.cram.theme",next);else S.set("nav.theme",next);paintTheme();
   });
   paintTheme();
 
