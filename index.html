@@ -45,7 +45,44 @@
 .finput.shake{animation:trshake .3s;border-color:var(--warn)}
 .pd-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,46px));gap:5px;justify-content:center;margin:4px auto 6px}
 .pd-c{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:2px solid var(--rule-2);border-radius:6px;font:700 clamp(1rem,4.6vw,1.4rem)/1 var(--ui);text-transform:uppercase;color:var(--ink);background:var(--screen)}
-.pd-c.typed{border-color:var(--ink-3)}.pd-c.g,.pd-k.g,.pd-key.g{background:#2E8B57;border-color:#2E8B57;color:#fff}.pd-c.y,.pd-k.y,.pd-key.y{background:#C9A227;border-color:#C9A227;color:#fff}.pd-c.x,.pd-key.x{background:var(--ink-3);border-color:var(--ink-3);color:#fff}
+.pd-c.typed{border-color:var(--ink-3)}
+/* Four of a Kind */
+.fk-found{display:grid;gap:6px;margin:0 0 6px}
+.fk-bar{border-radius:8px;padding:8px 10px;text-align:center;color:#1f1f1f}
+.fk-bar b{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.fk-bar span{font-size:.8125rem;text-transform:lowercase}
+.fk-0{background:#F3D96B}.fk-1{background:#A8D47C}.fk-2{background:#A9C4F0}.fk-3{background:#C9A9EA}
+.fk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fk-t.lg{font-size:clamp(.5625rem,2.3vw,.75rem)}
+.fk-t{hyphens:auto;-webkit-hyphens:auto;min-height:56px;border:0;border-radius:8px;background:var(--screen-2);color:var(--ink);font:700 clamp(.625rem,2.7vw,.8125rem)/1.15 var(--ui);padding:4px;overflow-wrap:anywhere;cursor:pointer;text-transform:lowercase}
+.fk-t:hover{filter:brightness(.97)}
+.fk-t.on{background:var(--ink-2);color:var(--screen)}
+.fk-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 4px;font-size:.8125rem;color:var(--ink-2)}
+.fk-dots i{width:10px;height:10px;border-radius:50%;background:var(--ink-2);display:inline-block}
+.fk-dots i.off{background:var(--rule-2)}
+/* Lineup */
+.lu-in{display:flex;gap:8px;margin:0 0 4px}
+.lu-in input{flex:1;min-width:0}
+.lu-head,.lu-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.lu-cls{border-radius:6px;padding:5px 8px;font-size:.75rem;line-height:1.3;background:var(--screen-2);color:var(--ink-2);margin:0 0 4px}
+.lu-cls.g{background:#2E8B57;color:#fff}.lu-cls.y{background:#C9A227;color:#fff}
+.lu-cls i{font-style:normal;font-size:.625rem;text-transform:uppercase;letter-spacing:.04em;opacity:.8;margin-right:6px}
+.lu-head{font-size:.625rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);text-align:center;margin:8px 0 4px}
+.lu-row{margin:0 0 8px}
+.lu-name{font-weight:700;font-size:.875rem;margin:0 0 3px}
+.lu-c{border-radius:6px;padding:5px 3px;font-size:.6875rem;line-height:1.2;text-align:center;background:var(--screen-2);color:var(--ink-2);min-height:42px;display:flex;align-items:center;justify-content:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.lu-c.g{background:#2E8B57;color:#fff}.lu-c.y{background:#C9A227;color:#fff}
+.lu-c b{font-size:.9375rem;margin-left:2px}
+/* Higher or Lower */
+.hl-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
+.hl-card{border:1px solid var(--rule);border-radius:12px;padding:14px 10px;text-align:center;background:var(--screen);display:flex;flex-direction:column;justify-content:center;min-height:150px}
+.hl-n{font-weight:700;font-size:1.0625rem;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.hl-b{font-size:.75rem;color:var(--ink-3);margin-top:2px}
+.hl-v{font:700 1.5rem/1.2 var(--ui);margin:10px 0 2px}
+.hl-l{font-size:.6875rem;color:var(--ink-3)}
+.hl-card.ok{border-color:#2E8B57}.hl-card.no{border-color:#C0392B}
+.hl-btns{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pd-c.g,.pd-k.g,.pd-key.g{background:#2E8B57;border-color:#2E8B57;color:#fff}.pd-c.y,.pd-k.y,.pd-key.y{background:#C9A227;border-color:#C9A227;color:#fff}.pd-c.x,.pd-key.x{background:var(--ink-3);border-color:var(--ink-3);color:#fff}
 .pd-k{padding:0 4px;border-radius:3px}
 .pd-kb{display:flex;flex-direction:column;gap:6px;margin:10px auto 0;max-width:500px}.pd-kb>div{display:flex;gap:5px;justify-content:center}
 .pd-key{flex:1 1 0;min-width:0;height:46px;border:0;border-radius:6px;background:var(--screen-2);color:var(--ink);font:600 .9375rem var(--ui);cursor:pointer;padding:0}
@@ -3238,7 +3275,7 @@ h2.sec:first-child{margin-top:0}
     if(!list.length)return '<p class="gc-empty">Hmm, just ice so far.<br>Be the first!</p>';
     var me=-1,MED=["gold","silver","bronze"],many=cols.length>=3;list.forEach(function(r,i){if(r.u===G.uid)me=i;});
     var line=function(r,i){var c=fmt(r),m=MED[i]||"";return '<tr class="'+(m?'gc-'+m:'')+(r.u===G.uid?' gc-me':'')+'"><td class="gc-rk"><span class="gc-medal">'+(i+1)+'</span></td><td class="gc-nm"><span class="gc-line">'+esc2(r.n)+(r.u===G.uid?' <span class="gc-you">you</span>':'')+'</span>'+
-      (many?'<span class="gc-sub2">'+c.slice(0,-1).map(function(x,k){return cols[k]+' '+x;}).join(' · ')+'</span>':'')+'</td>'+c.map(function(x,k){return '<td class="n'+(k<c.length-1&&many?' opt':'')+'">'+x+'</td>';}).join("")+'</tr>';};
+      (many?'<span class="gc-sub2">'+c.slice(0,-1).map(function(x,k){return String(x)==="0"?"":cols[k]+' '+x;}).filter(Boolean).join(' · ')+'</span>':'')+'</td>'+c.map(function(x,k){return '<td class="n'+(k<c.length-1&&many?' opt':'')+'">'+x+'</td>';}).join("")+'</tr>';};
     return '<table class="gc-lb"><thead><tr><th class="gc-rk">Rank</th><th>Player</th>'+cols.map(function(c,k){return '<th class="n'+(k<cols.length-1&&many?' opt':'')+'">'+c+'</th>';}).join("")+'</tr></thead><tbody>'+
       list.slice(0,20).map(line).join("")+(me>=20?line(list[me],me):'')+'</tbody></table><div class="gc-foot">'+list.length+' '+(list.length===1?'player':'players')+'</div>';}
   function watchLb(path,elId,build){var A=G.api;if(!A)return null;return A.on(path,function(v){var el=$(elId);if(el)el.innerHTML=build(v||{});});}
@@ -3355,7 +3392,178 @@ h2.sec:first-child{margin-top:0}
       var txt="ICEberg Drugle "+PD.key.replace("_"," ")+" "+(S.win?S.g.length:"X")+"/"+PD_TRIES+"\n"+grid;try{navigator.clipboard.writeText(txt).then(function(){toast("Copied");},function(){toast("Couldn’t copy");});}catch(e){toast("Couldn’t copy");}return true;}
     return false;}
 
-  /* ================= weekly leaderboard: all three games, Monday to Sunday ================= */
+
+  /* ================= shared drug facts (Lineup, Four of a Kind, Higher or Lower) ================= */
+  var FAMS={"Cardiovascular":"Heart and blood","Anticoagulants":"Heart and blood","Anemia & vitamins":"Heart and blood",
+    "GI":"Gut","GI: nausea, diarrhea, constipation":"Gut",
+    "Respiratory":"Lungs and allergy","Antihistamines":"Lungs and allergy","Decongestants":"Lungs and allergy","Leukotriene antagonists":"Lungs and allergy","Mast cell stabilizers":"Lungs and allergy",
+    "Psychiatric":"Brain","Neurology":"Brain","Endocrinology":"Hormones","Corticosteroids":"Hormones","Women's health":"Hormones",
+    "Nephrology":"Kidney and urinary","Male genitourinary":"Kidney and urinary",
+    "Analgesics & opioids":"Pain and joints","NSAIDs":"Pain and joints","Muscle relaxants":"Pain and joints","Anti-gout":"Pain and joints","DMARDs":"Pain and joints","Biologics (TNF inhibitors)":"Pain and joints","JAK & PDE4 inhibitors":"Pain and joints","Immunomodulators":"Pain and joints",
+    "Acne, rosacea & skin":"Skin","Glaucoma":"Eye"};
+  function famOf(t){return FAMS[t]||"Infections";}
+  /* route from the forms list; "Drops", "Spray" and "Powder" alone could be anything, so they don't count */
+  var ROUTES=[["Inhaled",/inh|hfa|diskus|turbuhaler|ellipta|respimat|breezhaler|genuair|nebul|\bmdi\b|handihaler|inhaler/],["Eye",/ophth|opth|\beye/],["Ear",/\botic|\bear\b/],["Nasal",/nasal/],
+    ["Injection",/inj|\biv\b|\bim\b|\bsc\b|parenteral|vial|\bpen\b|auto-?injector|subcut|syringe|infusion/],["Vaginal",/vaginal|ovule|\bring\b/],["Rectal",/supp|rectal|enema/],
+    ["Oral",/gel ?-?caps?/],["Skin",/cream|\bgel\b|oint|lotion|topical|foam|shampoo|paste|patch|transdermal/],["Oral",/tab|cplt|\bodt\b|lozenge|cap|susp|syrup|soln|solution|elixir|liquid|concentrate|granule|sachet|pwd for/]];
+  function dFacts(d){if(d._fx)return d._fx;var R={},mx=null;
+    String(d.f||"").split("\n").forEach(function(line){var i=line.indexOf(":");if(i<0)return;var pre=line.slice(0,i).toLowerCase(),rest=line.slice(i+1);
+      for(var j=0;j<ROUTES.length;j++)if(ROUTES[j][1].test(pre)){var r=ROUTES[j][0];R[r]=1;
+        if(r==="Oral"&&/tab|cplt|cap|odt/.test(pre)&&rest.indexOf("/")<0)rest.replace(/([\d.,\s]+)\s*(mg|mcg|µg|μg|g)\b/gi,function(_,nums,u){u=u.toLowerCase();var k=u==="g"?1000:u==="mg"?1:0.001;
+          nums.split(/[,\s]+/).forEach(function(x){var v=parseFloat(x);if(v>0){v*=k;if(mx===null||v>mx)mx=v;}});return _;});
+        break;}});
+    d._fx={routes:Object.keys(R).sort(),mx:mx};return d._fx;}
+  function fmtMg(v){if(v==null)return "—";if(v<1)return Math.round(v*1000*100)/100+" mcg";return (Math.round(v*100)/100)+" mg";}
+  function singles(){var seen={},o=[];scopeDrugs().forEach(function(d){var k=String(d.k||"");if(k.indexOf("/")>-1||seen[k.toLowerCase()])return;seen[k.toLowerCase()]=1;o.push(d);});return o.sort(function(a,b){return a.k<b.k?-1:1;});}
+  function rshuf(a,rnd){for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function lc(x){return String(x||"").toLowerCase();}
+
+  /* ================= Four of a Kind: sort 16 drugs into 4 hidden groups ================= */
+  var FK={key:"",pz:null,st:null,unsub:null,msg:""},FK_MISS=4;
+  if(window.__FBMOCK)window.__FK=FK; /* tests only */
+  var FK_SUF=["olol","pril","sartan","statin","dipine","prazole","tidine","floxacin","cycline","mycin","cillin","conazole","triptan","gliptin","gliflozin","oxetine","azepam","zolam","olone","sone","umab","parin","xaban","semide","thiazide","profen","lukast","terol","tropium","afil"];
+  var FK_RT={"Eye":"Eye drops","Inhaled":"Inhaled","Injection":"Injected","Skin":"Used on the skin","Vaginal":"Vaginal","Nasal":"Nasal"};
+  function fkBuild(k){var rnd=cwRng("fk#"+k),pool=singles().filter(function(d){return /^[A-Za-z][A-Za-z -]{2,15}$/.test(d.k);}),P={section:[],cls:[],route:[],suffix:[]};
+    var add=function(kind,lb,list){if(list.length>=4)P[kind].push({kind:kind,lb:lb,ids:list.map(function(d){return d.id;})});};
+    var by=function(f){var m={};pool.forEach(function(d){var v=f(d);if(v)(m[v]=m[v]||[]).push(d);});return m;};
+    var t=by(function(d){return d.t;});Object.keys(t).forEach(function(x){add("section",x,t[x]);});
+    var c=by(function(d){return d.c;});Object.keys(c).forEach(function(x){add("cls",x,c[x]);});
+    Object.keys(FK_RT).forEach(function(r){add("route",FK_RT[r],pool.filter(function(d){var R=dFacts(d).routes;return R.length===1&&R[0]===r;}));});
+    FK_SUF.forEach(function(x){add("suffix","Ends in -"+x,pool.filter(function(d){return lc(d.k).slice(-x.length)===x;}));});
+    var kinds=["section","cls","route","suffix"];
+    for(var tries=0;tries<400;tries++){
+      var pick=kinds.map(function(kd){var L=P[kd];return L.length?L[Math.floor(rnd()*L.length)]:null;});
+      if(pick.some(function(x){return !x;}))continue;
+      var sets=pick.map(function(g){var o={};g.ids.forEach(function(id){o[id]=1;});return o;}),groups=[],used={},ok=true;
+      for(var gi=0;gi<4&&ok;gi++){var ex=pick[gi].ids.filter(function(id){if(used[id])return false;for(var j=0;j<4;j++)if(j!==gi&&sets[j][id])return false;return true;});
+        if(ex.length<4){ok=false;break;}rshuf(ex,rnd);var four=ex.slice(0,4);four.forEach(function(id){used[id]=1;});groups.push({lb:pick[gi].lb,kind:pick[gi].kind,ids:four});}
+      if(!ok)continue;
+      /* the group labels have to be different from each other too */
+      if(groups.map(function(g){return lc(g.lb);}).filter(function(x,i,a){return a.indexOf(x)!==i;}).length)continue;
+      var tiles=[];groups.forEach(function(g){tiles=tiles.concat(g.ids);});return {groups:groups,tiles:rshuf(tiles,rnd)};}
+    return null;}
+  function fkLoad(){var k=cwKey();if(FK.key===k&&FK.pz)return;FK.key=k;FK.msg="";FK.pz=fkBuild(k);
+    var s=lsGet("igloo.fk."+k);FK.st=s&&typeof s==="object"&&s.order?s:{order:FK.pz?FK.pz.tiles.slice():[],sel:[],found:[],miss:0,tried:[],done:false,win:false,st:0,t:0};lsTidy("igloo.fk.","igloo.fk."+k);}
+  function fkScore(){var S=FK.st;return S.found.length+(S.win?FK_MISS-S.miss:0);}
+  function fkPush(){var A=G.api,S=FK.st;if(!A||!G.name)return;A.set("fk/"+FK.key+"/"+G.uid,{n:G.name,s:fkScore(),m:S.miss,t:Math.min(86400000,S.t||0),d:!!S.done}).catch(function(){});}
+  function fkName(id){var d=FDBY[id];return d?d.k:"?";}
+  function fkView(){fkLoad();var day=FK.key;
+    var h='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Four of a Kind · '+esc2(day)+'</span></div>';
+    return h+'<div class="qcard" id="fk-card">'+fkCard()+'</div>'+lbBox("fk-lb","Today’s Four of a Kind");}
+  function fkCard(){var S=FK.st,P=FK.pz,h='';if(!P)return '<p>Today’s puzzle couldn’t be made. Try again tomorrow.</p>';
+    h+='<p class="hintline" style="margin:0 0 10px">Find 4 groups of 4. Groups can be a class, a section of the drug list, a route, or a shared name ending. You can make '+FK_MISS+' mistakes.</p>';
+    var order=S.done?[0,1,2,3]:S.found;
+    h+='<div class="fk-found">'+order.filter(function(gi){return S.done||S.found.indexOf(gi)>-1;}).map(function(gi){var g=P.groups[gi];return '<div class="fk-bar fk-'+gi+'"><b>'+esc2(g.lb)+'</b><span>'+g.ids.map(fkName).map(esc2).join(", ")+'</span></div>';}).join("")+'</div>';
+    if(!S.done){h+='<div class="fk-grid">'+S.order.filter(function(id){return !S.found.some(function(gi){return P.groups[gi].ids.indexOf(id)>-1;});}).map(function(id){
+        var nm=fkName(id);return '<button class="fk-t'+(nm.length>11?' lg':'')+(S.sel.indexOf(id)>-1?' on':'')+'" data-a="fktile" data-v="'+id+'">'+esc2(fkName(id))+'</button>';}).join("")+'</div>';
+      h+='<div class="fk-dots">Mistakes left: '+[0,1,2,3].map(function(i){return '<i class="'+(i<FK_MISS-S.miss?'':'off')+'"></i>';}).join("")+'</div>';
+      h+='<p class="ig-err" id="fk-msg" style="min-height:1.2em;text-align:center">'+esc2(FK.msg)+'</p>';
+      h+='<div class="btnrow" style="justify-content:center"><button class="btn" data-a="fkshuf">Shuffle</button><button class="btn" data-a="fkclear">Deselect all</button><button class="btn primary" data-a="fksub"'+(S.sel.length===4?'':' disabled')+'>Submit</button></div>';}
+    else h+='<div class="cw-done" style="text-align:center">'+(S.win?'Solved with '+S.miss+' mistake'+(S.miss===1?'':'s')+' · '+fkScore()+' points':'Out of mistakes · '+fkScore()+' point'+(fkScore()===1?'':'s'))+'. New puzzle at midnight.</div>';
+    return h;}
+  function fkRefresh(){var c=$("fk-card");if(c)c.innerHTML=fkCard();else draw(true);}
+  function fkWire(){fkLoad();if(FK.unsub)FK.unsub();
+    FK.unsub=watchLb("fk/"+FK.key,"fk-lb",function(v){return lbTable(rows(v,function(x){return +x.s||0;}).filter(function(r){return r.x.d;}).sort(function(a,b){return b.s-a.s||a.t-b.t;}),["Mistakes","Points"],function(r){return [+r.x.m||0,r.s];});});}
+  function fkAct(a,v){var S=FK.st;
+    if(a==="fkopen"){fkLoad();G.view="fk";draw(true);return true;}
+    if(!S||S.done&&a!=="fkopen")return /^fk/.test(a);
+    if(a==="fktile"){var i=S.sel.indexOf(v);if(i>-1)S.sel.splice(i,1);else if(S.sel.length<4)S.sel.push(v);if(!S.st)S.st=Date.now();FK.msg="";lsSet("igloo.fk."+FK.key,S);fkRefresh();return true;}
+    if(a==="fkclear"){S.sel=[];FK.msg="";fkRefresh();return true;}
+    if(a==="fkshuf"){var rnd=Math.random;S.order=rshuf(S.order.slice(),rnd);lsSet("igloo.fk."+FK.key,S);fkRefresh();return true;}
+    if(a==="fksub"){if(S.sel.length!==4)return true;var key=S.sel.slice().sort().join(",");
+      if(S.tried.indexOf(key)>-1){FK.msg="Already guessed";fkRefresh();return true;}S.tried.push(key);
+      var hit=-1,best=0;FK.pz.groups.forEach(function(g,gi){var n=S.sel.filter(function(id){return g.ids.indexOf(id)>-1;}).length;if(n===4)hit=gi;if(S.found.indexOf(gi)<0&&n>best)best=n;});
+      if(hit>-1){S.found.push(hit);S.sel=[];FK.msg="";if(S.found.length===4){S.done=true;S.win=true;}}
+      else{S.miss++;FK.msg=best===3?"One away":"Not a group";if(S.miss>=FK_MISS){S.done=true;S.sel=[];}}
+      S.t=Date.now()-(S.st||Date.now());lsSet("igloo.fk."+FK.key,S);if(S.done)fkPush();fkRefresh();if(S.win)toast(["Perfect","Great","Nice","Phew"][S.miss]||"Nice");return true;}
+    return false;}
+
+  /* ================= Lineup: guess today's drug from its profile ================= */
+  var LU={key:"",ans:"",idx:null,st:null,unsub:null,msg:""},LU_TRIES=8;
+  if(window.__FBMOCK)window.__LU=LU; /* tests only */
+  function luLoad(){var k=cwKey();if(LU.key===k&&LU.ans)return;LU.key=k;LU.msg="";
+    var rnd=cwRng("lu#"+k),P=singles();LU.ans=P[Math.floor(rnd()*P.length)].id;
+    var ix={};FDL.drugs.forEach(function(d){if(!ix[lc(d.k)])ix[lc(d.k)]=d.id;});scopeDrugs().forEach(function(d){d.b.forEach(function(b){var x=lc(cleanB(b));if(x&&!ix[x])ix[x]=d.id;});});LU.idx=ix;
+    var s=lsGet("igloo.lu."+k);LU.st=s&&typeof s==="object"&&Array.isArray(s.g)?s:{g:[],done:false,win:false,st:0,t:0};lsTidy("igloo.lu.","igloo.lu."+k);}
+  function luScore(){var S=LU.st;return S.win?LU_TRIES+1-S.g.length:0;}
+  function luPush(){var A=G.api,S=LU.st;if(!A||!G.name)return;A.set("lu/"+LU.key+"/"+G.uid,{n:G.name,s:luScore(),g:S.win?S.g.length:0,t:Math.min(86400000,S.t||0),d:!!S.done}).catch(function(){});}
+  function luCells(id){var d=FDBY[id],a=FDBY[LU.ans],fd=dFacts(d),fa=dFacts(a),win=id===LU.ans,o=[];
+    var toks=function(c){return lc(c).split("/").map(function(x){return x.trim();}).filter(Boolean);},ta=toks(a.c);
+    o.push([d.c,win||d.c===a.c?"g":(d.t===a.t||toks(d.c).some(function(x){return ta.indexOf(x)>-1;}))?"y":""]);
+    o.push([famOf(d.t),famOf(d.t)===famOf(a.t)?"g":""]);
+    var ov=fd.routes.filter(function(x){return fa.routes.indexOf(x)>-1;}).length;
+    o.push([fd.routes.join(", ")||"?",!fd.routes.length||!fa.routes.length?"":ov===fd.routes.length&&ov===fa.routes.length?"g":ov?"y":""]);
+    var sm=fd.mx,sa=fa.mx;o.push([fmtMg(sm)+(sm!=null&&sa!=null&&Math.abs(sm-sa)>1e-9?' <b>'+(sa>sm?'↑':'↓')+'</b>':''),sm!=null&&sa!=null&&Math.abs(sm-sa)<1e-9?"g":""]);
+    o.push(["PY"+d.y+(d.y!==a.y?' <b>'+(a.y>d.y?'↑':'↓')+'</b>':''),d.y===a.y?"g":""]);
+    o.push([win?"✓":'<b>'+(lc(a.k)<lc(d.k)?'↑':'↓')+'</b>',win?"g":""]);
+    return o;}
+  function luView(){luLoad();var day=LU.key;
+    var h='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Lineup · '+esc2(day)+'</span></div>';
+    return h+'<div class="qcard" id="lu-card">'+luCard()+'</div>'+lbBox("lu-lb","Today’s Lineup");}
+  function luCard(){var S=LU.st,h='';
+    h+='<p class="hintline" style="margin:0 0 10px">Guess today’s drug in '+LU_TRIES+' tries. Each guess shows how close you are. <span class="pd-k g">Green</span> = match, <span class="pd-k y">yellow</span> = close, ↑ ↓ = today’s drug is higher or lower (strength, PY year, or later or earlier A to Z).</p>';
+    if(!S.done)h+='<div class="lu-in"><input id="lu-in" class="finput" list="lu-dl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a generic or brand" data-enter="luguess"><button class="btn primary" data-a="luguess">Guess</button></div>'+
+      '<datalist id="lu-dl">'+singles().concat(scopeDrugs().filter(function(d){return d.k.indexOf("/")>-1;})).map(function(d){return '<option value="'+esc2(d.k)+'">';}).join("")+'</datalist>'+
+      '<p class="ig-err" id="lu-msg" style="min-height:1.2em;margin:0">'+esc2(LU.msg)+'</p><p class="hintline" style="margin:0">Guesses: '+S.g.length+' / '+LU_TRIES+'</p>';
+    else h+='<div class="cw-done">'+(S.win?'Got it in '+S.g.length+' · '+luScore()+' points':'Out of guesses. It was <b>'+esc2(FDBY[LU.ans].k)+'</b>')+'. New drug at midnight.</div>';
+    if(S.g.length){h+='<div class="lu-head"><span>System</span><span>Route</span><span>Top strength</span><span>PY</span><span>A–Z</span></div>';
+      h+=S.g.slice().reverse().map(function(id){var d=FDBY[id];if(!d)return "";var C=luCells(id);return '<div class="lu-row"><p class="lu-name">'+esc2(d.k)+'</p><div class="lu-cls '+C[0][1]+'"><i>Class</i>'+esc2(C[0][0])+'</div><div class="lu-cells">'+C.slice(1).map(function(c){return '<span class="lu-c '+c[1]+'">'+c[0]+'</span>';}).join("")+'</div></div>';}).join("");}
+    return h;}
+  function luRefresh(){var c=$("lu-card");if(c){c.innerHTML=luCard();var i=$("lu-in");if(i){i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act("luguess");}});try{i.focus();}catch(e){}}}else draw(true);}
+  function luWire(){luLoad();if(LU.unsub)LU.unsub();var i=$("lu-in");if(i)try{i.focus();}catch(e){}
+    LU.unsub=watchLb("lu/"+LU.key,"lu-lb",function(v){return lbTable(rows(v,function(x){return +x.s||0;}).filter(function(r){return r.x.d;}).sort(function(a,b){return b.s-a.s||a.t-b.t;}),["Guesses","Points"],function(r){return [r.x.g?r.x.g+'/'+LU_TRIES:'X/'+LU_TRIES,r.s];});});}
+  function luAct(a){var S=LU.st;
+    if(a==="luopen"){luLoad();G.view="lu";draw(true);return true;}
+    if(a==="luguess"){if(!S||S.done)return true;var inp=$("lu-in"),v=lc(inp&&inp.value).trim(),id=LU.idx[v];
+      if(!v){LU.msg="Type a drug first";luRefresh();return true;}
+      if(!id){LU.msg="Not on the drug list";luRefresh();return true;}
+      if(S.g.indexOf(id)>-1){LU.msg="Already guessed";luRefresh();return true;}
+      if(!S.st)S.st=Date.now();S.g.push(id);LU.msg="";S.t=Date.now()-S.st;
+      if(id===LU.ans){S.done=true;S.win=true;}else if(S.g.length>=LU_TRIES)S.done=true;
+      lsSet("igloo.lu."+LU.key,S);if(S.done)luPush();luRefresh();if(S.win)toast("Got it");return true;}
+    return false;}
+
+  /* ================= Higher or Lower: is the next drug's strongest tablet or capsule higher or lower? ================= */
+  var HL={key:"",seq:null,st:null,unsub:null},HL_LEN=40;
+  if(window.__FBMOCK)window.__HL=HL; /* tests only */
+  if(window.__FBMOCK)window.__IGT={fkBuild:function(k){return fkBuild(k);},hlBuild:function(k){return hlBuild(k);},dFacts:function(d){return dFacts(d);},singles:function(){return singles();},FDBY:FDBY}; /* tests only */
+  function hlBuild(k){var rnd=cwRng("hl#"+k),P=rshuf(singles().filter(function(d){return dFacts(d).mx!=null;}),rnd),seq=[P.shift()];
+    while(seq.length<HL_LEN&&P.length){var a=dFacts(seq[seq.length-1]).mx,j=-1;
+      for(var i=0;i<P.length;i++){var b=dFacts(P[i]).mx;if(Math.abs(a-b)/Math.max(a,b)>=0.15){j=i;break;}}
+      if(j<0)break;seq.push(P.splice(j,1)[0]);}
+    return seq.map(function(d){return d.id;});}
+  function hlLoad(){var k=cwKey();if(HL.key===k&&HL.seq)return;HL.key=k;HL.seq=hlBuild(k);
+    var s=lsGet("igloo.hl."+k);HL.st=s&&typeof s==="object"&&typeof s.i==="number"?s:{i:0,streak:0,pick:"",done:false,st:0,t:0};lsTidy("igloo.hl.","igloo.hl."+k);}
+  function hlPush(){var A=G.api,S=HL.st;if(!A||!G.name)return;A.set("hl/"+HL.key+"/"+G.uid,{n:G.name,s:S.streak,t:Math.min(86400000,S.t||0),d:!!S.done}).catch(function(){});}
+  function hlView(){hlLoad();var day=HL.key;
+    var h='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Higher or Lower · '+esc2(day)+'</span></div>';
+    return h+'<div class="qcard" id="hl-card">'+hlCard()+'</div>'+lbBox("hl-lb","Today’s Higher or Lower");}
+  function hlCard(){var S=HL.st,Q=HL.seq,h='';
+    h+='<p class="hintline" style="margin:0 0 10px">Does the next drug’s strongest tablet or capsule come in a higher or lower dose? Keep the streak going. One wrong answer ends it.</p>';
+    var a=FDBY[Q[S.i]],b=FDBY[Q[S.i+1]];
+    if(!b){h+='<div class="cw-done" style="text-align:center">You got through all of today’s drugs. Streak: '+S.streak+'.</div>';return h;}
+    var brand=function(d){var x=(d.b||[]).map(cleanB).filter(function(b){return lc(b)!==lc(d.k)&&lc(b).indexOf(lc(first(d.k)))!==0;})[0];return x?esc2(x):'';},va=dFacts(a).mx,vb=dFacts(b).mx,shown=!!S.pick,right=shown&&((S.pick==="hi")===(vb>va));
+    h+='<div class="hl-pair"><div class="hl-card"><div class="hl-n">'+esc2(a.k)+'</div><div class="hl-b">'+brand(a)+'</div><div class="hl-v">'+fmtMg(va)+'</div><div class="hl-l">strongest tablet or capsule</div></div>'+
+      '<div class="hl-card'+(shown?(right?' ok':' no'):'')+'"><div class="hl-n">'+esc2(b.k)+'</div><div class="hl-b">'+brand(b)+'</div>'+
+      (shown?'<div class="hl-v">'+fmtMg(vb)+'</div><div class="hl-l">strongest tablet or capsule</div>':
+        '<div class="hl-btns"><button class="btn primary" data-a="hlpick" data-v="hi">Higher ↑</button><button class="btn primary" data-a="hlpick" data-v="lo">Lower ↓</button></div>')+'</div></div>';
+    h+='<p style="text-align:center;margin:0 0 8px;font-weight:700">Streak: '+S.streak+'</p>';
+    if(shown&&!S.done)h+='<div class="btnrow" style="justify-content:center"><button class="btn primary" data-a="hlnext">Next</button></div>';
+    if(S.done)h+='<div class="cw-done" style="text-align:center">'+(right?'':'Not quite. ')+'Final streak: '+S.streak+'. New drugs at midnight.</div>';
+    return h;}
+  function hlRefresh(){var c=$("hl-card");if(c)c.innerHTML=hlCard();else draw(true);}
+  function hlWire(){hlLoad();if(HL.unsub)HL.unsub();
+    HL.unsub=watchLb("hl/"+HL.key,"hl-lb",function(v){return lbTable(rows(v,function(x){return +x.s||0;}).filter(function(r){return r.x.d;}).sort(function(a,b){return b.s-a.s||a.t-b.t;}),["Streak"],function(r){return [r.s];});});}
+  function hlAct(a,v){var S=HL.st;
+    if(a==="hlopen"){hlLoad();G.view="hl";draw(true);return true;}
+    if(a==="hlpick"){if(!S||S.done||S.pick)return true;if(!S.st)S.st=Date.now();S.pick=v;
+      var va=dFacts(FDBY[HL.seq[S.i]]).mx,vb=dFacts(FDBY[HL.seq[S.i+1]]).mx;
+      if((v==="hi")===(vb>va)){S.streak++;if(!HL.seq[S.i+2])S.done=true;}else S.done=true;
+      S.t=Date.now()-S.st;lsSet("igloo.hl."+HL.key,S);if(S.done)hlPush();hlRefresh();return true;}
+    if(a==="hlnext"){if(!S||S.done)return true;S.i++;S.pick="";lsSet("igloo.hl."+HL.key,S);hlRefresh();return true;}
+    return false;}
+
+  /* ================= weekly leaderboard: every game, Monday to Sunday ================= */
   var WK={sig:"",at:0,html:""};
   /* "Term 1 · Week 13": UBC Winter Session Term 1 starts the Tuesday after Labour Day, Term 2 the first Tuesday from Jan 3 */
   function termWeek(){var p=cwDay().split("-").map(Number),D=864e5,d=Date.UTC(p[0],p[1]-1,p[2]);
@@ -3367,7 +3575,7 @@ h2.sec:first-child{margin-top:0}
   /* who's here: on/<uid> = {t, v: the screen they're on}; gone when they leave or close the tab */
   var PR={n:0,by:{},unsub:null,on:false};
   function presenceLine(){return '<div class="ig-meta"><span class="ig-dot"></span><b id="pr-n">'+Math.max(1,PR.n)+'</b> '+(Math.max(1,PR.n)===1?'person':'people')+' here right now</div>';}
-  function presenceSet(){var A=G.api;if(!A||!G.uid)return;var v=/^(home|cw|rr|pd)$/.test(G.view)?G.view:"home";A.set("on/"+G.uid,{t:A.TS,v:v}).catch(function(){});
+  function presenceSet(){var A=G.api;if(!A||!G.uid)return;var v=/^(home|cw|rr|pd|fk|lu|hl)$/.test(G.view)?G.view:"home";A.set("on/"+G.uid,{t:A.TS,v:v}).catch(function(){});
     if(!PR.on){PR.on=true;try{A.onDiscRemove("on/"+G.uid);}catch(e){}}}
   function presenceWatch(){var A=G.api;if(!A||PR.unsub)return;PR.unsub=A.on("on",function(v){v=v||{};var now=A.now(),n=0,by={};
       Object.keys(v).forEach(function(u){var x=v[u]||{};if(typeof x.t==="number"&&now-x.t>6*36e5)return;n++;if(x.v&&x.v!=="home")by[x.v]=(by[x.v]||0)+1;});
@@ -3377,11 +3585,11 @@ h2.sec:first-child{margin-top:0}
     for(var i=0;i<=dow;i++){var x=new Date(dt.getTime()-(dow-i)*864e5);o.push(x.getUTCFullYear()+"-"+String(x.getUTCMonth()+1).padStart(2,"0")+"-"+String(x.getUTCDate()).padStart(2,"0"));}return o;}
   function weekLoad(force){var A=G.api;if(!A)return;var days=weekDays(),sig=days.join(",");
     if(!force&&WK.sig===sig&&Date.now()-WK.at<5000){var el=$("wk-lb");if(el)el.innerHTML=WK.html;return;}
-    var jobs=[];days.forEach(function(d){["cw","rr","pd"].forEach(function(g){jobs.push(A.get(g+"/"+d).then(function(v){return {g:g,v:v||{}};},function(){return {g:g,v:{}};}));});});
+    var jobs=[];days.forEach(function(d){["cw","rr","pd","fk","lu","hl"].forEach(function(g){jobs.push(A.get(g+"/"+d).then(function(v){return {g:g,v:v||{}};},function(){return {g:g,v:{}};}));});});
     Promise.all(jobs).then(function(res){var T={};
-      res.forEach(function(r){Object.keys(r.v).forEach(function(u){var x=r.v[u]||{},p=r.g==="cw"?(+x.c||0):(+x.s||0),o=T[u]=T[u]||{u:u,n:x.n,s:0,cw:0,rr:0,pd:0,t:0};o.s+=p;o[r.g]+=p;o.n=x.n||o.n;o.t+=+x.t||0;});});
+      res.forEach(function(r){Object.keys(r.v).forEach(function(u){var x=r.v[u]||{},p=r.g==="cw"?(+x.c||0):(+x.s||0),o=T[u]=T[u]||{u:u,n:x.n,s:0,cw:0,rr:0,pd:0,fk:0,lu:0,hl:0,t:0};o.s+=p;o[r.g]+=p;o.n=x.n||o.n;o.t+=+x.t||0;});});
       var L=Object.keys(T).map(function(u){return T[u];}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s||a.t-b.t;});
-      WK.sig=sig;WK.at=Date.now();WK.html=lbTable(L,["Cross","Recall","Drugle","Total"],function(r){return [r.cw,r.rr,r.pd,'<b>'+r.s+'</b>'];});
+      WK.sig=sig;WK.at=Date.now();WK.html=lbTable(L,["Cross","Recall","Drugle","4 Kind","Lineup","H/L","Total"],function(r){return [r.cw,r.rr,r.pd,r.fk,r.lu,r.hl,'<b>'+r.s+'</b>'];});
       var el=$("wk-lb");if(el)el.innerHTML=WK.html;});}
 
   /* ================= views ================= */
@@ -3393,22 +3601,25 @@ h2.sec:first-child{margin-top:0}
       '<div class="btnrow" style="justify-content:flex-start;margin-top:6px"><button class="btn primary" data-a="savename">'+(G.name?"Save":"Continue")+'</button>'+(G.name?'<button class="btn" data-a="back">Cancel</button>':'')+'</div>'+
       '<p class="hintline">Your name is tied to this browser; clearing your browser data starts you fresh.</p></div>';}
   function homeView(){
-    cwLoad();rrLoad();pdLoad();var C=CW.st,R=RR.st,Pd=PD.st;
+    cwLoad();rrLoad();pdLoad();fkLoad();luLoad();hlLoad();var C=CW.st,R=RR.st,Pd=PD.st,F=FK.st,Lu=LU.st,Hl=HL.st;
     var card=function(a,name,desc,status){var v=a.slice(0,2),n=PR.by[v]||0;return '<button class="ig-game" data-a="'+a+'"><span><b>'+name+(n?' <span class="ig-playing"><span class="ig-dot"></span>'+n+' playing</span>':'')+'</b><span class="dim">'+desc+'</span></span><span class="ig-st">'+status+'</span></button>';};
     var cwS=!C.st?'Play':C.done?C.ok.length+'/'+CW.pz.words.length+' ✓':C.ok.length+'/'+CW.pz.words.length,
         rrS=!R.st?'Play':R.done?rrScore().s+' pts ✓':'In progress',
-        pdS=!Pd.g.length?'Play':Pd.done?(Pd.win?Pd.g.length+'/'+PD_TRIES+' ✓':'X/'+PD_TRIES):Pd.g.length+'/'+PD_TRIES;
+        pdS=!Pd.g.length?'Play':Pd.done?(Pd.win?Pd.g.length+'/'+PD_TRIES+' ✓':'X/'+PD_TRIES):Pd.g.length+'/'+PD_TRIES,
+        fkS=!F.st?'Play':F.done?fkScore()+' pts ✓':F.found.length+'/4',
+        luS=!Lu.g.length?'Play':Lu.done?(Lu.win?Lu.g.length+'/'+LU_TRIES+' ✓':'X/'+LU_TRIES):Lu.g.length+'/'+LU_TRIES,
+        hlS=!Hl.st?'Play':Hl.done?'Streak '+Hl.streak+' ✓':'Streak '+Hl.streak;
     var tw=termWeek();
     return '<p class="lede" style="margin:0 0 12px">New puzzles every day. Leaderboard resets every Monday.</p>'+
-      '<div class="ig-games">'+card("cwopen","Crossword","Brand, generic, classes, terms and abbreviations",cwS)+card("rropen","Recall","Name every drug in today’s class in 3 minutes",rrS)+card("pdopen","Drugle","Guess today’s generic name in 6 tries",pdS)+'</div>'+
-      lbBox("wk-lb",tw.title,tw.sub,"Points: 1 per crossword word, 1 per Recall name, and 6 down to 1 for solving Drugle in 1 to 6 tries.")+
+      '<div class="ig-games">'+card("cwopen","Crossword","Brand, generic, classes, terms and abbreviations",cwS)+card("rropen","Recall","Name every drug in today’s class in 3 minutes",rrS)+card("pdopen","Drugle","Guess today’s generic name in 6 tries",pdS)+card("fkopen","Four of a Kind","Sort 16 drugs into 4 hidden groups",fkS)+card("luopen","Lineup","Guess the drug from its class, route and strength",luS)+card("hlopen","Higher or Lower","Which drug comes in the stronger tablet?",hlS)+'</div>'+
+      lbBox("wk-lb",tw.title,tw.sub,"Points: 1 per crossword word, 1 per Recall name, 6 down to 1 for Drugle, up to 8 each for Four of a Kind and Lineup, and 1 per Higher or Lower streak.")+
       '<div style="display:flex;justify-content:center;margin-top:12px">'+presenceLine()+'</div>'+
       '<p class="hintline" style="text-align:center;margin-top:12px">Playing as <b>'+esc2(G.name)+'</b> · <button class="ig-link" data-a="rename">Change name</button></p>'+
       '<p class="hintline" style="text-align:center;margin-top:4px">For studying only. Please don’t use IGLOO during quizzes or exams.</p>';}
-  function stopAll(){[CW,RR,PD].forEach(function(x){if(x.unsub){x.unsub();x.unsub=null;}});clearInterval(CW.tick);clearInterval(RR.tick);}
+  function stopAll(){[CW,RR,PD,FK,LU,HL].forEach(function(x){if(x.unsub){x.unsub();x.unsub=null;}});clearInterval(CW.tick);clearInterval(RR.tick);}
   function draw(force){
     var v=G.view,h="";
-    if(v!=="cw"&&v!=="rr"&&v!=="pd")stopAll();
+    if(!/^(cw|rr|pd|fk|lu|hl)$/.test(v))stopAll();
     if(v==="boot")h='<p class="hintline">Loading<span class="ig-dots"><i>.</i><i>.</i><i>.</i></span></p>';
     else if(v==="off")h='<div class="notice">Couldn’t reach IGLOO. Check your internet connection and try again.</div><div class="btnrow" style="justify-content:flex-start"><button class="btn" data-a="retry">Try again</button></div>';
     else if(v==="name")h=nameView();
@@ -3416,16 +3627,19 @@ h2.sec:first-child{margin-top:0}
     else if(v==="cw")h=cwView();
     else if(v==="rr")h=rrView();
     else if(v==="pd")h=pdView();
+    else if(v==="fk")h=fkView();
+    else if(v==="lu")h=luView();
+    else if(v==="hl")h=hlView();
     panel.innerHTML=h;
     var inp=panel.querySelector("[data-enter]");if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act(inp.getAttribute("data-enter"));}});
     if(v==="home")weekLoad(false);
     if(G.api&&G.name&&v!==PR.last){PR.last=v;presenceSet();}
-    if(v==="cw")cwWire();if(v==="rr")rrWire();if(v==="pd")pdWire();
+    if(v==="cw")cwWire();if(v==="rr")rrWire();if(v==="pd")pdWire();if(v==="fk")fkWire();if(v==="lu")luWire();if(v==="hl")hlWire();
   }
   panel.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT"||b.disabled)return;act(b.getAttribute("data-a"),b.getAttribute("data-v"));});
   panel.addEventListener("input",function(e){if(e.target&&e.target.id==="ig-uname")G.nameDraft=e.target.value;});
   function act(a,v){
-    if(cwAct(a)||rrAct(a)||pdAct(a,v))return;
+    if(cwAct(a)||rrAct(a)||pdAct(a,v)||fkAct(a,v)||luAct(a)||hlAct(a,v))return;
     if(a==="retry"){G.view="boot";draw(true);enter();return;}
     if(a==="back"){WK.sig="";G.view=G.name?"home":"name";draw(true);return;}
     if(a==="savename")return saveName();
@@ -3438,7 +3652,7 @@ h2.sec:first-child{margin-top:0}
     saveProfile(n).then(function(){G.busy=false;G.nameDraft=null;G.view="home";WK.sig="";draw(true);}).catch(function(){G.busy=false;er.textContent="Couldn’t save right now. Try again in a moment.";});
   }
   function enter(){
-    if(G.api){G.view=G.name?(G.view==="cw"||G.view==="rr"||G.view==="pd"?G.view:"home"):"name";draw(true);return;}
+    if(G.api){G.view=G.name?(/^(cw|rr|pd|fk|lu|hl)$/.test(G.view)?G.view:"home"):"name";draw(true);return;}
     G.view="boot";draw(true);
     fbBoot().then(function(A){G.api=A;G.uid=A.uid;return A.get("users/"+A.uid);}).then(function(u){G.name=(u&&u.name)||"";G.view=G.name?"home":"name";presenceWatch();draw(true);})
       .catch(function(){G.view="off";draw(true);});
