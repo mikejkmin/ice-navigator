@@ -109,7 +109,7 @@
 .gc-nm .gc-line{display:block;overflow:hidden;text-overflow:ellipsis}.gc-sub2{display:none;font-size:.6875rem;font-weight:600;color:rgba(255,255,255,.78)}
 .gc-lb .cw-tick{color:#cfffcf}
 @media (max-width:480px){.gc-lb .n.opt{display:none}.gc-sub2{display:block}}
-.ig-meta{display:flex;align-items:center;gap:7px;margin:0;font-size:.9375rem;color:var(--ink-2)}.ig-meta b{color:var(--ink-2)}
+.ig-meta{display:flex;align-items:center;gap:6px;margin:0;font-size:.8125rem;color:var(--ink-2)}.ig-meta .ig-dot{width:7px;height:7px;box-shadow:0 0 0 2px rgba(76,195,90,.18)}.ig-meta b{color:var(--ink-2)}
 .ig-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4cc35a;box-shadow:0 0 0 3px rgba(76,195,90,.18);flex:none}
 .ig-playing{display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-size:.75rem;font-weight:600;color:var(--ink-3);vertical-align:2px}.ig-playing .ig-dot{width:7px;height:7px;box-shadow:none}
 </style>
@@ -2167,7 +2167,7 @@ h2.sec:first-child{margin-top:0}
     if(QS&&!QS.done&&QS.showing){drawQ();return;}
     syncSet();var hasD=QSET.sets.indexOf("drugs")>-1;
     var m=misses(),mc=Object.keys(m).length;
-    var h=(CRAM?'<div class="cramnote"><b>🔥 Cram Mode.</b> You type the answers. Miss one and it keeps coming back, sooner each time, until you get it right 3 times in a row. Topics switch every '+CR_ROT+' new words, and look-alikes show up right after a miss. Tap Cram Mode again to turn it off.</div>':'')+progHTML()+'<div class="qsetup">'+
+    var h=(CRAM?'<div class="cramnote"><b>🔥 Cram Mode.</b> Words start as multiple choice. Get one right twice and you type it next time. Miss it and it goes back to multiple choice and comes back sooner each time. A word is done after 3 right in a row, the last one typed. Topics switch every '+CR_ROT+' new words, and look-alikes show up right after a miss. Tap Cram Mode again to turn it off.</div>':'')+progHTML()+'<div class="qsetup">'+
       '<p class="lbl">What to practice</p>'+chipRow("set",SETS.filter(function(x){return (year!=="PY1"||x[0]!=="ismp")&&(year==="PY2"||x[0]!=="med2")&&!(CRAM&&x[0]==="mock");}).map(function(x){return x[0]==="med"&&year!=="PY1"?[x[0],"Medical abbreviations (full list)"]:x;}),QSET.sets,true)+
       '<p class="hintline" style="margin-top:-4px">'+(QSET.set==="mock"?'':QSET.set==="combo"?'Mixed into one quiz, like the real exam. Drugs get about half the questions when they’re picked.':'Pick more than one to mix them into one quiz, like the real exam.')+'</p>';
     if(QSET.set==="mock")h+='<p class="hintline" style="margin-top:-4px">Built like the real FDL quiz: about two-thirds typed answers, select-all-that-apply with part marks, True/False and EXCEPT questions, strengths and devices, class examples and one calculation. Spelling is strict, like Canvas.</p>';
@@ -2260,7 +2260,8 @@ h2.sec:first-child{margin-top:0}
           var good=sel.filter(function(o){return q.ans.indexOf(o)>-1;}).length,bad=sel.length-good,pts=Math.max(0,(good-bad)/q.ans.length);pts=Math.round(pts*100)/100;
           QS.sel=[];answer({v:sel.join(", "),sel:sel,ok:pts>=1,pts:pts});});
       } else if(q.typed){var inp=document.getElementById("qin");inp.focus();
-        var fin=function(a){if(q.ays&&!q.aysDone){q.aysDone=1;cramAsk(inp,a);return;}answer(a);};
+        var fin=function(a){var cc=QS.cram&&QS.cards[q.id];
+          if(cc&&!a.ok&&!a.near&&!q.num&&!cc.ays&&!q.aysDone&&Math.random()<0.3){cc.ays=1;q.aysDone=1;cramAsk(inp,a);return;}answer(a);};
         var chk=function(){var v=inp.value.trim();if(!v)return;
           if(q.num){var mm=v.replace(/,/g,"").match(/-?\d*\.?\d+/),mv=mm?parseFloat(mm[0]):NaN,okn=Math.abs(mv-q.val)<=q.tol+1e-9;fin({v:v,ok:okn,near:!okn&&Math.abs(mv-q.val)<=Math.max(q.val*0.05,0.5)});return;}
           var nv=nrm(canonM(v));var acc=q.acc.concat(q.acc.map(noBr)).map(function(a){return nrm(canonM(q.abbr?a.replace(/\./g,""):a));});
@@ -2361,7 +2362,7 @@ h2.sec:first-child{margin-top:0}
     return null;}
   function cramQ(id,kind){var it=cramIdx().by[id];if(!it)return null;
     var c=QS.cards[id]||(QS.cards[id]={s:it.set,m:0,st:0,cm:0,conf:0,first:-1,clr:-1,seen:0,ays:0,tp:"",ex:""});
-    var mc=c.m>=2&&c.st===0,types=cramTypes(it.set),order=c.tp?[c.tp].concat(types.filter(function(t){return t!==c.tp;})):shuffle(types.slice()),q=null,keep=QSET.mode;
+    var mc=c.st<cramThr(c),types=cramTypes(it.set),order=c.tp?[c.tp].concat(types.filter(function(t){return t!==c.tp;})):shuffle(types.slice()),q=null,keep=QSET.mode;
     for(var a=0;a<2&&!q;a++){var wantTyped=a===0?!mc:mc;
       for(var j=0;j<order.length&&!q;j++){var tp=order[j],z=null;
         QSET.mode=wantTyped?"typed":"mc";
@@ -2369,9 +2370,7 @@ h2.sec:first-child{margin-top:0}
         QSET.mode=keep;
         if(z&&(z.typed||(z.o&&z.o.length>=2))&&(wantTyped||!z.typed||tp==="calc")){q=z;c.tp=tp;}}}
     if(!q)return null;
-    q.ck=kind;q.cm=mc&&!q.typed?1:0;
-    /* "Are you sure?" only shows up now and then, on a word you keep missing in a row */
-    if(!q.num&&!q.multi&&c.cm>=2&&!c.ays&&Math.random()<0.5){q.ays=1;c.ays=1;}
+    q.ck=kind;
     if(kind==="look")q.lk=QS.lkFrom||"";
     return q;}
   function cramName(id){var it=cramIdx().by[id];if(!it)return "";if(it.d)return it.d.k;var x=it.x||{};
@@ -2383,19 +2382,22 @@ h2.sec:first-child{margin-top:0}
       else if(bp.length&&y.b.some(function(b){return bp.indexOf(nrm(b).slice(0,4))>-1;}))cand[1].push(k);
       else if(gp.length===6&&nrm(y.k).slice(0,6)===gp)cand[2].push(k);});
     for(var i=0;i<3;i++)if(cand[i].length)return pick(cand[i]);return null;}
+  /* right answers needed on multiple choice before typing: 2, or 3 for words missed twice or more */
+  function cramThr(c){return c.m>=2?3:2;}
   function cramAfter(q,a){var c=QS.cards[q.id];if(!c)return;var n=QS.i;c.seen++;if(q.ex)c.ex=q.ex;
-    if(a.ok){if(!c.m){c.clr=n;return;}c.st++;c.cm=0;if(c.st>=CR_CLEAR){c.clr=n;return;}QS.due.push({id:q.id,at:n+(c.st===1?4:7)});return;}
+    if(a.ok){c.st++;c.cm=0;if(c.st>cramThr(c)){c.clr=n;return;}QS.due.push({id:q.id,at:n+(c.st===1?4:7)});return;}
     c.m++;c.cm++;c.st=0;if(c.first<0)c.first=n;if(a.conf)c.conf++;
     QS.due.push({id:q.id,at:n+CR_GAP[Math.min(c.m,CR_GAP.length)-1]});
     if(c.m===1&&!QS.next&&q.ck!=="look"){var la=lookAlike(q.id);if(la){QS.next=la;QS.lkFrom=cramName(q.id);}}}
   function cramFollowing(){return Object.keys(QS.cards).filter(function(k){var c=QS.cards[k];return c.m>0&&c.clr<0;}).length;}
   function cramBar(){var left=Math.max(0,QS.target-QS.fresh),fol=cramFollowing();
     return '<div class="qbar cbar"><span><span class="fire" aria-hidden="true">🔥</span> Card '+(QS.i+1)+'</span><span>'+left+' new left · '+fol+' following you</span><button class="btn" id="qend">Finish</button><button class="btn" id="qquit">Save &amp; exit</button></div>';}
-  function cramLabel(q){var c=QS.cards[q.id]||{},t=[];
+  function cramLabel(q){var c=QS.cards[q.id]||{},t=[],need=cramThr(c)+1;
     if(q.sw)t.push('Switching to '+esc(q.sw));
-    if(q.ck==="again")t.push('Missed '+c.m+'×'+(c.st?' · '+c.st+' of 3 in a row':' · get it 3 in a row to clear'));
-    else if(q.ck==="look")t.push('Look-alike'+(q.lk?' of '+esc(q.lk):''));
-    if(q.cm)t.push('Multiple choice this time');
+    if(q.ck==="look")t.push('Look-alike'+(q.lk?' of '+esc(q.lk):''));
+    if(c.m)t.push('Missed '+c.m+'×');
+    if(c.st)t.push(c.st+' of '+need+' right');
+    if(q.typed&&c.st>=cramThr(c)&&q.ck!=="new")t.push('Now type it');
     return t.length?'<p class="lbl cram-lbl" style="margin:0 0 6px">'+t.join(' · ')+'</p>':'';}
   function cramBreak(){if(QS.brk===1&&QS.brkAt!==QS.i)QS.brk=2;
     if(!QS.brk&&Date.now()-QS.t>CR_BREAK){QS.brk=1;QS.brkAt=QS.i;}
@@ -2415,7 +2417,7 @@ h2.sec:first-child{margin-top:0}
       AT.sort(function(a,b){return b.sp-a.sp;});AT=AT.slice(0,10);saveJ("nav.fdl.clingers",AT);QS.atRec=1;saveJ(QKEY,QS);}
     var row=function(m,sp,ex,still,conf){return '<li><span class="cl-n"><b>'+m+' miss'+(m===1?'':'es')+'</b> · followed you '+sp+' card'+(sp===1?'':'s')+(conf?' · you were sure':'')+(still?' · still following':'')+'</span>'+ex+'</li>';};
     fdlEl.innerHTML='<div class="qcard"><p class="qp"><span class="fire" aria-hidden="true">🔥</span> Cram done</p>'+
-      '<p class="delta">'+ids.length+' words · '+right1+' right first try'+(cl.length?' · '+(cl.length-fol)+' of '+cl.length+' misses cleared':'')+(fol?' · <b>'+fol+' still following you</b>':'')+'</p>'+
+      '<p class="delta">'+ids.length+' words · '+right1+' never missed'+(cl.length?' · '+(cl.length-fol)+' of '+cl.length+' misses cleared':'')+(fol?' · <b>'+fol+' still following you</b>':'')+'</p>'+
       (cl.length?'<p class="lbl">Clingers</p><p class="hintline" style="margin-top:-4px">The words that followed you the longest. They come back in Daily review too.</p><ol class="cling">'+cl.slice(0,10).map(function(x){return row(x.c.m,x.sp,x.c.ex,x.c.clr<0,x.c.conf);}).join("")+'</ol>':'<p>No misses. Nothing followed you.</p>')+
       (AT.length?'<details class="tdet"><summary class="lbl" style="cursor:pointer;margin:6px 0">Longest ever</summary><ol class="cling">'+AT.map(function(x){return row(x.m,x.sp,x.ex,false,0);}).join("")+'</ol></details>':'')+
       '<div class="btnrow" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn primary" id="qagain">Cram again</button><button class="btn" id="qback">Settings</button></div></div>';
@@ -3233,7 +3235,7 @@ h2.sec:first-child{margin-top:0}
   function rows(v,score){return Object.keys(v||{}).map(function(u){var x=v[u]||{};return {u:u,n:String(x.n||"?"),s:score(x),t:+x.t||0,x:x};});}
   /* leaderboards: the old FDL 100 Game Center board (wood header, green felt, medals for the top 3) */
   function lbTable(list,cols,fmt){
-    if(!list.length)return '<p class="gc-empty">Hmm, just ice so far.<br>Be the first.</p>';
+    if(!list.length)return '<p class="gc-empty">Hmm, just ice so far.<br>Be the first!</p>';
     var me=-1,MED=["gold","silver","bronze"],many=cols.length>=3;list.forEach(function(r,i){if(r.u===G.uid)me=i;});
     var line=function(r,i){var c=fmt(r),m=MED[i]||"";return '<tr class="'+(m?'gc-'+m:'')+(r.u===G.uid?' gc-me':'')+'"><td class="gc-rk"><span class="gc-medal">'+(i+1)+'</span></td><td class="gc-nm"><span class="gc-line">'+esc2(r.n)+(r.u===G.uid?' <span class="gc-you">you</span>':'')+'</span>'+
       (many?'<span class="gc-sub2">'+c.slice(0,-1).map(function(x,k){return cols[k]+' '+x;}).join(' · ')+'</span>':'')+'</td>'+c.map(function(x,k){return '<td class="n'+(k<c.length-1&&many?' opt':'')+'">'+x+'</td>';}).join("")+'</tr>';};
@@ -3306,7 +3308,7 @@ h2.sec:first-child{margin-top:0}
     if(a==="rrshare"){var sc=rrScore(),txt="ICEberg Recall "+RR.key.replace("_"," ")+": "+sc.s+"/"+RR.pz.max+" ("+RR.pz.c+")";try{navigator.clipboard.writeText(txt).then(function(){toast("Copied");},function(){toast(txt);});}catch(e){toast(txt);}return true;}
     return false;}
 
-  /* ================= Pilldle: guess today's generic name in 6 tries ================= */
+  /* ================= Drugle: guess today's generic name in 6 tries ================= */
   var PD={key:"",ans:"",cls:"",valid:null,st:null,unsub:null,cur:""},PD_TRIES=6;
   if(window.__FBMOCK)window.__PD=PD; /* tests only */
   function pdLoad(){var k=cwKey();if(PD.key===k&&PD.ans)return;PD.key=k;PD.cur="";
@@ -3321,8 +3323,8 @@ h2.sec:first-child{margin-top:0}
   function pdPush(){var A=G.api,S=PD.st;if(!A||!G.name)return;A.set("pd/"+PD.key+"/"+G.uid,{n:G.name,s:pdScore(),g:S.win?S.g.length:0,t:Math.min(86400000,S.t||0),d:!!S.done}).catch(function(){});}
   function pdView(){
     pdLoad();var S=PD.st,L=PD.ans.length,day=PD.key.split("_")[0];
-    var h='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Pilldle · '+esc2(day)+'</span></div>';
-    return h+'<div class="qcard" id="pd-card">'+pdCard()+'</div>'+lbBox("pd-lb","Today’s Pilldle");}
+    var h='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Drugle · '+esc2(day)+'</span></div>';
+    return h+'<div class="qcard" id="pd-card">'+pdCard()+'</div>'+lbBox("pd-lb","Today’s Drugle");}
   function pdCard(){var S=PD.st,L=PD.ans.length,h='';
     h+='<p class="hintline" style="margin:0 0 10px">Guess today’s generic drug name ('+L+' letters) in '+PD_TRIES+' tries. Every guess has to be a drug name from the list. <span class="pd-k g">Green</span> = right spot, <span class="pd-k y">yellow</span> = in the word, grey = not in it.</p>';
     h+='<div class="pd-grid" style="--n:'+L+'">';
@@ -3350,7 +3352,7 @@ h2.sec:first-child{margin-top:0}
     if(a==="pdopen"){pdLoad();G.view="pd";draw(true);return true;}
     if(a==="pdkey"){pdKey(v);return true;}
     if(a==="pdshare"){var S=PD.st,grid=S.g.map(function(g){return pdColors(g,PD.ans).map(function(c){return c==="g"?"🟩":c==="y"?"🟨":"⬜";}).join("");}).join("\n");
-      var txt="ICEberg Pilldle "+PD.key.replace("_"," ")+" "+(S.win?S.g.length:"X")+"/"+PD_TRIES+"\n"+grid;try{navigator.clipboard.writeText(txt).then(function(){toast("Copied");},function(){toast("Couldn’t copy");});}catch(e){toast("Couldn’t copy");}return true;}
+      var txt="ICEberg Drugle "+PD.key.replace("_"," ")+" "+(S.win?S.g.length:"X")+"/"+PD_TRIES+"\n"+grid;try{navigator.clipboard.writeText(txt).then(function(){toast("Copied");},function(){toast("Couldn’t copy");});}catch(e){toast("Couldn’t copy");}return true;}
     return false;}
 
   /* ================= weekly leaderboard: all three games, Monday to Sunday ================= */
@@ -3379,7 +3381,7 @@ h2.sec:first-child{margin-top:0}
     Promise.all(jobs).then(function(res){var T={};
       res.forEach(function(r){Object.keys(r.v).forEach(function(u){var x=r.v[u]||{},p=r.g==="cw"?(+x.c||0):(+x.s||0),o=T[u]=T[u]||{u:u,n:x.n,s:0,cw:0,rr:0,pd:0,t:0};o.s+=p;o[r.g]+=p;o.n=x.n||o.n;o.t+=+x.t||0;});});
       var L=Object.keys(T).map(function(u){return T[u];}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s||a.t-b.t;});
-      WK.sig=sig;WK.at=Date.now();WK.html=lbTable(L,["Cross","Recall","Pilldle","Total"],function(r){return [r.cw,r.rr,r.pd,'<b>'+r.s+'</b>'];});
+      WK.sig=sig;WK.at=Date.now();WK.html=lbTable(L,["Cross","Recall","Drugle","Total"],function(r){return [r.cw,r.rr,r.pd,'<b>'+r.s+'</b>'];});
       var el=$("wk-lb");if(el)el.innerHTML=WK.html;});}
 
   /* ================= views ================= */
@@ -3398,8 +3400,8 @@ h2.sec:first-child{margin-top:0}
         pdS=!Pd.g.length?'Play':Pd.done?(Pd.win?Pd.g.length+'/'+PD_TRIES+' ✓':'X/'+PD_TRIES):Pd.g.length+'/'+PD_TRIES;
     var tw=termWeek();
     return '<p class="lede" style="margin:0 0 12px">New puzzles every day. Leaderboard resets every Monday.</p>'+
-      '<div class="ig-games">'+card("cwopen","Crossword","Brand, generic, classes, terms and abbreviations",cwS)+card("rropen","Recall","Name every drug in today’s class in 3 minutes",rrS)+card("pdopen","Pilldle","Guess today’s generic name in 6 tries",pdS)+'</div>'+
-      lbBox("wk-lb",tw.title,tw.sub,"Points: 1 per crossword word, 1 per Recall name, and 6 down to 1 for solving Pilldle in 1 to 6 tries.")+
+      '<div class="ig-games">'+card("cwopen","Crossword","Brand, generic, classes, terms and abbreviations",cwS)+card("rropen","Recall","Name every drug in today’s class in 3 minutes",rrS)+card("pdopen","Drugle","Guess today’s generic name in 6 tries",pdS)+'</div>'+
+      lbBox("wk-lb",tw.title,tw.sub,"Points: 1 per crossword word, 1 per Recall name, and 6 down to 1 for solving Drugle in 1 to 6 tries.")+
       '<div style="display:flex;justify-content:center;margin-top:12px">'+presenceLine()+'</div>'+
       '<p class="hintline" style="text-align:center;margin-top:12px">Playing as <b>'+esc2(G.name)+'</b> · <button class="ig-link" data-a="rename">Change name</button></p>'+
       '<p class="hintline" style="text-align:center;margin-top:4px">For studying only. Please don’t use IGLOO during quizzes or exams.</p>';}
