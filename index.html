@@ -109,7 +109,7 @@
 .gc-nm .gc-line{display:block;overflow:hidden;text-overflow:ellipsis}.gc-sub2{display:none;font-size:.6875rem;font-weight:600;color:rgba(255,255,255,.78)}
 .gc-lb .cw-tick{color:#cfffcf}
 @media (max-width:480px){.gc-lb .n.opt{display:none}.gc-sub2{display:block}}
-.ig-meta{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:.9375rem;color:var(--ink-2)}.ig-meta b{color:var(--ink-2)}
+.ig-meta{display:flex;align-items:center;gap:7px;margin:0;font-size:.9375rem;color:var(--ink-2)}.ig-meta b{color:var(--ink-2)}
 .ig-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4cc35a;box-shadow:0 0 0 3px rgba(76,195,90,.18);flex:none}
 .ig-playing{display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-size:.75rem;font-weight:600;color:var(--ink-3);vertical-align:2px}.ig-playing .ig-dot{width:7px;height:7px;box-shadow:none}
 </style>
@@ -210,7 +210,9 @@ a{color:var(--accent)}
 .lede{font-size:.9375rem;line-height:1.6;color:var(--ink);margin:0 0 16px;max-width:64ch}
 .srctop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap-reverse}
 .srctop .lede{flex:1 1 280px;margin:0}
-.bkico{font-weight:700;font-variant-emoji:text}
+.bkico,.links.lgrid .bk{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.bkico{font-weight:400}
+
 .bmk{flex:none;margin-left:auto;font-size:.8125rem;font-weight:700;color:#fff;background:var(--fill);border:1px solid var(--hl-edge);border-radius:99px;padding:4px 12px;cursor:help}
 .src-chips{margin-top:22px}
 .reslink{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:99px;font-size:.8125rem;font-weight:600;text-decoration:none;color:#fff;
@@ -290,7 +292,7 @@ h2.sec:first-child{margin-top:0}
 [data-theme="dark"] .links.lgrid li:hover,[data-theme="dark"] .links.lgrid li:focus-within{background:#1c2a40}
 .links.lgrid .cell:hover .t{text-decoration:underline;text-underline-offset:2px}
 .links.lgrid .cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.links.lgrid .bk{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;border-radius:6px;text-decoration:none;font-size:1rem;font-weight:400;color:var(--ink-3);font-variant-emoji:text}
+.links.lgrid .bk{position:absolute;top:50%;right:6px;transform:translateY(-50%);width:26px;height:26px;display:grid;place-items:center;border-radius:6px;text-decoration:none;font-size:1rem;font-weight:400;color:var(--ink-3)}
 .links.lgrid .bk:hover,.links.lgrid .bk:focus-visible{color:#1a56b8;background:var(--screen-2);outline:none}
 [data-theme="dark"] .links.lgrid .bk:hover,[data-theme="dark"] .links.lgrid .bk:focus-visible{color:#7fb0ff}
 @media (max-width:759px){
@@ -615,7 +617,7 @@ h2.sec:first-child{margin-top:0}
     </div>
     <div class="page" id="p-sources" hidden>
       <div class="srctop">
-        <p class="lede"><span class="cwlbadge" style="margin-left:0">CWL</span> needs your UBC login, <span class="bkico">↗︎</span> for backup</p>
+        <p class="lede"><span class="cwlbadge" style="margin-left:0">CWL</span> needs your UBC login, <span class="bkico">↗</span> for backup</p>
         <span class="bmk" title="Ctrl+D on Windows, ⌘D on Mac">Bookmark this!</span>
       </div>
       <div class="chips src-chips" id="chips"></div>
@@ -1538,7 +1540,7 @@ h2.sec:first-child{margin-top:0}
     if(!r.u)return '<li class="off"><div class="cell" title="'+attr(r.d)+'"><span class="n"><span class="t">'+r.n+'</span></span><span class="d">Link coming soon</span></div></li>';
     var b=(r.p||r.cwl||r.lg)?'<span class="cwlbadge">'+(r.lg||"CWL")+'</span>':'';
     var h='<li'+(r.alt?' class="hasbk"':'')+'><a class="cell" href="'+esc(href(r))+'" target="_blank" rel="noopener noreferrer" title="'+attr(r.d)+'"><span class="n"><span class="t">'+r.n+'</span>'+b+'</span><span class="d">'+r.d+'</span></a>'+
-      (r.alt?'<a class="bk" href="'+esc(r.alt)+'" target="_blank" rel="noopener noreferrer" title="Backup: '+attr(r.altd||"UBC Library page")+'" aria-label="Backup link for '+attr(r.n)+'">↗︎</a>':'')+'</li>';
+      (r.alt?'<a class="bk" href="'+esc(r.alt)+'" target="_blank" rel="noopener noreferrer" title="Backup: '+attr(r.altd||"UBC Library page")+'" aria-label="Backup link for '+attr(r.n)+'">↗</a>':'')+'</li>';
     if(r.sub)h+=r.sub.map(function(s){return '<li><a class="cell" href="'+esc(s[1])+'" target="_blank" rel="noopener noreferrer" title="'+attr(r.n)+' antibiogram: '+attr(s[0])+'"><span class="n"><span class="t">'+esc(s[0])+'</span></span><span class="d">'+r.n+' antibiogram</span></a></li>';}).join("");
     return h;
   }
@@ -2964,8 +2966,6 @@ h2.sec:first-child{margin-top:0}
   function cwView(){
     cwLoad();var P=CW.pz,S=CW.st,day=CW.key.split("_")[0];
     var head='<div class="cw-top"><button class="ig-link" data-a="cwback">‹ Back</button><span class="lbl" style="margin:0">Crossword · '+esc2(day)+'</span><span class="cw-time" id="cw-time"></span></div>';
-    if(!S.st)return head+'<div class="qcard ig-c"><h2 class="ig-h">Today’s FDL crossword</h2><p class="hintline" style="margin:0 0 12px">'+P.words.length+' clues: brand and generic names, drug classes, medical terms and abbreviations. Everyone gets the same puzzle. It resets at midnight (Vancouver time).</p>'+
-      '<p class="hintline" style="margin:0 0 12px">Ranked by most words right, then by who got there first. The clock starts when you press Start.</p><div class="btnrow"><button class="btn primary" data-a="cwstart">Start</button></div></div>'+cwLbBox();
     var W=P.w,H=P.h,map={},h='';
     P.words.forEach(function(w){cwCells(w,W).forEach(function(ci,i){map[ci]=map[ci]||{};map[ci][w.d]=w;map[ci][w.d+"i"]=i;});});
     var starts={};P.words.forEach(function(w){starts[w.r*W+w.col]=w.n;});
@@ -3018,7 +3018,8 @@ h2.sec:first-child{margin-top:0}
       if(ci===CW.cell){var o=wordsAt[ci];if(o.a&&o.d)CW.dir=CW.dir==="a"?"d":"a";e.preventDefault();hl();return;}});
     grid.addEventListener("focusin",function(e){var ci=+e.target.getAttribute("data-ci");if(isNaN(ci))return;if(ci!==CW.cell){CW.cell=ci;var o=wordsAt[ci];if(!o[CW.dir])CW.dir=o.a?"a":"d";hl();}});
     grid.addEventListener("input",function(e){var i=e.target,ci=+i.getAttribute("data-ci");if(S.done||solvedCell(ci)){paint();return;}
-      var v=cwLetters(i.value);v=v?v.charAt(v.length-1):"";i.value=v;if(v)S.L[ci]=v;else delete S.L[ci];cwSave();if(v&&!check(ci)&&!S.done)step(1);});
+      var v=cwLetters(i.value);v=v?v.charAt(v.length-1):"";i.value=v;if(v)S.L[ci]=v;else delete S.L[ci];
+      if(v&&!S.st){S.st=Date.now();cwPush();}cwSave();if(v&&!check(ci)&&!S.done)step(1);});
     grid.addEventListener("keydown",function(e){var i=e.target,ci=+i.getAttribute("data-ci");if(isNaN(ci))return;
       if(e.key==="Backspace"){if(!S.L[ci]||solvedCell(ci)){e.preventDefault();var w=curWord(),cs=cellsOf[w.id],j=cs.indexOf(ci)-1;while(j>=0&&solvedCell(cs[j]))j--;if(j>=0){if(!S.done)delete S.L[cs[j]];cwSave();paint();focusCell(cs[j]);}}return;}
       var mv={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];
@@ -3043,7 +3044,7 @@ h2.sec:first-child{margin-top:0}
     if(a==="cwback"){WK.sig="";if(CW.unsub){CW.unsub();CW.unsub=null;}clearInterval(CW.tick);G.view="home";draw(true);return true;}
     if(a==="cwstart"){S.st=Date.now();cwSave();cwPush();draw(true);return true;}
     if(a==="cwgive"){var b=$("cw-btns");if(b&&!b.getAttribute("data-arm")){b.setAttribute("data-arm","1");b.innerHTML='<button class="btn primary" data-a="cwgive">Yes, show the answers</button><button class="btn" data-a="cwkeep">Keep going</button><span class="hintline" style="margin:0 0 0 6px">Your score stays at '+S.ok.length+'.</span>';return true;}
-      S.done=true;if(!S.t)S.t=Date.now()-S.st;cwSave();cwPush();draw(true);return true;}
+      if(!S.st)S.st=Date.now();S.done=true;if(!S.t)S.t=Date.now()-S.st;cwSave();cwPush();draw(true);return true;}
     if(a==="cwkeep"){draw(true);return true;}
     if(a==="cwshare"){var P=CW.pz,txt="ICEberg daily crossword "+CW.key.replace("_"," ")+": "+S.ok.length+"/"+P.words.length+" in "+cwFmt(S.t);
       try{navigator.clipboard.writeText(txt).then(function(){toast("Copied");},function(){toast(txt);});}catch(e){toast(txt);}return true;}
@@ -3098,8 +3099,7 @@ h2.sec:first-child{margin-top:0}
     var head='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Recall · '+esc2(day)+'</span><span class="cw-time" id="rr-time"></span></div>';
     if(!P)return head+'<p class="hintline">No class for today. Check back tomorrow.</p>';
     var title='<h2 class="ig-h" style="margin:0 0 4px">'+esc2(P.c)+'</h2><p class="hintline" style="margin:0 0 10px">'+P.ms.length+' drugs on your list. 1 point for each generic name, +1 for one of its brand names.</p>';
-    if(!S.st)return head+'<div class="qcard">'+title+'<p class="hintline" style="margin:0 0 12px">You get 3 minutes to name as many as you can. Type a generic or brand name and press Enter. Spelling counts.</p><div class="btnrow"><button class="btn primary" data-a="rrstart">Start</button></div></div>'+lbBox("rr-lb","Today’s Recall");
-    var sc=rrScore(),h='<div class="qcard">'+title;
+    var sc=rrScore(),h='<div class="qcard">'+title+(S.st?'':'<p class="hintline" style="margin:0 0 10px">You get 3 minutes. The clock starts when you start typing. Spelling counts.</p>');
     if(!S.done)h+='<div class="frow"><input id="rr-in" class="finput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a generic or brand name, then Enter" style="flex:1"></div><p class="ig-err" id="rr-msg" style="min-height:1.2em"></p>';
     else h+='<div class="cw-done">'+sc.s+' of '+P.max+' points · '+sc.c+' of '+P.ms.length+' drugs. New class at midnight.</div>';
     h+='<p class="lbl" style="margin:8px 0 4px">'+(S.done?'The whole class':'Found so far')+' <span class="dim" id="rr-score">'+sc.s+' pts</span></p><ul class="rr-list" id="rr-list">'+rrList()+'</ul>';
@@ -3118,6 +3118,7 @@ h2.sec:first-child{margin-top:0}
       if(!S.st){t.textContent="3:00";return;}if(S.done){t.textContent="Done";return;}
       var left=rrLeft();t.textContent=cwFmt(left);if(left<=0){S.done=true;S.t=RR_SECS*1000;lsSet("igloo.rr."+RR.key,S);rrPush();draw(true);toast("Time’s up");}},250);
     var inp=$("rr-in");if(!inp)return;try{inp.focus();}catch(e){}
+    inp.addEventListener("input",function(){if(S.st||S.done||!inp.value.trim())return;S.st=Date.now();lsSet("igloo.rr."+RR.key,S);rrPush();});
     inp.addEventListener("keydown",function(e){if(e.key!=="Enter")return;e.preventDefault();var v=inp.value.trim();if(!v)return;var r=rrTry(v),msg=$("rr-msg");
       msg.textContent=r.msg;msg.className="ig-err"+(r.ok?" good":"");if(r.ok){inp.value="";$("rr-list").innerHTML=rrList();$("rr-score").textContent=rrScore().s+" pts";}else{inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");}});}
   function rrTry(v){var P=RR.pz,S=RR.st,nv=nrm(v);if(S.done||!nv)return {ok:false,msg:""};
@@ -3130,7 +3131,7 @@ h2.sec:first-child{margin-top:0}
   function rrAct(a){var S=RR.st;
     if(a==="rropen"){rrLoad();G.view="rr";draw(true);return true;}
     if(a==="rrstart"){S.st=Date.now();lsSet("igloo.rr."+RR.key,S);rrPush();draw(true);return true;}
-    if(a==="rrdone"){S.done=true;S.t=Math.min(RR_SECS*1000,Date.now()-S.st);lsSet("igloo.rr."+RR.key,S);rrPush();draw(true);return true;}
+    if(a==="rrdone"){if(!S.st)S.st=Date.now();S.done=true;S.t=Math.min(RR_SECS*1000,Date.now()-S.st);lsSet("igloo.rr."+RR.key,S);rrPush();draw(true);return true;}
     if(a==="rrshare"){var sc=rrScore(),txt="ICEberg Recall "+RR.key.replace("_"," ")+": "+sc.s+"/"+RR.pz.max+" ("+RR.pz.c+")";try{navigator.clipboard.writeText(txt).then(function(){toast("Copied");},function(){toast(txt);});}catch(e){toast(txt);}return true;}
     return false;}
 
@@ -3225,9 +3226,10 @@ h2.sec:first-child{margin-top:0}
         rrS=!R.st?'Play':R.done?rrScore().s+' pts ✓':'In progress',
         pdS=!Pd.g.length?'Play':Pd.done?(Pd.win?Pd.g.length+'/'+PD_TRIES+' ✓':'X/'+PD_TRIES):Pd.g.length+'/'+PD_TRIES;
     var tw=termWeek();
-    return presenceLine()+'<p class="lede" style="margin:0 0 12px">Three quick FDL games, new every day. Same puzzles for everyone. The leaderboard starts fresh every Monday.</p>'+
+    return '<p class="lede" style="margin:0 0 12px">New puzzles every day. Leaderboard resets every Monday.</p>'+
       '<div class="ig-games">'+card("cwopen","Crossword","Brand, generic, classes, terms and abbreviations",cwS)+card("rropen","Recall","Name every drug in today’s class in 3 minutes",rrS)+card("pdopen","Pilldle","Guess today’s generic name in 6 tries",pdS)+'</div>'+
       lbBox("wk-lb",tw.title,tw.sub,"Points: 1 per crossword word, 1 per Recall name, and 6 down to 1 for solving Pilldle in 1 to 6 tries.")+
+      '<div style="display:flex;justify-content:center;margin-top:12px">'+presenceLine()+'</div>'+
       '<p class="hintline" style="text-align:center;margin-top:12px">Playing as <b>'+esc2(G.name)+'</b> · <button class="ig-link" data-a="rename">Change name</button></p>'+
       '<p class="hintline" style="text-align:center;margin-top:4px">For studying only. Please don’t use IGLOO during quizzes or exams.</p>';}
   function stopAll(){[CW,RR,PD].forEach(function(x){if(x.unsub){x.unsub();x.unsub=null;}});clearInterval(CW.tick);clearInterval(RR.tick);}
