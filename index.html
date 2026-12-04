@@ -53,26 +53,93 @@
 .fk-bar span{font-size:.8125rem;text-transform:lowercase}
 .fk-0{background:#F3D96B}.fk-1{background:#A8D47C}.fk-2{background:#A9C4F0}.fk-3{background:#C9A9EA}
 .fk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.fk-t.lg{font-size:clamp(.5625rem,2.3vw,.75rem)}
-.fk-t{hyphens:auto;-webkit-hyphens:auto;min-height:56px;border:0;border-radius:8px;background:var(--screen-2);color:var(--ink);font:700 clamp(.625rem,2.7vw,.8125rem)/1.15 var(--ui);padding:4px;overflow-wrap:anywhere;cursor:pointer;text-transform:lowercase}
+.fk-t.md{font-size:clamp(.5625rem,2.45vw,.75rem)}.fk-t.lg{font-size:clamp(.5rem,2.15vw,.6875rem)}
+.fk-t{hyphens:auto;-webkit-hyphens:auto;min-height:56px;border:0;border-radius:8px;background:var(--screen-2);color:var(--ink);font:700 clamp(.625rem,2.7vw,.8125rem)/1.15 var(--ui);padding:4px 3px;overflow-wrap:break-word;cursor:pointer;text-transform:lowercase}
 .fk-t:hover{filter:brightness(.97)}
 .fk-t.on{background:var(--ink-2);color:var(--screen)}
 .fk-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 4px;font-size:.8125rem;color:var(--ink-2)}
 .fk-dots i{width:10px;height:10px;border-radius:50%;background:var(--ink-2);display:inline-block}
 .fk-dots i.off{background:var(--rule-2)}
 /* Lineup */
-.lu-in{display:flex;gap:8px;margin:0 0 4px}
-.lu-in input{flex:1;min-width:0}
-.lu-head,.lu-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.lu-cls{border-radius:6px;padding:5px 8px;font-size:.75rem;line-height:1.3;background:var(--screen-2);color:var(--ink-2);margin:0 0 4px}
-.lu-cls.g{background:#2E8B57;color:#fff}.lu-cls.y{background:#C9A227;color:#fff}
-.lu-cls i{font-style:normal;font-size:.625rem;text-transform:uppercase;letter-spacing:.04em;opacity:.8;margin-right:6px}
-.lu-head{font-size:.625rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);text-align:center;margin:8px 0 4px}
-.lu-row{margin:0 0 8px}
-.lu-name{font-weight:700;font-size:.875rem;margin:0 0 3px}
-.lu-c{border-radius:6px;padding:5px 3px;font-size:.6875rem;line-height:1.2;text-align:center;background:var(--screen-2);color:var(--ink-2);min-height:42px;display:flex;align-items:center;justify-content:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
-.lu-c.g{background:#2E8B57;color:#fff}.lu-c.y{background:#C9A227;color:#fff}
-.lu-c b{font-size:.9375rem;margin-left:2px}
+.dd{position:relative;overflow:hidden;border-radius:14px;min-height:560px;margin-bottom:14px;color:#dbe9f6;background:#030a14;isolation:isolate}
+.dd .dim{color:#86a0b8}.dd b{color:#fff}
+.dd-sea{position:absolute;inset:0;z-index:0;overflow:hidden}
+.dd-col{position:absolute;left:0;right:0;top:0;height:2800px;transition:transform 1.4s cubic-bezier(.45,.05,.2,1);will-change:transform}
+.dd-col.still{transition:none}
+.dd-sky{position:absolute;left:0;right:0;top:0;height:250px;overflow:hidden;background:linear-gradient(180deg,#040914 0%,#0a1a30 55%,#173a5c 100%)}
+.dd-stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 40%,#cfe,transparent),radial-gradient(1px 1px at 46% 12%,#fff,transparent),radial-gradient(1px 1px at 63% 30%,#dff,transparent),radial-gradient(1px 1px at 78% 15%,#fff,transparent),radial-gradient(1px 1px at 90% 44%,#cfe,transparent),radial-gradient(1px 1px at 8% 55%,#fff,transparent),radial-gradient(1px 1px at 55% 52%,#fff,transparent);animation:ddtw 4s ease-in-out infinite alternate}
+@keyframes ddtw{from{opacity:.55}to{opacity:1}}
+.dd-aur{position:absolute;left:-20%;width:140%;height:90px;filter:blur(18px);opacity:.55;mix-blend-mode:screen;border-radius:50%}
+.dd-aur.a1{top:20px;background:linear-gradient(90deg,transparent,#2dffb3 30%,#3ad0ff 55%,transparent 80%);animation:ddaur 11s ease-in-out infinite alternate}
+.dd-aur.a2{top:60px;height:60px;background:linear-gradient(90deg,transparent 10%,#7a5cff 35%,#2dffb3 60%,transparent);opacity:.35;animation:ddaur 15s ease-in-out infinite alternate-reverse}
+@keyframes ddaur{0%{transform:translateX(-8%) skewX(-12deg) scaleY(.8)}50%{transform:translateX(4%) skewX(8deg) scaleY(1.15)}100%{transform:translateX(10%) skewX(-6deg) scaleY(.9)}}
+.dd-snow i{position:absolute;top:-6px;width:2px;height:2px;background:#fff;opacity:.8;animation:ddsnow linear infinite}
+@keyframes ddsnow{to{transform:translate(18px,260px)}}
+.dd-water{position:absolute;left:0;right:0;top:250px;bottom:0;background:linear-gradient(180deg,#1d5f8c 0,#124570 220px,#0b2c4d 700px,#071c36 1300px,#041024 1900px,#02060d 2550px)}
+.dd-wave{position:absolute;left:-40px;right:-40px;top:243px;height:12px;background:radial-gradient(12px 7px at 12px 9px,#5fb3e0 70%,transparent 72%) repeat-x;background-size:24px 12px;opacity:.75;animation:ddwave 3s linear infinite}
+@keyframes ddwave{to{transform:translateX(24px)}}
+.dd-ray{position:absolute;top:0;width:60px;height:520px;background:linear-gradient(180deg,rgba(170,225,255,.22),transparent);transform-origin:top;animation:ddray 7s ease-in-out infinite alternate}
+.dd-ray.r1{left:12%;transform:skewX(-14deg)}.dd-ray.r2{left:42%;width:40px;animation-delay:-2s}.dd-ray.r3{left:70%;width:80px;animation-delay:-4s}
+@keyframes ddray{from{opacity:.35}to{opacity:1}}
+.dd-berg{position:absolute;right:-50px;top:90px;width:260px;height:1330px;animation:ddbob 6s ease-in-out infinite}
+.dd-berg .t{fill:#eef6fb}.dd-berg .sh{fill:#b9d4e6}.dd-berg .u{fill:rgba(190,230,255,.16);stroke:rgba(220,245,255,.28);stroke-width:2}
+@keyframes ddbob{50%{transform:translateY(4px)}}
+.dd-tick{position:absolute;left:10px;font:600 .625rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;color:rgba(160,205,240,.45)}
+.dd-tick::after{content:"";display:inline-block;width:18px;height:1px;background:rgba(160,205,240,.35);vertical-align:middle;margin-left:6px}
+.dd-fish{position:absolute;left:-90px;opacity:.85;animation:ddswim 22s linear infinite}.dd-fish.rev{animation-name:ddswimr}
+.dd-fish.rev .dd-spr{transform:scaleX(-1)}
+@keyframes ddswim{from{transform:translateX(-10px)}to{transform:translateX(720px)}}
+@keyframes ddswimr{from{transform:translateX(720px)}to{transform:translateX(-10px)}}
+.dd-spr{display:block;image-rendering:pixelated}
+.dd-bub{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}
+.dd.under .dd-bub{opacity:1}
+.dd-bub i{position:absolute;bottom:-10px;border-radius:50%;border:1px solid rgba(190,235,255,.55);animation:ddbub linear infinite}
+@keyframes ddbub{to{transform:translate(8px,-620px)}}
+.dd.burst .dd-bub i{animation-duration:1.4s!important;border-color:rgba(220,248,255,.9)}
+.dd.burst.big .dd-ui{animation:ddglow 1.4s}
+@keyframes ddglow{30%{filter:drop-shadow(0 0 14px rgba(127,211,255,.8))}}
+/* the game panel */
+.dd-ui{position:relative;z-index:2;min-height:560px;padding:16px;display:flex;flex-direction:column;justify-content:center}
+.dd-pan{background:rgba(3,12,26,.62);border:1px solid rgba(127,211,255,.3);border-radius:12px;padding:14px 16px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:ddin .45s ease-out}
+@keyframes ddin{from{opacity:0;transform:translateY(10px)}}
+.dd-head{display:flex;justify-content:space-between;align-items:baseline;font:600 .6875rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#86a0b8;margin-bottom:14px}
+.dd-m{font:700 1.375rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:0;text-transform:none;color:#8fe0ff;text-shadow:0 0 12px rgba(127,211,255,.5);font-variant-numeric:tabular-nums}
+.dd-kind{font:600 .6875rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#86a0b8;text-align:center}
+.dd-prompt{font:700 1.5rem/1.25 var(--ui);color:#fff;text-align:center;margin:8px 0 16px;text-wrap:balance}
+.dd-timer{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 0 12px}.dd-timer i{display:block;height:100%;background:linear-gradient(90deg,#8fe0ff,#2dffb3);transition:width .2s linear}
+.dd-row{display:flex;gap:8px}.dd-row input{flex:1;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(127,211,255,.4);color:#fff;border-radius:8px;padding:11px 12px;font:inherit;font-size:1rem}
+.dd-row input::placeholder{color:#6f87a0}.dd-row input:focus{outline:none;border-color:#8fe0ff;box-shadow:0 0 0 3px rgba(127,211,255,.2)}
+.dd-sub{border:1px solid #8fe0ff;background:rgba(127,211,255,.15);color:#e8f8ff;border-radius:8px;padding:0 14px;font:700 .8125rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.dd.shake .dd-row{animation:ddshake .4s}
+@keyframes ddshake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.dd-msg{min-height:1.3em;font-size:.8125rem;color:#ffb4a8;margin:8px 0 0;text-align:center}
+.dd-intro{text-align:center;padding:0 0 12px;margin-top:auto}
+.dd-title{margin:0;font:800 2.5rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#eef8ff;text-shadow:-2px 0 rgba(255,79,123,.8),2px 0 rgba(79,216,255,.85);animation:ddglitch 5s steps(1) infinite}
+@keyframes ddglitch{0%,92%,100%{text-shadow:-2px 0 rgba(255,79,123,.8),2px 0 rgba(79,216,255,.85);transform:none}93%{text-shadow:-4px 0 rgba(255,79,123,.9),4px 0 rgba(79,216,255,.9);transform:translateX(1px)}95%{text-shadow:2px 0 rgba(255,79,123,.9),-3px 0 rgba(79,216,255,.9);transform:translateX(-1px)}}
+.dd-tag{font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.4em;text-transform:uppercase;color:#8fe0ff;margin:10px 0 18px}
+.dd-rules{font:500 .8125rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#b7cde0;margin:0 0 18px}
+.dd-begin{display:block;width:100%;max-width:420px;margin:0 auto;padding:16px 12px;border:2px solid #8fe0ff;border-radius:6px;background:rgba(4,16,32,.85);color:#eef8ff;font:700 1rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.22em;cursor:pointer;box-shadow:0 0 18px rgba(127,211,255,.35),inset 0 0 12px rgba(127,211,255,.15);animation:ddpulse 2.4s ease-in-out infinite}
+.dd-begin:hover{background:rgba(20,50,80,.9)}.dd-begin.sm{margin-top:14px;padding:13px 10px;font-size:.875rem}
+@keyframes ddpulse{50%{box-shadow:0 0 28px rgba(127,211,255,.6),inset 0 0 14px rgba(127,211,255,.25)}}
+.dd-fine{font-size:.75rem;color:#86a0b8;margin:12px 0 0}
+.dd-desc{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;background:rgba(2,8,18,.55);opacity:0;pointer-events:none}
+.dd-desc span{font:600 .75rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.45em;text-transform:uppercase;color:#8fe0ff}
+.dd.desc .dd-desc{animation:dddesc 1.5s ease forwards}
+@keyframes dddesc{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.dd-res{border-top:1px solid rgba(255,255,255,.1);padding-top:12px}
+.dd-you{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:1.125rem;margin-bottom:10px}
+.dd-tier{font:700 .75rem/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap;animation:ddpop .5s cubic-bezier(.3,1.6,.5,1)}
+.dd-tier.t50{background:#1f5f8f}.dd-tier.t75{background:#2a4fa8}.dd-tier.t100{background:#6a3fc4;box-shadow:0 0 14px rgba(150,110,255,.7)}
+@keyframes ddpop{from{transform:scale(.4);opacity:0}}
+.dd-line{font-size:.8125rem;color:#a9c0d6;margin:5px 0;line-height:1.45}
+.dd-end{text-align:center;margin:0 0 14px}.dd-catchspr{display:flex;justify-content:center;margin:6px 0 10px;animation:ddswimin 1.2s ease-out}.dd-catchspr .dd-spr{max-width:100%;height:auto;filter:drop-shadow(0 0 10px rgba(127,211,255,.4))}
+@keyframes ddswimin{from{transform:translateX(-60px);opacity:0}}
+.dd-catch{font:800 1.75rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;color:#fff;text-shadow:-1px 0 rgba(255,79,123,.7),1px 0 rgba(79,216,255,.8)}.dd-sub2{font-size:.8125rem;color:#86a0b8;margin-top:4px}
+.dd-rev{display:flex;flex-direction:column;gap:8px}.dd-rr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.8125rem;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.05)}
+.dd-rr .dd-k{grid-column:1/-1;font:600 .625rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#86a0b8}.dd-rr .dd-gem{grid-column:1/-1;color:#86a0b8}
+@media (max-width:360px){.dd-row{flex-wrap:wrap}.dd-row input{flex-basis:100%}.dd-sub{width:100%;padding:11px}}
+@media (max-width:420px){.dd-title{font-size:2rem}.dd-begin{letter-spacing:.14em;font-size:.875rem}.dd-prompt{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.dd *,.dd{animation:none!important;transition:none!important}}
 /* ICE games */
 .ig-grp{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:4px 0 6px}
 .ix-prog{display:flex;justify-content:space-between;align-items:center;font-size:.8125rem;color:var(--ink-2);margin:0 0 8px;font-variant-numeric:tabular-nums}
@@ -97,6 +164,81 @@
 .ix-why.ok{background:rgba(46,139,87,.1);border-left-color:#2E8B57}
 .ix-rev{display:flex;flex-direction:column;gap:8px;font-size:.8125rem;line-height:1.4}
 .ix-r{display:flex;gap:8px}.ix-r>span{flex:none;font-weight:700;width:1em}.ix-r .ok{color:#2E8B57}.ix-r .no{color:#C0392B}.ix-r .dim{margin-top:2px}
+/* Lineup: one card per guess, newest on top */
+.lu-wrap{margin-bottom:14px}
+.lu-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 .75rem/1 var(--ui);letter-spacing:.06em;color:var(--ink-2);margin:0 0 10px}
+.lu-sm{border:1px solid var(--rule);background:var(--screen);color:var(--ink-2);border-radius:8px;padding:7px 12px;font:600 .75rem/1 var(--ui);cursor:pointer}
+.lu-sm:disabled{opacity:.45;cursor:default}.lu-sm:hover:not(:disabled){border-color:var(--accent);color:var(--ink)}
+.lu-ask{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:.8125rem;padding:10px;border-radius:10px;background:var(--screen-2);margin:0 0 10px}
+.lu-srch{position:relative}
+.lu-srch input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;font-size:1rem;border:1.5px solid var(--hl-edge)}
+.lu-dd{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:var(--screen);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.18);overflow:hidden}
+.lu-dd.on{display:block}
+.lu-dd button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);padding:10px 14px;font:inherit;font-size:.9375rem;cursor:pointer}
+.lu-dd button:last-child{border-bottom:0}.lu-dd button:hover{background:var(--fill)}.lu-dd span{color:var(--ink-3);font-size:.8125rem}
+.lu-hint{font-size:.8125rem;padding:8px 12px;border-radius:8px;background:var(--screen-2);color:var(--ink-2);margin:0 0 8px}.lu-hint b{color:var(--ink)}
+.lu-how{border:1px solid var(--rule);border-radius:14px;padding:14px 16px;margin-top:8px;font-size:.875rem;color:var(--ink-2)}.lu-how p{margin:6px 0 0}
+.lu-k{display:inline-block;padding:1px 7px;border-radius:4px;background:var(--screen-2);color:var(--ink-2);font-size:.75rem;font-weight:700;margin-right:2px}.lu-k.g{background:#2E8B57;color:#fff}.lu-k.y{background:#d9a826;color:#2b2105}
+.lu-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.lu-gc{border:1px solid var(--rule);border-radius:16px;padding:14px;background:var(--screen);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.lu-gc.win{border-color:#2E8B57;box-shadow:0 0 0 2px rgba(46,139,87,.25)}
+.lu-gc.new{animation:luin .35s ease-out}
+@keyframes luin{from{opacity:0;transform:translateY(-8px)}}
+.lu-gc{display:grid;grid-template-columns:78px minmax(0,1fr);grid-template-areas:"box main" "box tiles" "forms forms";column-gap:14px;align-items:start}
+.lu-box{grid-area:box;width:78px;height:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+.lu-main{grid-area:main;min-width:0}.lu-tiles{grid-area:tiles}.lu-forms{grid-area:forms}
+.lu-t{font:800 1.125rem/1.2 var(--ui);color:var(--ink);margin:0 0 6px;overflow-wrap:anywhere}
+.lu-chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.lu-chip{padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;background:var(--screen-2);color:var(--ink-2)}
+.lu-chip.g{background:#2E8B57;color:#fff}.lu-chip.y{background:#d9a826;color:#2b2105}
+.lu-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lu-tile{border-radius:10px;padding:7px 6px;min-height:50px;background:var(--screen-2);color:var(--ink-2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}
+.lu-tile i{font-style:normal;font-size:.5625rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.lu-tile b{font-size:.8125rem;line-height:1.2;color:inherit;overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+.lu-tile em{font-style:normal;font-size:1rem;margin-left:2px}
+.lu-tile.g{background:#2E8B57;color:#fff}.lu-tile.y{background:linear-gradient(180deg,#f0c24b,#d9a826);color:#2b2105}
+.lu-forms{border-top:1px solid var(--rule);margin-top:12px;padding-top:10px}
+.lu-forms>i{display:block;font-style:normal;font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px;text-align:center}
+.lu-forms>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.lu-form{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border-radius:999px;font-size:.75rem;background:var(--screen-2);color:var(--ink-2)}
+.lu-form svg{width:14px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lu-form.g{background:#2E8B57;color:#fff}
+/* new card: tiles flip in one after another */
+.lu-gc.new .lu-chip,.lu-gc.new .lu-tile,.lu-gc.new .lu-form{animation:luflip .5s ease both}
+@keyframes luflip{0%{transform:rotateX(90deg);opacity:0}60%{transform:rotateX(-12deg);opacity:1}100%{transform:none}}
+.lu-end{text-align:center;border:1px solid var(--rule);border-radius:16px;padding:16px;margin-top:4px;background:var(--screen)}
+.lu-end.win{border-color:#2E8B57}
+.lu-big{font:800 1.375rem/1.2 var(--ui);margin-bottom:4px}.lu-end p{margin:0 0 12px;font-size:.875rem;color:var(--ink-2)}
+.lu-endbox{display:flex;gap:14px;align-items:center;justify-content:center;text-align:left;margin:0 0 12px}.lu-endtx{display:flex;flex-direction:column;gap:3px;font-size:.8125rem}.lu-endtx b{font-size:1.0625rem}
+.lu-next{font-size:.8125rem;color:var(--ink-3);margin:0 0 10px}.lu-next b{font-variant-numeric:tabular-nums;color:var(--ink)}
+@media (max-width:560px){.lu-gc{grid-template-columns:58px minmax(0,1fr);grid-template-areas:"box main" "tiles tiles" "forms forms";column-gap:12px}.lu-box{width:58px}.lu-tiles{margin-top:4px}}
+@media (max-width:420px){.lu-gc{padding:12px}.lu-tile{min-height:46px;padding:6px 3px}.lu-tile b{font-size:.75rem}}
+@media (prefers-reduced-motion:reduce){.lu-gc.new,.lu-gc.new *{animation:none!important}}
+/* Lineup skin: dark navy like moviexto.com, same in light and dark mode */
+.lu-mx{--screen:#1b2031;--screen-2:#272d42;--ink:#eef1f8;--ink-2:#b9c0cf;--ink-3:#7f889c;--rule:#2d3449;--fill:#2b3350;--accent:#f2c94c;--hl-edge:#e9cf7a;background:#0f121c;color:var(--ink);border-radius:16px;padding:0 14px 16px;margin-bottom:14px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.lu-mx .lu-wrap{margin:0}
+.lu-mxh{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;margin:0 -14px 14px;padding:12px 14px;background:#1d2234;border-radius:16px 16px 0 0;text-align:center;font-size:1rem}
+.lu-logo{width:30px;height:30px;border-radius:8px;background:#f2c94c;color:#1a1400;font:900 .8125rem/30px var(--ui);text-align:center}
+.lu-mx .finput{background:#151a28;color:var(--ink)}.lu-mx .finput::placeholder{color:#7f889c}
+.lu-mx .lu-srch input{border:1.5px solid #e9cf7a;box-shadow:0 0 0 3px rgba(242,201,76,.08)}
+.lu-mx .lu-sm{background:#1b2031;border-color:#2d3449;color:#b9c0cf}
+.lu-mx .lu-gc{background:#171c2b;border-color:#262d42;box-shadow:none}
+.lu-mx .lu-gc.win{border-color:#4caf50;box-shadow:0 0 0 2px rgba(76,175,80,.25)}
+.lu-mx .lu-chip.g,.lu-mx .lu-tile.g,.lu-mx .lu-form.g{background:#4caf50;color:#fff}
+.lu-mx .lu-tile.y,.lu-mx .lu-chip.y{background:linear-gradient(180deg,#f6d365,#e5b23a);color:#2a1f00}
+.lu-mx .lu-end{background:#171c2b;border-color:#262d42}.lu-mx .lu-end.win{border-color:#4caf50}
+.lu-mx .ig-err{color:#ff9b8f}
+.lu-how{background:#171c2b}
+.lu-h1{display:flex;align-items:center;gap:8px;font:700 1.0625rem/1 var(--ui);color:var(--ink);margin:2px 0 8px}
+.lu-q{width:20px;height:20px;border-radius:50%;background:var(--ink);color:#0f121c;font:800 .75rem/20px var(--ui);text-align:center}
+.lu-box2{background:#232a3e;border-radius:12px;padding:12px 14px;margin-top:10px}
+.lu-box2>i{display:block;font-style:normal;font:700 .625rem/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.lu-lg{display:flex;align-items:center;gap:8px;font-size:.8125rem;color:var(--ink-3);margin:6px 0}.lu-lg b{color:var(--ink)}.lu-lg em{font-style:normal;color:var(--ink);width:16px;text-align:center}
+.lu-lg .sq{width:16px;height:16px;border-radius:4px;background:#151a28;border:1px solid #2d3449}.lu-lg .sq.g{background:#4caf50;border:0}.lu-lg .sq.y{background:#f2c94c;border:0}
+.lu-at{width:100%;border-collapse:collapse;font-size:.8125rem;background:#171c2b;border-radius:8px;overflow:hidden}
+.lu-at th{text-align:left;color:var(--ink);font-weight:700;padding:9px 10px;white-space:nowrap;vertical-align:top}.lu-at td{text-align:right;color:var(--ink-3);padding:9px 10px}
+.lu-at tr+tr th,.lu-at tr+tr td{border-top:1px solid #262d42}
+@media (max-width:420px){.lu-mx{padding:0 10px 12px}.lu-mxh{margin:0 -10px 12px}.lu-at td{text-align:left}.lu-at th{display:block;padding-bottom:0}.lu-at td{display:block;padding-top:2px}}
 /* Higher or Lower */
 .hl-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
 .hl-card{border:1px solid var(--rule);border-radius:12px;padding:14px 10px;text-align:center;background:var(--screen);display:flex;flex-direction:column;justify-content:center;min-height:150px}
@@ -3532,28 +3674,53 @@ h2.sec:first-child{margin-top:0}
   if(window.__FBMOCK){window.__FK=FK;window.__fkBuild=function(k){return fkBuild(k);};window.__allOf=function(d){return allOf(d);};window.__FDL=FDL;window.__luCells=function(id,ans){var o=LU.ans;LU.ans=ans;var r=luCells(id);LU.ans=o;return r;};} /* tests only */
   var FK_SUF=["olol","pril","sartan","statin","dipine","prazole","tidine","floxacin","cycline","mycin","cillin","conazole","triptan","gliptin","gliflozin","oxetine","azepam","zolam","olone","sone","umab","parin","xaban","semide","thiazide","profen","lukast","terol","tropium","afil"];
   var FK_RT={"Eye":"Eye drops","Inhaled":"Inhaled","Injection":"Injected","Skin":"Used on the skin","Vaginal":"Vaginal","Nasal":"Nasal"};
-  function fkBuild(k){var rnd=cwRng("fk#"+k),pool=singles().filter(function(d){return /^[A-Za-z][A-Za-z -]{2,15}$/.test(d.k);}),P={section:[],cls:[],route:[],suffix:[]};
-    var add=function(kind,lb,list){if(list.length>=4)P[kind].push({kind:kind,lb:lb,ids:list.map(function(d){return d.id;})});};
+  /* small details from the forms list. A drug listed in more than one section counts every listing. */
+  var FK_FORM=[["Comes as a patch",/patch|transdermal/],["Has a chewable",/chew/],["Melts in the mouth (ODT)",/\bodt\b|orally disintegrating|\bmelt/],["Goes under the tongue",/\bs\/?l\b|sublingual/],
+    ["Comes as a suppository",/supp/],["Has a long-acting tablet or capsule",/\b(er|sr|cr|xr|xl|la)\b.*(tab|cap)|contin/],["Has an enteric-coated or delayed-release form",/\b(ec|dr)\b|delayed-release|enteric/],
+    ["Has a liquid to swallow",/syrup|elixir|oral (soln|solution|susp|concentrate|liquid)|^susp|^suspension|^liquid$|granules for susp|pwd for susp/],["Comes as an eye ointment",/(ophthalmic|opthalmic) oint/],
+    ["Comes as a nasal spray",/nasal spray/],["Comes in a pen or auto-injector",/\bpen\b|auto-?injector/],["Dry powder inhaler",/diskus|turbuhaler|ellipta|genuair|breezhaler|handihaler/],["Has a puffer (HFA)",/\bhfa\b/]];
+  var FDX={};
+  function fkDetail(d){var k=lc(d.k);if(FDX[k])return FDX[k];var o={forms:{},str:{}};
+    var bl={},rt={};FDL.drugs.forEach(function(x){if(x.nr||lc(x.k)!==k)return;dFacts(x).routes.forEach(function(r){rt[r]=1;});(x.b||[]).forEach(function(b){var m=/^[A-Za-z]/.exec(String(b).trim());if(m)bl[m[0].toUpperCase()]=1;});String(x.f||"").split("\n").forEach(function(line){var i=line.indexOf(":");if(i<0)return;var pre=line.slice(0,i).toLowerCase().trim(),rest=line.slice(i+1).trim();
+      var whole=line.toLowerCase();FK_FORM.forEach(function(f){var liq=/liquid|enteric/.test(f[0]);if(liq?(f[1].test(pre)&&!/nasal|ophth|opth|inj|otic|topical|vaginal|rectal|enema|inh/.test(pre)):f[1].test(whole))o.forms[f[0]]=1;});
+      /* strengths: plain tablet or capsule lines only, like "10, 20, 40 mg" */
+      if(/tab|cplt|cap|odt/.test(pre)&&!/inh|breezhaler|handihaler/.test(pre)&&/^[\d.,\s]+(mg|mcg)(\s*[,;]\s*[\d.,\s]+(mg|mcg))*$/i.test(rest))
+        rest.replace(/([\d.,\s]+)\s*(mg|mcg)/gi,function(_,nums,u){nums.split(/[,\s]+/).forEach(function(v){if(parseFloat(v)>0)o.str[parseFloat(v)+" "+u.toLowerCase()]=1;});return _;});});});
+    return FDX[k]={forms:Object.keys(o.forms),str:Object.keys(o.str),bl:Object.keys(bl),rt:Object.keys(rt)};}
+  function fkRoutes(d){return fkDetail(d).rt;}
+  /* every possible group for a pool of drugs (Connections and Deep Dive) */
+  function fkGroups(pool){var P={section:[],cls:[],route:[],suffix:[],dose:[],form:[],brand:[]};
+    var add=function(kind,lb,list,full){if(list.length>=4)P[kind].push({kind:kind,lb:lb,ids:list.map(function(d){return d.id;}),full:(full||list).map(function(d){return d.id;})});};
     var by=function(f){var m={};pool.forEach(function(d){var v=f(d);if(!Array.isArray(v))v=v?[v]:[];v.forEach(function(x){(m[x]=m[x]||[]).push(d);});});return m;};
     var t=by(function(d){return allOf(d).t;});Object.keys(t).forEach(function(x){add("section",x,t[x]);});
     var c=by(function(d){return allOf(d).c;});Object.keys(c).forEach(function(x){var L=c[x],n={};L.forEach(function(d){var A=allOf(d),r=A.raw[A.c.indexOf(x)];n[r]=(n[r]||0)+1;});
       add("cls",Object.keys(n).sort(function(a,b){return n[b]-n[a];})[0].replace(/\s*\([^)]*\)/g,""),L);});
-    Object.keys(FK_RT).forEach(function(r){add("route",FK_RT[r],pool.filter(function(d){var R=dFacts(d).routes;return R.length===1&&R[0]===r;}));});
-    FK_SUF.forEach(function(x){add("suffix","Ends in -"+x,pool.filter(function(d){return lc(d.k).slice(-x.length)===x;}));});
-    var kinds=["section","cls","route","suffix"];
-    for(var tries=0;tries<400;tries++){
+    Object.keys(FK_RT).forEach(function(r){add("route",FK_RT[r],pool.filter(function(d){var R=dFacts(d).routes;return R.length===1&&R[0]===r;}),pool.filter(function(d){return fkRoutes(d).indexOf(r)>-1;}));});
+    FK_SUF.forEach(function(x){add("suffix","Ends in -"+x,pool.filter(function(d){return lc(ddBase(d.k)).slice(-x.length)===x;}));});
+    var s2=by(function(d){return fkDetail(d).str;});Object.keys(s2).forEach(function(x){add("dose","All come in "+x+" (tab/cap)",s2[x]);});
+    FK_FORM.forEach(function(f){add("form",f[0],pool.filter(function(d){return fkDetail(d).forms.indexOf(f[0])>-1;}));});
+    var b2=by(function(d){return fkDetail(d).bl;});
+    Object.keys(b2).forEach(function(x){if(b2[x].length<=40)add("brand","A brand name starts with "+x,b2[x]);});
+    return P;}
+  function fkBuild(k){var rnd=cwRng("fk#"+k),pool=singles().filter(function(d){return /^[A-Za-z][A-Za-z -]{2,15}$/.test(d.k);}),P=fkGroups(pool);
+    /* always one easy group (section or class); the other three are mixed. Route and dosage form never share a day. */
+    var KS=[["section","cls"],["section","cls","suffix"],["route","form"],["dose","brand","suffix"]];
+    for(var tries=0;tries<600;tries++){
+      var kinds=KS.map(function(L){return L[Math.floor(rnd()*L.length)];});
+      if(kinds.filter(function(x,i,a){return a.indexOf(x)!==i;}).length)continue;
       var pick=kinds.map(function(kd){var L=P[kd];return L.length?L[Math.floor(rnd()*L.length)]:null;});
       if(pick.some(function(x){return !x;}))continue;
-      var sets=pick.map(function(g){var o={};g.ids.forEach(function(id){o[id]=1;});return o;}),groups=[],used={},ok=true;
+      var sets=pick.map(function(g){var o={};g.full.forEach(function(id){o[id]=1;});return o;}),groups=[],used={},ok=true;
       for(var gi=0;gi<4&&ok;gi++){var ex=pick[gi].ids.filter(function(id){if(used[id])return false;for(var j=0;j<4;j++)if(j!==gi&&sets[j][id])return false;return true;});
-        if(ex.length<4){ok=false;break;}rshuf(ex,rnd);var four=ex.slice(0,4);four.forEach(function(id){used[id]=1;});groups.push({lb:pick[gi].lb,kind:pick[gi].kind,ids:four});}
+        if(ex.length<4){ok=false;break;}rshuf(ex,rnd);var four=ex.slice(0,4);four.forEach(function(id){used[id]=1;});groups.push({lb:pick[gi].lb,kind:pick[gi].kind,ids:four,all:pick[gi].full});}
       if(!ok)continue;
       /* the group labels have to be different from each other too */
       if(groups.map(function(g){return lc(g.lb);}).filter(function(x,i,a){return a.indexOf(x)!==i;}).length)continue;
       var tiles=[];groups.forEach(function(g){tiles=tiles.concat(g.ids);});return {groups:groups,tiles:rshuf(tiles,rnd)};}
     return null;}
   function fkLoad(){var k=cwKey();if(FK.key===k&&FK.pz)return;FK.key=k;FK.msg="";FK.pz=fkBuild(k);
-    var s=lsGet("igloo.fk."+k);FK.st=s&&typeof s==="object"&&s.order?s:{order:FK.pz?FK.pz.tiles.slice():[],sel:[],found:[],miss:0,tried:[],done:false,win:false,st:0,t:0};lsTidy("igloo.fk.","igloo.fk."+k);}
+    var s=lsGet("igloo.fk."+k);if(s&&s.order&&FK.pz&&s.order.slice().sort().join()!==FK.pz.tiles.slice().sort().join())s=null; /* saved game is from an older puzzle */
+    FK.st=s&&typeof s==="object"&&s.order?s:{order:FK.pz?FK.pz.tiles.slice():[],sel:[],found:[],miss:0,tried:[],done:false,win:false,st:0,t:0};lsTidy("igloo.fk.","igloo.fk."+k);}
   function fkScore(){var S=FK.st;return S.found.length+(S.win?FK_MISS-S.miss:0);}
   function fkPush(){var A=G.api,S=FK.st;if(!A||!G.name)return;A.set("fk/"+FK.key+"/"+G.uid,{n:G.name,s:fkScore(),m:S.miss,t:Math.min(86400000,S.t||0),d:!!S.done}).catch(function(){});}
   function fkName(id){var d=FDBY[id];return d?d.k:"?";}
@@ -3561,11 +3728,11 @@ h2.sec:first-child{margin-top:0}
     var h='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Connections · '+esc2(day)+'</span></div>';
     return h+'<div class="qcard" id="fk-card">'+fkCard()+'</div>'+lbBox("fk-lb","Today’s Connections");}
   function fkCard(){var S=FK.st,P=FK.pz,h='';if(!P)return '<p>Today’s puzzle couldn’t be made. Try again tomorrow.</p>';
-    h+='<p class="hintline" style="margin:0 0 10px">Find 4 groups of 4: a class, a section, a route or a name ending. '+FK_MISS+' mistakes allowed.</p>';
+    h+='<p class="hintline" style="margin:0 0 10px">Find 4 groups of 4. Think class, section, route, name ending, strength, dosage form or brand name. '+FK_MISS+' mistakes allowed.</p>';
     var order=S.done?[0,1,2,3]:S.found;
     h+='<div class="fk-found">'+order.filter(function(gi){return S.done||S.found.indexOf(gi)>-1;}).map(function(gi){var g=P.groups[gi];return '<div class="fk-bar fk-'+gi+'"><b>'+esc2(g.lb)+'</b><span>'+g.ids.map(fkName).map(esc2).join(", ")+'</span></div>';}).join("")+'</div>';
     if(!S.done){h+='<div class="fk-grid">'+S.order.filter(function(id){return !S.found.some(function(gi){return P.groups[gi].ids.indexOf(id)>-1;});}).map(function(id){
-        var nm=fkName(id);return '<button class="fk-t'+(nm.length>11?' lg':'')+(S.sel.indexOf(id)>-1?' on':'')+'" data-a="fktile" data-v="'+id+'">'+esc2(fkName(id))+'</button>';}).join("")+'</div>';
+        var nm=fkName(id);return '<button class="fk-t'+(nm.length>11?' lg':nm.length>8?' md':'')+(S.sel.indexOf(id)>-1?' on':'')+'" data-a="fktile" data-v="'+id+'">'+esc2(fkName(id))+'</button>';}).join("")+'</div>';
       h+='<div class="fk-dots">Mistakes left: '+[0,1,2,3].map(function(i){return '<i class="'+(i<FK_MISS-S.miss?'':'off')+'"></i>';}).join("")+'</div>';
       h+='<p class="ig-err" id="fk-msg" style="min-height:1.2em;text-align:center">'+esc2(FK.msg)+'</p>';
       h+='<div class="btnrow" style="justify-content:center"><button class="btn" data-a="fkshuf">Shuffle</button><button class="btn" data-a="fkclear">Deselect all</button><button class="btn primary" data-a="fksub"'+(S.sel.length===4?'':' disabled')+'>Submit</button></div>';}
@@ -3595,46 +3762,101 @@ h2.sec:first-child{margin-top:0}
     var rnd=cwRng("lu#"+k),P=singles();LU.ans=P[Math.floor(rnd()*P.length)].id;
     var ix={};FDL.drugs.forEach(function(d){if(!ix[lc(d.k)])ix[lc(d.k)]=d.id;});scopeDrugs().forEach(function(d){d.b.forEach(function(b){var x=lc(cleanB(b));if(x&&!ix[x])ix[x]=d.id;});});LU.idx=ix;
     var s=lsGet("igloo.lu."+k);LU.st=s&&typeof s==="object"&&Array.isArray(s.g)?s:{g:[],done:false,win:false,st:0,t:0};lsTidy("igloo.lu.","igloo.lu."+k);}
-  function luScore(){var S=LU.st;return S.win?LU_TRIES+1-S.g.length:0;}
-  function luPush(){var A=G.api,S=LU.st;if(!A||!G.name)return;A.set("lu/"+LU.key+"/"+G.uid,{n:G.name,s:luScore(),g:S.win?S.g.length:0,t:Math.min(86400000,S.t||0),d:!!S.done}).catch(function(){});}
-  function luCells(id){var d=FDBY[id],a=FDBY[LU.ans],fd=dFacts(d),fa=dFacts(a),win=id===LU.ans,o=[];
-    var DA=allOf(d),AA=allOf(a),toks=function(n){return n.split("/").map(function(x){return x.trim();}).filter(Boolean);},ta=[];AA.c.forEach(function(n){ta=ta.concat(toks(n));});
-    var ci=-1;DA.c.forEach(function(n,k){if(ci<0&&AA.c.indexOf(n)>-1)ci=k;});
-    var near=DA.t.some(function(x){return AA.t.indexOf(x)>-1;})||DA.c.some(function(n){return toks(n).some(function(x){return ta.indexOf(x)>-1;});});
-    o.push([ci>-1?DA.raw[ci]:d.c,win||ci>-1?"g":near?"y":""]);
-    var fD=DA.t.map(famOf),fA=AA.t.map(famOf),fm=fD.filter(function(x){return fA.indexOf(x)>-1;})[0];
-    o.push([fm||famOf(d.t),fm?"g":""]);
-    var ov=fd.routes.filter(function(x){return fa.routes.indexOf(x)>-1;}).length;
-    o.push([fd.routes.join(", ")||"?",!fd.routes.length||!fa.routes.length?"":ov===fd.routes.length&&ov===fa.routes.length?"g":ov?"y":""]);
-    var sm=fd.mx,sa=fa.mx;o.push([fmtMg(sm)+(sm!=null&&sa!=null&&Math.abs(sm-sa)>1e-9?' <b>'+(sa>sm?'↑':'↓')+'</b>':''),sm!=null&&sa!=null&&Math.abs(sm-sa)<1e-9?"g":""]);
-    o.push(["PY"+d.y+(d.y!==a.y?' <b>'+(a.y>d.y?'↑':'↓')+'</b>':''),d.y===a.y?"g":""]);
-    o.push([win?"✓":'<b>'+(lc(a.k)<lc(d.k)?'↑':'↓')+'</b>',win?"g":""]);
-    return o;}
+  function luScore(){var S=LU.st;return S.win?Math.max(1,LU_TRIES+1-S.g.length-(S.h||0)):0;}
+  function luPush(){var A=G.api,S=LU.st;if(!A||!G.name)return;A.set("lu/"+LU.key+"/"+G.uid,{n:G.name,s:luScore(),g:S.win?LU_TRIES+1-luScore():0,t:Math.min(86400000,S.t||0),d:!!S.done}).catch(function(){});}
+  /* each guess is a card, like Moviexto: a box, class chips, six tiles, and a row of dosage forms */
+  var LU_HINTS=2;
+  var LU_COL={"Heart and blood":"#c0392b","Gut":"#c77d26","Lungs and allergy":"#2f86c9","Brain":"#7b52c7","Hormones":"#c2458f","Kidney and urinary":"#d0a21f","Pain and joints":"#3d9b6a","Skin":"#d0745c","Eye":"#2aa3a3","Infections":"#4f6fb3"};
+  var LU_FORM=[["Tablet",/tab|cplt|\bodt\b/],["Capsule",/cap(?!lets)/],["Liquid",/syrup|elixir|susp|oral (soln|solution|concentrate)|^liquid|granules|sachet|pwd for susp/],["Injection",/inj|\biv\b|\bim\b|\bsc\b|vial|\bpen\b|parenteral|infusion|syringe/],
+    ["Inhaler",/inh|hfa|diskus|turbuhaler|ellipta|respimat|breezhaler|genuair|handihaler|nebul/],["Eye drops",/ophth|opth|\beye/],["Ear drops",/\botic|\bear\b/],["Nasal spray",/nasal/],["Cream or gel",/cream|\bgel\b|oint|lotion|topical|foam|shampoo/],
+    ["Patch",/patch|transdermal/],["Suppository",/supp|rectal|enema/],["Vaginal",/vaginal|ovule|\bring\b/]];
+  var LU_FI={"Tablet":"M4 9a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0z M4 12h10","Capsule":"M7 3h4a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z M3 12h12","Liquid":"M6 3h6v3l2 3v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9l2-3z M4 12h10",
+    "Injection":"M14 3l3 3 M15.5 4.5l-9 9-3 1 1-3 9-9 M8 10l2 2","Inhaler":"M6 3h5v6h3v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z","Eye drops":"M9 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z","Ear drops":"M9 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z",
+    "Nasal spray":"M7 3h4v4l2 3v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-9l2-3z","Cream or gel":"M5 8h8l1 12H4z M7 4h4v4H7z","Patch":"M4 6h10v10H4z M7 9h4v4H7z","Suppository":"M9 3c3 3 4 7 4 12v4H5v-4c0-5 1-9 4-12z","Vaginal":"M9 4a5 5 0 1 0 0 10a5 5 0 1 0 0-10z"};
+  var LUX={};
+  function luInfo(d){var k=lc(d.k);if(LUX[k])return LUX[k];var A=allOf(d),f={},b=[];
+    FDL.drugs.forEach(function(x){if(x.nr||lc(x.k)!==k)return;(x.b||[]).forEach(function(y){y=cleanB(y);if(y&&b.indexOf(y)<0)b.push(y);});
+      String(x.f||"").split("\n").forEach(function(line){var i=line.indexOf(":");if(i<0)return;var pre=line.slice(0,i).toLowerCase();for(var j=0;j<LU_FORM.length;j++)if(LU_FORM[j][1].test(pre)){f[LU_FORM[j][0]]=1;break;}});});
+    var fam=[];A.t.forEach(function(t){var x=famOf(t);if(fam.indexOf(x)<0)fam.push(x);});
+    return LUX[k]={cls:A.c,raw:A.raw,t:A.t,fam:fam,forms:LU_FORM.map(function(x){return x[0];}).filter(function(x){return f[x];}),brands:b,fx:dFacts(d)};}
+  function luBox(d){var I=luInfo(d),col=LU_COL[I.fam[0]]||"#4f6fb3",br=(I.brands[0]||ddBase(d.k)).slice(0,14),fs=br.length>10?9:br.length>7?11:13;
+    return '<svg class="lu-box" viewBox="0 0 64 92" aria-hidden="true"><rect x="2" y="2" width="60" height="88" rx="5" fill="#f7f9fb"/><rect x="2" y="2" width="60" height="22" rx="5" fill="'+col+'"/><rect x="2" y="16" width="60" height="8" fill="'+col+'"/>'+
+      '<rect x="2" y="70" width="60" height="6" fill="'+col+'" opacity=".35"/><text x="32" y="50" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="'+fs+'" fill="#1b2430">'+esc2(br)+'</text>'+
+      '<text x="32" y="63" text-anchor="middle" font-family="system-ui,sans-serif" font-size="6.5" fill="#5a6775">'+esc2(fmtMg(I.fx.mx)==="—"?(I.forms.filter(function(x){return x!=="Injection";})[0]||I.forms[0]||""):fmtMg(I.fx.mx))+'</text><rect x="2" y="2" width="60" height="88" rx="5" fill="none" stroke="rgba(0,0,0,.12)"/></svg>';}
+  function luCmp(id){var d=FDBY[id],a=FDBY[LU.ans],I=luInfo(d),J=luInfo(a),win=id===LU.ans,toks=function(n){return n.split("/").map(function(x){return x.trim();}).filter(Boolean);},ta=[];J.cls.forEach(function(n){ta=ta.concat(toks(n));});
+    var chips=I.cls.map(function(n,i){return [I.raw[i].replace(/\s*\([^)]*\)/g,""),J.cls.indexOf(n)>-1?"g":toks(n).some(function(x){return ta.indexOf(x)>-1;})?"y":""];});
+    var T=[],fm=I.fam.filter(function(x){return J.fam.indexOf(x)>-1;})[0];
+    T.push(["System",fm||I.fam[0],fm?"g":""]);
+    var sec=I.t.filter(function(x){return J.t.indexOf(x)>-1;})[0];T.push(["Section",sec||I.t[0],sec?"g":fm?"y":""]);
+    var fd=I.fx,fa=J.fx,ov=fd.routes.filter(function(x){return fa.routes.indexOf(x)>-1;}).length;
+    T.push(["Route",fd.routes.join(", ")||"?",!fd.routes.length||!fa.routes.length?"":ov===fd.routes.length&&ov===fa.routes.length?"g":ov?"y":""]);
+    var sm=fd.mx,sa=fa.mx,eq=sm!=null&&sa!=null&&Math.abs(sm-sa)<1e-9;
+    T.push(["Top strength",fmtMg(sm)+(sm!=null&&sa!=null&&!eq?' '+(sa>sm?'↑':'↓'):''),eq?"g":sm!=null&&sa!=null&&Math.abs(sm-sa)/Math.max(sm,sa)<=0.25?"y":""]);
+    T.push(["PY","PY"+d.y+(d.y!==a.y?' '+(a.y>d.y?'↑':'↓'):''),d.y===a.y?"g":""]);
+    T.push(["A–Z",win?"✓":(ddBase(d.k).charAt(0).toUpperCase())+' '+(lc(a.k)<lc(d.k)?'↑':'↓'),win?"g":lc(a.k).charAt(0)===lc(d.k).charAt(0)?"y":""]);
+    var forms=I.forms.map(function(x){return [x,J.forms.indexOf(x)>-1?"g":""];});
+    return {win:win,chips:chips,tiles:T,forms:forms};}
+  function luCells(id){var C=luCmp(id),c=C.chips.filter(function(x){return x[1]==="g";})[0]||C.chips[0];return [[c[0],c[1]]].concat(C.tiles.map(function(t){return [t[1],t[2]];}));} /* tests */
+  function luGuessCard(id,isNew){var d=FDBY[id],C=luCmp(id),k=0,dl=function(){return isNew?' style="animation-delay:'+(0.12*(k++)).toFixed(2)+'s"':'';};
+    return '<div class="lu-gc'+(C.win?' win':'')+(isNew?' new':'')+'">'+luBox(d)+'<div class="lu-main"><div class="lu-t">'+esc2(ddBase(d.k))+'</div>'+
+      '<div class="lu-chips">'+C.chips.map(function(c){return '<span class="lu-chip '+c[1]+'"'+dl()+'>'+esc2(c[0])+'</span>';}).join("")+'</div></div>'+
+      '<div class="lu-tiles">'+C.tiles.map(function(t){return '<div class="lu-tile '+t[2]+'"'+dl()+'><i>'+t[0]+'</i><b>'+esc2(t[1]).replace(/([↑↓])/,'<em>$1</em>')+'</b></div>';}).join("")+'</div>'+
+      '<div class="lu-forms"><i>Dosage forms</i><div>'+(C.forms.length?C.forms.map(function(f){return '<span class="lu-form '+f[1]+'"'+dl()+'><svg viewBox="0 0 18 22" aria-hidden="true"><path d="'+LU_FI[f[0]]+'"/></svg>'+f[0]+'</span>';}).join(""):'<span class="lu-form">Not listed</span>')+'</div></div></div>';}
+  function luLeft(){var S=LU.st;return LU_TRIES-S.g.length-(S.h||0);}
+  function luMid(){try{var p={};new Intl.DateTimeFormat("en-CA",{timeZone:"America/Vancouver",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value;});
+    var s=86400-((p.hour%24)*3600+p.minute*60+p.second),z=function(n){return (n<10?"0":"")+n;};return z(Math.floor(s/3600))+":"+z(Math.floor(s%3600/60))+":"+z(s%60);}catch(e){return "";}}
+  function luHintText(i){var a=FDBY[LU.ans],J=luInfo(a);return i===0?'System: <b>'+esc2(J.fam.join(", "))+'</b>':'Starts with <b>'+esc2(ddBase(a.k).charAt(0).toUpperCase())+'</b> · '+ddBase(a.k).length+' letters';}
+  function luCard(){var S=LU.st,h='',left=luLeft();
+    if(!S.done){h+='<div class="lu-bar"><button class="lu-sm" data-a="luhint"'+((S.h||0)>=LU_HINTS||left<=1?' disabled':'')+'>Hint · '+(LU_HINTS-(S.h||0))+'</button><span>GUESSES LEFT : '+left+'</span><button class="lu-sm" data-a="lugiveup">Give up</button></div>';
+      if(LU.ask)h+='<div class="lu-ask">Are you sure you want to give up? <button class="lu-sm" data-a="luyes">Yes</button><button class="lu-sm" data-a="luno">No</button></div>';
+      h+='<div class="lu-srch"><input id="lu-in" class="finput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search a drug, generic or brand…"><div class="lu-dd" id="lu-dd"></div></div><p class="ig-err" id="lu-msg" style="min-height:1.2em;margin:4px 0 0">'+esc2(LU.msg)+'</p>';
+      for(var i=0;i<(S.h||0);i++)h+='<div class="lu-hint">Hint '+(i+1)+': '+luHintText(i)+'</div>';}
+    else{var a=FDBY[LU.ans];h+='<div class="lu-end'+(S.win?' win':'')+'">'+(S.win?'<div class="lu-big">Found it!</div><p>You got <b>'+esc2(ddBase(a.k))+'</b> in '+(S.g.length+(S.h||0))+' / '+LU_TRIES+(S.h?' (hints count as guesses)':'')+' · '+luScore()+' points</p>':'<div class="lu-big">'+(S.gave?'You gave up':'Out of guesses')+'</div><p>It was <b>'+esc2(ddBase(a.k))+'</b>.</p>')+
+      '<div class="lu-endbox">'+luBox(a)+'<div class="lu-endtx"><b>'+esc2(ddBase(a.k))+'</b><span>'+esc2(luInfo(a).raw.map(function(x){return x.replace(/\s*\([^)]*\)/g,"");}).join(" · "))+'</span><span class="dim">'+esc2(luInfo(a).brands.slice(0,3).join(", "))+'</span></div></div>'+
+      '<div class="lu-next">Next drug in <b id="lu-cd">'+luMid()+'</b></div><button class="lu-sm" data-a="lushare">Share result</button></div>';}
+    if(S.g.length)h+='<div class="lu-list">'+S.g.slice().reverse().map(function(id,i){return luGuessCard(id,i===0&&LU.fresh===id);}).join("")+'</div>';
+    else if(!S.done)h+='<div class="lu-how"><div class="lu-h1"><span class="lu-q">?</span>How to Play</div><p>Guess today’s drug in <b>'+LU_TRIES+' tries</b>. Each guess shows how close you are across 8 attributes.</p>'+
+      '<div class="lu-box2"><i>Color guide</i><div class="lu-lg"><span class="sq g"></span><b>Green</b> exact match</div><div class="lu-lg"><span class="sq y"></span><b>Yellow</b> close, check the arrow</div><div class="lu-lg"><span class="sq"></span><b>Gray</b> no match</div></div>'+
+      '<div class="lu-box2"><i>Direction arrows</i><div class="lu-lg"><em>↑</em> Answer is higher</div><div class="lu-lg"><em>↓</em> Answer is lower</div></div>'+
+      '<div class="lu-box2"><i>Attributes</i><table class="lu-at">'+[["Class","Green for each class shared with today’s drug. Yellow if related."],["System","Green if same body system."],["Section","Green = same section, Yellow = same system."],["Route","Green = same routes, Yellow = some overlap."],["Top strength","Green = exact, Yellow = within 25%. Arrow shows direction."],["PY","Green = same year. Arrow shows direction."],["A–Z","Arrow shows where the name falls. Yellow = same first letter."],["Dosage forms","Green for each form today’s drug also comes in."]].map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>';}).join("")+'</table></div></div>';
+    return h;}
+  function luSuggest(){var i=$("lu-in"),box=$("lu-dd");if(!i||!box)return;var v=lc(i.value).trim();if(v.length<2){box.innerHTML="";box.classList.remove("on");return;}
+    var seen={},out=[];Object.keys(LU.idx).forEach(function(k){if(out.length>=40)return;var at=k.indexOf(v);if(at<0)return;var id=LU.idx[k];if(seen[id])return;seen[id]=1;out.push([at,k,id]);});
+    out.sort(function(a,b){return a[0]-b[0]||a[1].length-b[1].length;});out=out.slice(0,6);
+    box.innerHTML=out.map(function(x){var d=FDBY[x[2]],isB=lc(d.k)!==x[1];return '<button data-a="lupick" data-v="'+x[2]+'"><b>'+esc2(ddBase(d.k))+'</b>'+(isB?'<span>'+esc2(x[1].replace(/\b\w/g,function(c){return c.toUpperCase();}))+'</span>':'')+'</button>';}).join("");box.classList.toggle("on",out.length>0);}
+  function luRefresh(){var c=$("lu-card");if(!c){draw(true);return;}c.innerHTML=luCard();LU.fresh=null;var i=$("lu-in");
+    if(i){i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();var f=document.querySelector("#lu-dd.on button");if(f&&lc(i.value).trim()&&!LU.idx[lc(i.value).trim()])act("lupick",f.getAttribute("data-v"));else act("luguess");}});i.addEventListener("input",luSuggest);try{i.focus({preventScroll:true});}catch(e){}}
+    luTick();}
+  function luTick(){clearInterval(LU.cd);if(!LU.st.done)return;LU.cd=setInterval(function(){var e=$("lu-cd");if(!e){clearInterval(LU.cd);return;}e.textContent=luMid();},1000);}
   function luView(){luLoad();var day=LU.key;
     var h='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Lineup · '+esc2(day)+'</span></div>';
-    return h+'<div class="qcard" id="lu-card">'+luCard()+'</div>'+lbBox("lu-lb","Today’s Lineup");}
-  function luCard(){var S=LU.st,h='';
-    h+='<p class="hintline" style="margin:0 0 10px">Guess today’s drug in '+LU_TRIES+' tries. <span class="pd-k g">Green</span> = match, <span class="pd-k y">yellow</span> = close, ↑ ↓ = higher or lower.</p>';
-    if(!S.done)h+='<div class="lu-in"><input id="lu-in" class="finput" list="lu-dl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a generic or brand" data-enter="luguess"><button class="btn primary" data-a="luguess">Guess</button></div>'+
-      '<datalist id="lu-dl">'+singles().concat(scopeDrugs().filter(function(d){return d.k.indexOf("/")>-1;})).map(function(d){return '<option value="'+esc2(d.k)+'">';}).join("")+'</datalist>'+
-      '<p class="ig-err" id="lu-msg" style="min-height:1.2em;margin:0">'+esc2(LU.msg)+'</p><p class="hintline" style="margin:0">Guesses: '+S.g.length+' / '+LU_TRIES+'</p>';
-    else h+='<div class="cw-done">'+(S.win?'Got it in '+S.g.length+' · '+luScore()+' points':'Out of guesses. It was <b>'+esc2(FDBY[LU.ans].k)+'</b>')+'. New drug at midnight.</div>';
-    if(S.g.length){h+='<div class="lu-head"><span>System</span><span>Route</span><span>Top strength</span><span>PY</span><span>A–Z</span></div>';
-      h+=S.g.slice().reverse().map(function(id){var d=FDBY[id];if(!d)return "";var C=luCells(id);return '<div class="lu-row"><p class="lu-name">'+esc2(d.k)+'</p><div class="lu-cls '+C[0][1]+'"><i>Class</i>'+esc2(C[0][0])+'</div><div class="lu-cells">'+C.slice(1).map(function(c){return '<span class="lu-c '+c[1]+'">'+c[0]+'</span>';}).join("")+'</div></div>';}).join("");}
-    return h;}
-  function luRefresh(){var c=$("lu-card");if(c){c.innerHTML=luCard();var i=$("lu-in");if(i){i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act("luguess");}});try{i.focus();}catch(e){}}}else draw(true);}
-  function luWire(){luLoad();if(LU.unsub)LU.unsub();var i=$("lu-in");if(i)try{i.focus();}catch(e){}
+    var no=Math.max(1,Math.round((Date.parse(day+"T12:00:00Z")-Date.parse("2026-12-01T12:00:00Z"))/864e5)+1);
+    return h+'<div class="lu-mx"><div class="lu-mxh"><span class="lu-logo">Rx</span><b>Drug #'+no+'</b><span></span></div><div class="lu-wrap" id="lu-card">'+luCard()+'</div></div>'+lbBox("lu-lb","Today’s Lineup");}
+  function luWire(){luLoad();if(LU.unsub)LU.unsub();luRefresh();
     LU.unsub=watchLb("lu/"+LU.key,"lu-lb",function(v){return lbTable(rows(v,function(x){return +x.s||0;}).filter(function(r){return r.x.d;}).sort(function(a,b){return b.s-a.s||a.t-b.t;}),["Guesses","Points"],function(r){return [r.x.g?r.x.g+'/'+LU_TRIES:'X/'+LU_TRIES,r.s];});});}
-  function luAct(a){var S=LU.st;
+  function luTry(id){var S=LU.st;if(FDBY[id]&&lc(ddBase(FDBY[id].k))===lc(ddBase(FDBY[LU.ans].k)))id=LU.ans; /* "Ampicillin" counts for "Ampicillin sodium" */
+    if(S.g.indexOf(id)>-1){LU.msg="Already guessed";luRefresh();return;}
+    if(!S.st)S.st=Date.now();S.g.push(id);LU.msg="";LU.ask=false;LU.fresh=id;S.t=Date.now()-S.st;
+    if(id===LU.ans){S.done=true;S.win=true;}else if(luLeft()<=0)S.done=true;
+    lsSet("igloo.lu."+LU.key,S);if(S.done)luPush();luRefresh();if(S.win)toast("Got it");}
+  function luShare(){var S=LU.st,sq={g:"🟩",y:"🟨","":"⬛"},L=S.g.map(function(id){var C=luCmp(id);return C.tiles.map(function(t){return sq[t[2]];}).join("");});
+    var txt="IGLOO Lineup "+LU.key+" "+(S.win?(S.g.length+(S.h||0)):"X")+"/"+LU_TRIES+"\n"+L.join("\n");
+    try{navigator.clipboard.writeText(txt).then(function(){toast("Copied");},function(){toast("Couldn’t copy");});}catch(e){toast("Couldn’t copy");}}
+  function luAct(a,v){var S=LU.st;
     if(a==="luopen"){luLoad();G.view="lu";draw(true);return true;}
-    if(a==="luguess"){if(!S||S.done)return true;var inp=$("lu-in"),v=lc(inp&&inp.value).trim(),id=LU.idx[v];
-      if(!v){LU.msg="Type a drug first";luRefresh();return true;}
+    if(!/^lu/.test(a))return false;
+    if(a==="lushare"){luShare();return true;}
+    if(!S||S.done)return true;
+    if(a==="lupick"){luTry(v);return true;}
+    if(a==="luguess"){var inp=$("lu-in"),q=lc(inp&&inp.value).trim(),id=LU.idx[q];
+      if(!q){LU.msg="Type a drug first";luRefresh();return true;}
       if(!id){LU.msg="Not on the drug list";luRefresh();return true;}
-      if(S.g.indexOf(id)>-1){LU.msg="Already guessed";luRefresh();return true;}
-      if(!S.st)S.st=Date.now();S.g.push(id);LU.msg="";S.t=Date.now()-S.st;
-      if(id===LU.ans){S.done=true;S.win=true;}else if(S.g.length>=LU_TRIES)S.done=true;
-      lsSet("igloo.lu."+LU.key,S);if(S.done)luPush();luRefresh();if(S.win)toast("Got it");return true;}
-    return false;}
+      luTry(id);return true;}
+    if(a==="luhint"){if((S.h||0)>=LU_HINTS||luLeft()<=1)return true;if(!S.st)S.st=Date.now();S.h=(S.h||0)+1;lsSet("igloo.lu."+LU.key,S);luRefresh();return true;}
+    if(a==="lugiveup"){LU.ask=true;luRefresh();return true;}
+    if(a==="luno"){LU.ask=false;luRefresh();return true;}
+    if(a==="luyes"){LU.ask=false;S.done=true;S.win=false;S.gave=true;if(!S.st)S.st=Date.now();S.t=Date.now()-S.st;lsSet("igloo.lu."+LU.key,S);luPush();luRefresh();return true;}
+    return true;}
 
   /* ================= Higher or Lower: is the next drug's strongest tablet or capsule higher or lower? ================= */
   var HL={key:"",seq:null,st:null,unsub:null},HL_LEN=40;
@@ -3675,6 +3897,131 @@ h2.sec:first-child{margin-top:0}
       S.t=Date.now()-S.st;lsSet("igloo.hl."+HL.key,S);if(S.done)hlPush();hlRefresh();return true;}
     if(a==="hlnext"){if(!S||S.done)return true;S.i++;S.pick="";lsSet("igloo.hl."+HL.key,S);hlRefresh();return true;}
     return false;}
+
+  /* ================= Deep Dive: name a drug that fits. Common answers barely count, rare ones go deeper ================= */
+  var DD={key:"",set:null,st:null,unsub:null,tick:null,stats:{}},DD_N=7,DD_SEC=30;
+  if(window.__FBMOCK)window.__DD={DD:DD,build:function(k){return ddBuild(k);},match:function(v){return ddMatch(v);},nm:function(id){return ddNm(id);},fam:function(id){return ddFam(FDBY[id]);}}; /* tests only */
+  var DD_SALT=/\s+(sodium|potassium|magnesium|calcium|hydrochloride|hcl|tartrate|succinate|hemisulfate|sulfate|phosphate|bromide|acetate|propionate|dipropionate|valerate|furoate|fumarate|maleate|mesylate|besylate|dimesylate|carbonate|macrocrystals|pentahydrate|potassium|diethylamine|axetil|acetonide|cypionate|enanthate|undecanoate|tartrate|\(.*\))$/i;
+  function ddBase(n){var x=String(n||"").trim(),y;while((y=x.replace(DD_SALT,""))!==x)x=y;return x;}
+  /* how well known a drug is. Within each prompt the most familiar fifth scores 10, the least familiar fifth 100 */
+  var DD_A="acetaminophen ibuprofen asa naproxen amoxicillin azithromycin ciprofloxacin cephalexin metformin atorvastatin rosuvastatin ramipril lisinopril amlodipine metoprolol bisoprolol hydrochlorothiazide furosemide warfarin apixaban rivaroxaban levothyroxine omeprazole pantoprazole salbutamol fluticasone prednisone sertraline citalopram escitalopram fluoxetine lorazepam diazepam zopiclone cetirizine loratadine diphenhydramine insulin glargine semaglutide sildenafil tamsulosin gabapentin morphine codeine oxycodone losartan clopidogrel ondansetron montelukast ferrous sulfate docusate polyethylene glycol loperamide dimenhydrinate nitroglycerin trazodone quetiapine venlafaxine budesonide folic acid cyanocobalamin calcium carbonate pseudoephedrine dextromethorphan penicillin v doxycycline metronidazole nitrofurantoin fluconazole clotrimazole hydrocortisone acyclovir valacyclovir naloxone nicotine patch nicotine gum bupropion heparin insulin regular insulin lispro ranitidine famotidine".split(" ");
+  var DD_B="carvedilol diltiazem verapamil nifedipine propranolol atenolol perindopril telmisartan candesartan valsartan ezetimibe fenofibrate dabigatran edoxaban ticagrelor amiodarone digoxin spironolactone gliclazide glyburide sitagliptin empagliflozin dapagliflozin liraglutide dulaglutide insulin aspart insulin detemir insulin degludec esomeprazole lansoprazole rabeprazole bisacodyl senna lactulose psyllium magnesium hydroxide domperidone metoclopramide beclomethasone mometasone ipratropium tiotropium salmeterol formoterol desloratadine fexofenadine xylometazoline guaifenesin paroxetine duloxetine mirtazapine amitriptyline aripiprazole olanzapine risperidone haloperidol lithium clonazepam alprazolam temazepam zolpidem pregabalin topiramate lamotrigine levetiracetam carbamazepine valproic acid phenytoin donepezil celecoxib meloxicam diclofenac tramadol hydromorphone fentanyl methadone methylphenidate baclofen cyclobenzaprine methotrexate allopurinol colchicine alendronate sumatriptan clindamycin clarithromycin ceftriaxone vancomycin terbinafine ketoconazole miconazole mupirocin oseltamivir latanoprost timolol tadalafil oxybutynin finasteride estradiol medroxyprogesterone testosterone isotretinoin benzoyl peroxide enoxaparin hydroxyzine promethazine varenicline tranexamic acid permethrin".split(" ");
+  function ddFam(d){var b=lc(ddBase(d.k)),f=0,hit=function(L){return L.some(function(x){return b===x||b.indexOf(x+" ")===0||b.indexOf(x+"-")===0;});};
+    if(hit(DD_A))f+=6;else if(hit(DD_B))f+=3;
+    if(+d.y===1)f+=1;f+=Math.min((d.b||[]).length,4)*0.25+(allOf(d).t.length-1)*0.5;
+    if(/-/.test(d.k))f-=1;return f;}
+  var DD_KIND={cls:"Class",section:"Section",suffix:"Name ending",route:"Route",form:"Dosage form",dose:"Strength"};
+  var DD_TIER=[[10,"Surface"],[25,"Shallow"],[50,"Mid-water"],[75,"Deep"],[100,"Abyss"]];
+  var DD_POOL=null,DD_IDX=null;
+  function ddPool(){if(!DD_POOL)DD_POOL=singles().filter(function(d){return !/[-–]/.test(d.k);});return DD_POOL;}
+  function ddIndex(){if(DD_IDX)return DD_IDX;var ix={},put=function(k,id){k=nrm(k);if(!k)return;(ix[k]=ix[k]||[]);if(ix[k].indexOf(id)<0)ix[k].push(id);};
+    ddPool().forEach(function(d){put(d.k,d.id);put(ddBase(d.k),d.id);
+      FDL.drugs.forEach(function(x){if(x.nr||lc(x.k)!==lc(d.k))return;(x.b||[]).forEach(function(b){put(cleanB(b),d.id);});});});
+    return DD_IDX=ix;}
+  function ddBuild(k){var rnd=cwRng("dd#"+k),P=fkGroups(ddPool()),out=[];
+    var C={cls:P.cls.filter(function(g){return g.full.length>=8;}),section:P.section.filter(function(g){return g.full.length>=10;}),suffix:P.suffix.filter(function(g){return g.full.length>=6;}),
+      route:P.route.filter(function(g){return g.full.length>=8;}),form:P.form.filter(function(g){return g.full.length>=6;}),dose:P.dose.filter(function(g){return g.full.length>=8;})};
+    var SL=[["cls"],["cls"],["section","suffix"],["route","form"],["dose"],["cls","suffix"],["form","section"]];
+    var over=function(a,b){var n=0;a.full.forEach(function(id){if(b.full.indexOf(id)>-1)n++;});return n/Math.min(a.full.length,b.full.length);};
+    for(var tries=0;tries<300&&out.length<DD_N;tries++){out=[];
+      for(var i=0;i<SL.length;i++){var kd=SL[i][Math.floor(rnd()*SL[i].length)],L=C[kd],ok=false;
+        for(var t=0;t<30&&!ok;t++){var g=L[Math.floor(rnd()*L.length)];if(!g)break;
+          if(out.some(function(o){return o.lb===g.lb||over(o,g)>0.4;}))continue;out.push({kind:g.kind,lb:g.kind==="dose"?g.lb.replace(/^All come in (.*) \(tab\/cap\)$/,"Has a $1 tablet or capsule"):g.lb,full:g.full.slice()});ok=true;}
+        if(!ok)break;}}
+    out=rshuf(out,rnd);
+    /* familiarity rank inside each prompt sets the points for every valid answer */
+    out.forEach(function(p){var L=p.full.map(function(id){return {id:id,f:ddFam(FDBY[id])};}).sort(function(a,b){return b.f-a.f||(a.id<b.id?-1:1);}),n=L.length,pts={};
+      /* drugs that tie on familiarity share the tier of their middle position */
+      for(var a0=0;a0<n;){var b0=a0;while(b0+1<n&&L[b0+1].f===L[a0].f)b0++;var q=((a0+b0)/2)/(n-1||1),v=q<0.2?10:q<0.4?25:q<0.6?50:q<0.8?75:100;for(var z=a0;z<=b0;z++)pts[L[z].id]=v;a0=b0+1;}
+      var seenB={},U=L.filter(function(x){var b=lc(ddBase(FDBY[x.id].k));if(seenB[b])return false;seenB[b]=1;return true;});
+      p.pts=pts;p.common=U.slice(0,3).map(function(x){return x.id;});L=U;var deep=L.filter(function(x){return pts[x.id]===100;});p.gem=(deep.length?deep:L.slice(-1))[Math.floor(rnd()*(deep.length||1))].id;});
+    return out;}
+  function ddLoad(){var k=cwKey();if(DD.key===k&&DD.set)return;DD.key=k;DD.set=ddBuild(k);DD.stats={};
+    var s=lsGet("igloo.dd."+k);DD.st=s&&typeof s==="object"&&Array.isArray(s.r)?s:{i:0,ph:"idle",t0:0,r:[],tot:0,done:false,st:0,t:0};lsTidy("igloo.dd.","igloo.dd."+k);}
+  function ddSave(){lsSet("igloo.dd."+DD.key,DD.st);}
+  function ddPush(){var A=G.api,S=DD.st;if(!A||!G.name)return;A.set("dd/"+DD.key+"/"+G.uid,{n:G.name,s:S.tot,t:Math.min(86400000,S.t||0),d:!!S.done}).catch(function(){});}
+  function ddLeft(){var S=DD.st;return S.ph==="ask"?Math.min(DD_SEC,Math.max(0,DD_SEC-(Date.now()-S.t0)/1000)):0;}
+  function ddTierName(v){for(var i=0;i<DD_TIER.length;i++)if(DD_TIER[i][0]===v)return DD_TIER[i][1];return "";}
+  /* ---- Deep Dive scene: arctic night, an iceberg, and the water under it. The column slides up as you go deeper ---- */
+  var DD_PX=2.4,DD_WL=250;
+  function ddSpr(rows,pal,px){var w=0,h=rows.length,r="";rows.forEach(function(row,y){w=Math.max(w,row.length);for(var x=0;x<row.length;){var c=row[x];if(c==="."){x++;continue;}var x2=x;while(x2<row.length&&row[x2]===c)x2++;r+='<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="1" fill="'+pal[c]+'"/>';x=x2;}});
+    return '<svg class="dd-spr" viewBox="0 0 '+w+' '+h+'" width="'+w*px+'" height="'+h*px+'" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>';}
+  var DD_SP={
+    bear:[["...........w..","..wwwwwwww.www",".wwwwwwwwwwwkw","wwwwwwwwwwwwwk","swwwwwwwwwww..",".ww.ws..ww.ws.",".ss.ss..ss.ss."],{w:"#f4f8fc",s:"#c3d2e0",k:"#16202c"}],
+    plankton:[[".g...g..",".......g","..g.g...","g....g..","...g...g"],{g:"#7dffb0"}],
+    krill:[["......pp....","..ppppppppk.",".pppppppppp.","pp.pppppp...","....p.p.p..."],{p:"#ff6f91",k:"#1a1020"}],
+    cod:[["....cccc.......","..cccccccccc..c",".cccccccccckc.cc","cccccccccccccccc",".ddddddddddd..dd","...dddd........"],{c:"#9fb7a2",d:"#6f8a74",k:"#111"}],
+    seal:[[".......ssss.....","...ssssssssss...",".ssssssssssssk..","sssssssssssssss.",".lllllllllllll.s","..ll.......ll..."],{s:"#8d99a6",l:"#b9c3cc",k:"#111"}],
+    walrus:[["....bbbbbbb......","..bbbbbbbbbbbb...",".bbbbbbbbbbbbbbk.","bbbbbbbbbbbbbbbbb","bbbbbbbbbbbbbbwbw",".bbbbbbbbbbbb.w.w","..bb......bb..w.w"],{b:"#8a5a44",w:"#f1ead8",k:"#111"}],
+    narwhal:[["...........nnnnnn....","tttttttttnnnnnnnnnn.n","...........nnnnnnnnnnn","............nnnnnnnn.."],{n:"#c9d6e2",t:"#f3efe2"}],
+    bowhead:[[".......kkkkkkkkk........","....kkkkkkkkkkkkkkkk...k","..kkkkkkkkkkkkkkkkkkk.kk",".kwkkkkkkkkkkkkkkkkkkkkk","kkkkkkkkkkkkkkkkkkkkk.kk",".gggggggggggggg........k","...gggggggg............."],{k:"#24313f",w:"#e9eef3",g:"#5b6b7b"}]};
+  var DD_CATCH=[[0,"Plankton","plankton"],[50,"Krill","krill"],[150,"Arctic cod","cod"],[260,"Ringed seal","seal"],[380,"Walrus","walrus"],[500,"Narwhal","narwhal"],[620,"Bowhead whale","bowhead"]];
+  function ddCatchRow(t){var c=DD_CATCH[0];DD_CATCH.forEach(function(x){if(t>=x[0])c=x;});return c;}
+  function ddCatch(t){return ddCatchRow(t)[1];}
+  function ddScene(){var berg='<svg class="dd-berg" viewBox="0 0 260 1330" aria-hidden="true">'+
+      '<polygon class="u" points="225,160 250,230 245,330 262,450 240,590 252,730 222,880 202,1030 152,1180 112,1290 82,1180 42,1030 22,880 32,730 12,590 27,450 17,330 42,230 90,160"/>'+
+      '<polygon class="t" points="90,160 100,100 120,90 130,50 150,40 165,70 185,75 200,120 215,125 225,160"/>'+
+      '<polygon class="sh" points="150,40 165,70 185,75 200,120 215,125 225,160 170,160 160,110 150,90"/>'+
+      '<g transform="translate(129,19) scale(3)">'+ddSpr(DD_SP.bear[0],DD_SP.bear[1],1).replace(/^<svg[^>]*>|<\/svg>$/g,"")+'</g></svg>';
+    var ticks="";for(var m=100;m<=700;m+=100)ticks+='<span class="dd-tick" style="top:'+(DD_WL+170+m*DD_PX)+'px">−'+m+' m</span>';
+    var fish=[["cod",470,0],["krill",640,1],["seal",900,0],["cod",1180,1],["walrus",1420,0],["narwhal",1700,1],["bowhead",2050,0]].map(function(f,i){var s=DD_SP[f[0]];return '<span class="dd-fish'+(f[2]?' rev':'')+'" style="top:'+f[1]+'px;animation-delay:-'+(i*3.1)+'s">'+ddSpr(s[0],s[1],3)+'</span>';}).join("");
+    var snow="";for(var i=0;i<26;i++)snow+='<i style="left:'+((i*37)%100)+'%;animation-delay:-'+(i*0.53).toFixed(2)+'s;animation-duration:'+(5+(i%5))+'s"></i>';
+    var bub="";for(var j=0;j<12;j++)bub+='<i style="left:'+((j*29+7)%96)+'%;animation-delay:-'+(j*0.7).toFixed(1)+'s;animation-duration:'+(4+(j%4))+'s;width:'+(3+j%4)+'px;height:'+(3+j%4)+'px"></i>';
+    return '<div class="dd-sea" aria-hidden="true"><div class="dd-col" id="dd-col"><div class="dd-sky"><div class="dd-aur a1"></div><div class="dd-aur a2"></div><div class="dd-stars"></div><div class="dd-snow">'+snow+'</div></div>'+
+      '<div class="dd-water"><div class="dd-ray r1"></div><div class="dd-ray r2"></div><div class="dd-ray r3"></div></div><div class="dd-wave"></div>'+berg+ticks+fish+'</div><div class="dd-bub">'+bub+'</div></div>';}
+  function ddOff(){var S=DD.st;return (S.ph==="idle"&&!S.r.length)?0:DD_WL-60+S.tot*DD_PX;}
+  function ddSink(){var c=$("dd-col"),card=$("dd-card");if(c)c.style.transform="translateY(-"+ddOff()+"px)";if(card)card.classList.toggle("under",ddOff()>0);}
+  function ddView(){ddLoad();var h='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Deep Dive · '+esc2(DD.key)+'</span></div>';
+    return h+'<div class="dd" id="dd-card">'+ddScene()+'<div class="dd-ui" id="dd-ui">'+ddCard()+'</div><div class="dd-desc" id="dd-desc"><span>descending…</span></div></div>'+lbBox("dd-lb","Today’s Deep Dive");}
+  function ddNm(id){var d=FDBY[id];return d?ddBase(d.k):"?";}
+  function ddCard(){var S=DD.st,P=DD.set;if(!P||P.length<DD_N)return '<div class="dd-pan"><p>Today’s dive couldn’t be made. Try again tomorrow.</p></div>';
+    var head='<div class="dd-head"><span>'+(S.done&&S.ph!=="show"?'Today’s dive':'Prompt '+Math.min(S.i+1,DD_N)+' / '+DD_N)+'</span><span class="dd-m" id="dd-m">−'+S.tot+' m</span></div>';
+    if(S.ph==="idle"&&!S.r.length)return '<div class="dd-intro"><h3 class="dd-title">DEEP DIVE</h3><div class="dd-tag">under the iceberg</div><p class="dd-rules">7 prompts · 30 seconds each · rarer answers sink deeper</p>'+
+      '<button class="dd-begin" data-a="ddgo">▼ BEGIN DESCENT ▼</button><p class="dd-fine">Type any drug that fits. Brand names count. Keep guessing until time runs out.</p></div>';
+    if(S.done&&S.ph!=="show"){var c=ddCatchRow(S.tot),sp=DD_SP[c[2]],h='<div class="dd-pan">'+head+'<div class="dd-end"><div class="dd-catchspr">'+ddSpr(sp[0],sp[1],5)+'</div><div class="dd-catch">'+c[1]+'</div><div class="dd-sub2">'+S.tot+' krill · today’s catch</div></div><div class="dd-rev">';
+      S.r.forEach(function(r,i){var p=P[i];h+='<div class="dd-rr"><span class="dd-k">'+DD_KIND[p.kind]+'</span><b>'+esc2(p.lb)+'</b><span>'+(r.id?esc2(ddNm(r.id))+' · +'+r.k:'Time ran out')+'</span><span class="dd-gem">Deepest: '+esc2(ddNm(p.gem))+'</span></div>';});
+      return h+'</div></div>';}
+    var p=P[S.i],h2='<div class="dd-pan">'+head+'<div class="dd-kind">'+DD_KIND[p.kind]+'</div><div class="dd-prompt">'+esc2(p.lb)+'</div>';
+    if(S.ph==="ask"){var left=ddLeft();
+      return h2+'<div class="dd-timer"><i id="dd-tbar" style="width:'+Math.min(100,left/DD_SEC*100)+'%"></i></div><div class="dd-row"><input id="dd-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a drug" maxlength="40"><button class="dd-sub" data-a="ddsub">Submit</button></div><p class="dd-msg" id="dd-msg">'+esc2(DD.msg||"")+'</p></div>';}
+    var r=S.r[S.i]||{};
+    h2+='<div class="dd-res">'+(r.id?'<div class="dd-you"><b>'+esc2(ddNm(r.id))+'</b><span class="dd-tier t'+r.k+'">+'+r.k+' · '+ddTierName(r.k)+'</span></div>':'<div class="dd-you"><b>Time ran out</b><span class="dd-tier">+0</span></div>')+
+      '<div class="dd-line">Deepest answer: <b>'+esc2(ddNm(p.gem))+'</b></div><div class="dd-line">Most obvious: '+p.common.map(ddNm).map(esc2).join(", ")+'</div><div class="dd-line" id="dd-said">'+ddSaid(S.i,r.id)+'</div></div>';
+    return h2+'<button class="dd-begin sm" data-a="ddnext">'+(S.i+1>=DD_N?'▲ SURFACE ▲':'▼ NEXT PROMPT ▼')+'</button></div>';}
+  /* count the depth number up instead of jumping */
+  function ddCount(from,to){var el=$("dd-m");if(!el||from===to)return;var t0=performance.now(),dur=900;(function step(t){var k=Math.min(1,(t-t0)/dur),v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));el.textContent="−"+v+" m";if(k<1)requestAnimationFrame(step);})(t0);}
+  function ddRefresh(from){var u=$("dd-ui");if(!u){draw(true);return;}u.innerHTML=ddCard();ddSink();if(typeof from==="number")ddCount(from,DD.st.tot);
+    var i=$("dd-in");if(i){i.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act("ddsub");}});try{i.focus({preventScroll:true});}catch(e){}}
+    if(DD.st.ph==="ask")ddTick();}
+  function ddFx(cls,ms){var c=$("dd-card");if(!c)return;var L=cls.split(" ");L.forEach(function(x){c.classList.remove(x);});void c.offsetWidth;L.forEach(function(x){c.classList.add(x);});setTimeout(function(){L.forEach(function(x){c.classList.remove(x);});},ms);}
+  function ddSaid(i,id){var c=DD.stats[i];if(!c)return '<span class="dim">Checking what others said…</span>';var tot=0,L=[];Object.keys(c).forEach(function(k){tot+=c[k];L.push([k,c[k]]);});
+    if(tot<3)return '<span class="dim">You’re one of the first divers today. Check back later to see what others said.</span>';L.sort(function(a,b){return b[1]-a[1];});var pc=function(n){return Math.round(n/tot*100)+'%';};
+    return 'Most said today: '+L.slice(0,3).map(function(x){return esc2(ddNm(x[0]))+' '+pc(x[1]);}).join(", ")+(id&&c[id]?' · <b>you were '+pc(c[id])+'</b>':'');}
+  function ddStats(i){var A=G.api;if(!A)return;A.get("dda/"+DD.key+"/"+i).then(function(v){var c={};v=v||{};Object.keys(v).forEach(function(u){var id=String(v[u]||"");if(id)c[id]=(c[id]||0)+1;});DD.stats[i]=c;var el=$("dd-said");if(el&&DD.st.i===i)el.innerHTML=ddSaid(i,(DD.st.r[i]||{}).id);},function(){});}
+  function ddMatch(v){var key=nrm(v);if(!key)return null;var ix=ddIndex();if(ix[key])return ix[key];
+    var best=null,bd=9,lim=key.length>=9?2:key.length>=5?1:0;if(!lim)return null;
+    Object.keys(ix).forEach(function(k){if(Math.abs(k.length-key.length)>lim)return;var d=slev2(k,key,lim);if(d<=lim&&d<bd){bd=d;best=ix[k];}});return best;}
+  function slev2(a,b,max){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var c=[i],mn=i;for(j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<mn)mn=c[j];}if(mn>max)return max+1;p=c;}return p[b.length];}
+  function ddFinish(id){var S=DD.st,p=DD.set[S.i],k=id?p.pts[id]:0,from=S.tot;S.r[S.i]={id:id||null,k:k};S.tot+=k;S.ph="show";DD.msg="";S.t=(S.t||0)+Math.max(0,Math.min(DD_SEC*1000,Date.now()-S.t0));
+    if(S.i+1>=DD_N){S.done=true;}ddSave();if(id&&G.api)G.api.set("dda/"+DD.key+"/"+S.i+"/"+G.uid,id).catch(function(){});
+    if(S.done)ddPush();ddStats(S.i);ddStopTick();ddRefresh(from);if(k)ddFx(k>=75?"burst big":"burst",1600);}
+  function ddStopTick(){if(DD.tick){clearInterval(DD.tick);DD.tick=null;}}
+  function ddTick(){ddStopTick();DD.tick=setInterval(function(){if(G.view!=="dd"||DD.st.ph!=="ask"){ddStopTick();return;}var left=ddLeft(),b=$("dd-tbar");if(b)b.style.width=(left/DD_SEC*100)+"%";if(left<=0)ddFinish(null);},200);}
+  function ddWire(){ddLoad();if(DD.unsub)DD.unsub();var S=DD.st,col=$("dd-col");if(col){col.classList.add("still");ddSink();void col.offsetWidth;setTimeout(function(){col.classList.remove("still");},50);}
+    if(S.ph==="ask"&&ddLeft()<=0)ddFinish(null);else{ddRefresh();}
+    if(S.ph==="show"||S.done)(S.done?S.r.map(function(r,i){return i;}):[S.i]).forEach(ddStats);
+    DD.unsub=watchLb("dd/"+DD.key,"dd-lb",function(v){return lbTable(rows(v,function(x){return +x.s||0;}).filter(function(r){return r.x.d;}).sort(function(a,b){return b.s-a.s||a.t-b.t;}),["Krill","Catch"],function(r){return [r.s,ddCatch(r.s)];});});}
+  function ddAct(a){var S=DD.st;
+    if(a==="ddopen"){ddLoad();G.view="dd";draw(true);return true;}
+    if(!/^dd/.test(a))return false;if(!S||S.done&&a!=="ddnext")return true;
+    if(a==="ddgo"){if(S.ph!=="idle")return true;if(!S.st)S.st=Date.now();S.ph="ask";S.t0=Date.now()+1400;DD.msg="";ddSave();ddFx("desc",1500);ddRefresh();return true;}
+    if(a==="ddsub"){if(S.ph!=="ask")return true;var i=$("dd-in"),v=i?i.value.trim():"";if(!v)return true;
+      if(ddLeft()<=0){ddFinish(null);return true;}
+      var m=ddMatch(v),p=DD.set[S.i],hit=m&&m.filter(function(id){return p.full.indexOf(id)>-1;}).sort(function(x,y){return p.pts[y]-p.pts[x];})[0];
+      if(hit){ddFinish(hit);return true;}
+      DD.msg=m?ddNm(m[0])+" doesn’t fit. Keep going.":"Not on the drug list. Check the spelling.";var el=$("dd-msg");if(el)el.textContent=DD.msg;if(i){i.value="";i.focus();}ddFx("shake",450);return true;}
+    if(a==="ddnext"){if(S.ph!=="show")return true;if(S.done){S.ph="end";ddSave();ddRefresh();toast(ddCatch(S.tot));return true;}S.i++;S.ph="ask";S.t0=Date.now();DD.msg="";ddSave();ddRefresh();return true;}
+    return true;}
 
   /* ================= ICE games: Spot the Gap, Refer or Treat, DTP Sort (same rounds engine) ================= */
   var ICEG={"sg":[{"id":"apapfever","n":"Acetaminophen for fever","L":["Lowers fever and eases pain. It doesn't treat the cause.","Adults: 325 to 1000 mg every 4 to 6 hours as needed.","Adults: no more than 4 g a day.","Children: 10 to 15 mg/kg every 4 to 6 hours, no more than 5 doses in 24 hours.","Use the syringe or cup that comes with the product.","Count acetaminophen in every product, including cough and cold products.","See a doctor for fever in a baby under 3 months or fever lasting more than 3 days."],"W":[[2,"Adults: no more than 6 g a day.","The adult maximum is 4 g a day from all sources."],[3,"Children: 10 to 15 mg/kg every 2 hours as needed.","Children get a dose every 4 to 6 hours, no more than 5 doses in 24 hours."],[6,"See a doctor only if the fever lasts more than 7 days.","Fever lasting more than 3 days, or any fever in a baby under 3 months, needs a doctor."],[4,"A kitchen spoon works fine to measure the dose.","Use the syringe or cup that comes with it. Drops, syrup and chewables are different strengths."]]},{"id":"amoxaom","n":"Amoxicillin for otitis media","L":["A penicillin antibiotic for a middle ear infection.","Dosed by weight and given two or three times a day.","Finish the whole course, even if feeling better.","Shake the suspension well and measure with an oral syringe.","Common: diarrhea, upset stomach, diaper rash.","Get help right away for hives, swelling or trouble breathing.","Acetaminophen or ibuprofen for ear pain and fever.","See the doctor if not better in 2 to 3 days."],"W":[[2,"Stop the antibiotic once the fever is gone.","Finish the whole course, even if feeling better."],[5,"Hives are a common side effect and nothing to worry about.","Hives, swelling or trouble breathing can mean an allergy. Get help right away."],[3,"No need to shake the bottle before measuring.","Shake well so each dose has the right amount of drug."],[7,"See the doctor if not better in 2 to 3 weeks.","See the doctor if not better in 2 to 3 days."]]},{"id":"azithro","n":"Azithromycin for pneumonia","L":["A macrolide antibiotic for a bacterial lung infection. It doesn't treat colds or flu.","Commonly 500 mg on day 1, then 250 mg once a day on days 2 to 5.","Take with or without food.","Finish the course even if you feel better.","Common: nausea, stomach upset, diarrhea.","Get help if breathing gets worse or there's no improvement in 2 to 3 days.","Don't take aluminum or magnesium antacids at the same time."],"W":[[1,"Commonly 500 mg once a day for 10 days.","The usual course is 500 mg on day 1, then 250 mg once a day on days 2 to 5."],[0,"An antibiotic that also helps colds and the flu.","It's an antibiotic. It doesn't work on viruses like colds or flu."],[6,"Take it with an antacid to protect your stomach.","Aluminum or magnesium antacids shouldn't be taken at the same time."],[5,"Breathing getting worse is normal for the first week.","Worse breathing, chest pain, confusion or no improvement in 2 to 3 days needs help."]]},{"id":"ibufever","n":"Ibuprofen for fever","L":["An anti-inflammatory that lowers fever and eases pain.","Adults: 200 to 400 mg every 6 to 8 hours as needed.","Adults: no more than 1200 mg a day without a doctor's advice.","Children 6 months and older: 5 to 10 mg/kg every 6 to 8 hours, up to 4 doses a day.","Take with food or milk.","Ask first with stomach ulcers, kidney disease or late pregnancy.","See a doctor for fever in a baby under 3 months."],"W":[[3,"Any age: 5 to 10 mg/kg every 6 to 8 hours.","Ibuprofen is for children 6 months and older."],[4,"Take on an empty stomach so it works faster.","Take with food or milk to protect the stomach."],[5,"Safe in late pregnancy and with kidney disease.","Ask first with ulcers, kidney disease, dehydration, NSAID-sensitive asthma or late pregnancy."],[2,"Adults: up to 3200 mg a day without a doctor's advice.","Without a doctor's advice, adults stop at 1200 mg a day."]]},{"id":"naproxen","n":"Naproxen for low back pain","L":["An NSAID for pain and inflammation.","Usually 250 to 500 mg twice a day, as prescribed.","Take with food and a full glass of water.","Swallow enteric-coated or long-acting tablets whole.","Use it for the shortest time needed and stay active.","Don't combine with ibuprofen or other NSAIDs.","Call the doctor for black or bloody stools.","Back pain with groin numbness or bladder trouble needs a doctor right away."],"W":[[3,"Crush the long-acting tablets if they're hard to swallow.","Enteric-coated and long-acting tablets are swallowed whole."],[4,"Rest in bed until the pain is completely gone.","Stay active. Bed rest slows recovery from back pain."],[5,"Add ibuprofen between doses for extra relief.","Don't combine NSAIDs. More stomach risk, no extra benefit."],[7,"Groin numbness with back pain usually settles on its own.","Groin numbness, bladder or bowel trouble, leg weakness or fever with back pain needs a doctor right away."]]},{"id":"t3","n":"Tylenol No. 3 for an injury","L":["Acetaminophen 300 mg, codeine 30 mg and caffeine in each tablet.","1 to 2 tablets every 4 to 6 hours as needed.","No more than 12 tablets a day.","Count every other acetaminophen product toward the daily limit.","Can cause drowsiness, dizziness and constipation.","No alcohol. Don't drive until you know how it affects you.","Not for children under 12."],"W":[[2,"No more than 20 tablets a day.","12 tablets is the most. That's already 3.6 g of acetaminophen."],[5,"A glass of wine with it helps you sleep.","Alcohol and other sedating drugs add to the drowsiness. Avoid them."],[6,"Fine for children over 6.","Not for children under 12."],[4,"It doesn't cause constipation.","Constipation is common. Fluids, fibre, and ask about a laxative."]]},{"id":"vigamox","n":"Vigamox eye drops","L":["An antibiotic eye drop for bacterial conjunctivitis.","Usually 1 drop 3 times a day for 7 days, as prescribed.","Wash hands and don't let the tip touch the eye.","Press the inner corner of the eye for 1 to 2 minutes after.","Wait 5 minutes between different eye drops.","No contact lenses while the eye is infected.","See a doctor if there's pain or a change in vision."],"W":[[4,"Put in all your eye drops one right after the other.","Wait 5 minutes between different drops so one doesn't wash out the other."],[5,"Contacts are fine as long as you clean them.","No contact lenses while the eye is infected."],[6,"Some eye pain and blurry vision are normal, keep going.","Pain or a change in vision needs a doctor."],[2,"Touch the tip to the lower lid to aim it.","The tip shouldn't touch the eye or lid. It contaminates the bottle."]]},{"id":"xalatan","n":"Xalatan eye drops","L":["Lowers eye pressure to protect vision. Use it every day, even without symptoms.","1 drop once a day in the evening.","Using it more often can make it work less well.","Take contacts out first and wait 15 minutes before putting them back.","Can darken eyelashes and slowly darken the coloured part of the eye.","Unopened bottles go in the fridge. Once opened, room temperature for up to 6 weeks.","Keep all eye check-ups."],"W":[[0,"Use it only on days your eyes feel uncomfortable.","Glaucoma usually has no symptoms. Use it every day."],[3,"Leave contacts in when you put the drop in.","Take contacts out first and wait 15 minutes."],[5,"Once opened, keep it in the fridge for up to a year.","Once opened, it's good at room temperature for up to 6 weeks."],[4,"Any change in eye colour goes away when you stop.","Darkening of the coloured part of the eye is usually permanent."]]},{"id":"asthma","n":"Asthma inhalers","L":["Reliever (salbutamol) opens airways within minutes. Carry it always.","Needing the reliever more than usual means asthma isn't controlled.","Controller: use it every day, even when well.","The controller takes days to weeks for full effect.","Rinse your mouth and spit after the steroid inhaler.","Breathe out, press once while breathing in slowly, hold about 10 seconds.","Get help now if the reliever isn't helping or it's hard to speak."],"W":[[2,"Controller: use it only when you're wheezy.","Controllers only work with daily use, even when well."],[4,"No need to rinse after the steroid inhaler.","Rinse and spit to prevent thrush and a hoarse voice."],[1,"Using the reliever more often just means it's working.","More reliever use means asthma isn't controlled."],[5,"Breathe in as fast as you can and breathe out right away.","For a spray inhaler: slow breath in, then hold about 10 seconds. A spacer helps."]]},{"id":"copd","n":"COPD inhalers","L":["Long-acting bronchodilators are the base of treatment. Use them every day.","Dry powder inhalers need a fast, deep breath in.","Quitting smoking helps most, at any stage.","Flare-up signs: more breathlessness, more sputum, or sputum changing colour.","In a flare-up, follow the action plan and call the care team.","Flu, pneumococcal and other vaccines are part of care."],"W":[[1,"Dry powder inhalers need a slow, gentle breath in.","Dry powder needs a fast, deep breath. Slow and steady is for spray inhalers."],[2,"Quitting smoking doesn't help once you have COPD.","Quitting helps at any stage."],[0,"Use the long-acting inhaler only on bad days.","Long-acting bronchodilators are used every day."],[5,"Vaccines aren't needed for COPD.","Flu, pneumococcal and other vaccines are part of care."]]},{"id":"nitro","n":"Nitroglycerin spray or tablets","L":["Sit down first, then 1 spray or 1 tablet under the tongue.","Not better, or worse, 5 minutes after the first dose: call 911.","While waiting, another dose every 5 minutes, up to 3.","Can cause headache, flushing and dizziness.","Don't use with sildenafil, tadalafil or vardenafil.","Keep tablets in the original glass bottle and check the expiry."],"W":[[1,"Take all 3 doses first, then call 911 if the pain is still there.","Call 911 if not better 5 minutes after the first dose."],[0,"Stand up and walk around after the spray.","Sit down first. It can make you dizzy."],[4,"Fine to use with erectile dysfunction drugs.","Together they can drop blood pressure dangerously."],[5,"Move the tablets into a pill organizer.","Keep them in the original glass bottle so they stay potent."]]},{"id":"statin","n":"Statins","L":["Lowers cholesterol and the risk of heart attack and stroke.","Works only while you keep taking it.","Once a day at the same time. Some, like simvastatin, in the evening.","Report unexplained muscle pain, weakness or dark urine.","Avoid large amounts of grapefruit juice with some statins.","Not for use in pregnancy."],"W":[[1,"You can stop once your cholesterol is normal.","It only works while you keep taking it."],[3,"Muscle pain is expected, no need to mention it.","Unexplained muscle pain, weakness or dark urine should be reported."],[5,"Safe to keep taking in pregnancy.","Statins are not for use in pregnancy."],[4,"Grapefruit juice helps it work better.","Large amounts of grapefruit juice can raise the level of some statins."]]},{"id":"bp","n":"Blood pressure medicines","L":["Take every day, even if you feel well.","High blood pressure usually has no symptoms.","Get up slowly. Dizziness on standing is common at first.","ACE inhibitors: a dry cough is common.","ACE inhibitors: get help right away for swelling of the face, lips or tongue.","Diuretics: take in the morning.","Check home blood pressure and bring the readings to visits."],"W":[[0,"Skip doses on days you feel fine.","Take it every day. High blood pressure usually has no symptoms."],[5,"Diuretics: take at bedtime.","Take in the morning so you're not up at night."],[4,"Lip swelling on an ACE inhibitor passes, keep taking it.","Face, lip or tongue swelling needs help right away."],[2,"Stand up quickly to get the blood moving.","Get up slowly. Dizziness on standing is common at first."]]}],"rt":[{"c":"Urinary tract infection","q":"26 F. Burning and peeing often for 2 days. No fever, no back pain. Not pregnant.","a":"p","y":"Uncomplicated cystitis is on the MACS list."},{"c":"Urinary tract infection","q":"26 F. Burning when peeing, a fever of 38.7 °C and pain in her side below the ribs.","a":"r","y":"Fever and flank pain point to pyelonephritis. That needs a culture first."},{"c":"Urinary tract infection","q":"34 M. Burning and peeing often for 2 days. No fever.","a":"r","y":"Every UTI in a male counts as complicated."},{"c":"Urinary tract infection","q":"29 F, 20 weeks pregnant. Burning and peeing often since yesterday.","a":"r","y":"A UTI in pregnancy needs a urine culture."},{"c":"Urinary tract infection","q":"Her UTI came back 2 weeks after she finished nitrofurantoin.","a":"r","y":"Early recurrence (within a month) needs a culture."},{"c":"Group A strep pharyngitis","q":"22 M. Sore throat, runny nose, cough and a hoarse voice for 2 days.","a":"s","y":"Cough, runny nose and hoarseness point to a virus. Fluids, lozenges, acetaminophen or ibuprofen."},{"c":"Group A strep pharyngitis","q":"15 F. Sudden sore throat, 38.6 °C, no cough, tender swollen neck nodes, white patches on the tonsils.","a":"r","y":"Modified Centor score 4. Needs a rapid strep test, and strep throat isn't on the MACS list."},{"c":"Group A strep pharyngitis","q":"40 M. Scratchy throat for a day with a stuffy nose. No fever.","a":"s","y":"Viral picture with a low score. Treat the symptoms."},{"c":"Low back pain","q":"35 M. Low back pain since moving furniture 4 days ago. No leg numbness, no fever, bladder normal.","a":"s","y":"Non-specific acute back pain. Stay active, plus an OTC NSAID or acetaminophen."},{"c":"Low back pain","q":"50 M. Back pain with numbness in the groin and new trouble controlling his bladder.","a":"r","y":"Red flags. Needs a doctor right away."},{"c":"Low back pain","q":"62 F. Back pain with a fever, and she feels unwell.","a":"r","y":"Fever with back pain is a red flag."},{"c":"Iron deficiency anemia","q":"19 F. Tired, pale and short of breath on stairs. Heavy periods. Wants iron pills. No blood work yet.","a":"r","y":"Anemia needs a CBC to diagnose, and the cause needs finding."},{"c":"Iron deficiency anemia","q":"Diagnosed with iron deficiency last week. Her doctor said to buy ferrous fumarate, and she asks how to take it.","a":"s","y":"Oral iron is OTC. Counsel on dose, food, and spacing from antacids or calcium."},{"c":"Iron deficiency anemia","q":"68 M. New tiredness and black, tarry stools. Asks about iron.","a":"r","y":"Possible GI bleeding. Unexplained iron deficiency needs the source found."},{"c":"Acne","q":"16 F. A few blackheads and some small pimples on her forehead. Nothing tried yet.","a":"s","y":"Mild acne. Start with benzoyl peroxide."},{"c":"Acne","q":"17 M. Mild acne. Used benzoyl peroxide daily for 3 months with little change. Wants something stronger.","a":"p","y":"Acne is on the MACS list. A topical combination or retinoid can be prescribed."},{"c":"Acne","q":"20 M. Many painful nodules and cysts on his face and back, with scarring.","a":"r","y":"Severe acne with scarring needs oral therapy like isotretinoin."},{"c":"Herpesvirus infections","q":"30 F. Tingling on her lip since this morning. Gets 2 cold sores a year. Healthy.","a":"p","y":"Cold sores are on the MACS list. Start an oral antiviral early."},{"c":"Herpesvirus infections","q":"64 M. Painful band of blisters on one side of his chest. Started yesterday.","a":"p","y":"Shingles is on the MACS list. Start an antiviral within 72 hours."},{"c":"Herpesvirus infections","q":"70 F. Shingles rash on her forehead and around one eye.","a":"r","y":"Shingles near the eye can damage vision."},{"c":"Herpesvirus infections","q":"Healthy 6-year-old with chickenpox. The parent asks for medicine.","a":"s","y":"Antivirals aren't routine for a healthy child. Short nails, no scratching, acetaminophen for fever."},{"c":"Herpesvirus infections","q":"24 M. Painful sores on the genitals for the first time.","a":"r","y":"Genital herpes needs testing and isn't on the MACS list."},{"c":"Herpesvirus infections","q":"Child with eczema now has many painful sores, a fever, and seems unwell.","a":"r","y":"Could be eczema herpeticum. Needs a doctor."},{"c":"Conjunctivitis","q":"Both eyes very itchy and watery, with sneezing and a runny nose every spring.","a":"s","y":"Allergic. Avoid the allergen, cold compresses, lubricating or OTC antihistamine drops."},{"c":"Conjunctivitis","q":"Watery red eye with burning that started after a cold. Small lump in front of the ear.","a":"s","y":"Viral. Lubricating drops and cold compresses. Antibiotics won't help."},{"c":"Conjunctivitis","q":"Contact lens wearer with a red, painful eye and light sensitivity.","a":"r","y":"Lens wear, pain and light sensitivity are red flags."},{"c":"Conjunctivitis","q":"Red eye with blurry vision that doesn't clear with blinking.","a":"r","y":"Reduced vision is a red flag."},{"c":"Allergic rhinitis","q":"Sneezing and a runny nose a few days a week in spring. Sleeping fine.","a":"s","y":"Mild intermittent. An OTC second-generation antihistamine."},{"c":"Allergic rhinitis","q":"Stuffy nose on one side only, with nosebleeds.","a":"r","y":"One-sided symptoms and nosebleeds need a doctor."},{"c":"Allergic rhinitis","q":"Hay fever, and now new wheezing and shortness of breath.","a":"r","y":"Wheeze or shortness of breath needs assessment."},{"c":"Acute sinusitis","q":"Stuffy nose and facial pressure for 4 days with a cold.","a":"s","y":"Almost always viral. Saline, an analgesic, a short-term decongestant."},{"c":"Acute sinusitis","q":"Sinus pain with swelling and redness around one eye.","a":"r","y":"Urgent referral."},{"c":"Acute sinusitis","q":"Facial pain and thick discharge for 12 days. No better after several days of a nasal steroid.","a":"r","y":"Likely needs an antibiotic. Sinusitis isn't on the MACS list."},{"c":"Impacted cerumen","q":"45 M. Ear feels full and hearing is muffled. No pain or discharge. Uses cotton swabs.","a":"s","y":"Earwax. Softening drops like carbamide peroxide, and no swabs."},{"c":"Impacted cerumen","q":"8-year-old with muffled hearing who has ear tubes.","a":"r","y":"Ear tubes, and carbamide peroxide is for age 12 and up."},{"c":"Impacted cerumen","q":"Sudden hearing loss in one ear, with dizziness.","a":"r","y":"Sudden hearing loss and vertigo need a doctor."},{"c":"Dry eye","q":"Gritty, burning eyes at the end of long days on the computer.","a":"s","y":"Artificial tears and screen breaks."},{"c":"Dry eye","q":"Using artificial tears for 3 weeks. Eyes still painful and sensitive to light.","a":"r","y":"Pain, light sensitivity, or no better after 2 weeks: refer."},{"c":"Eyelid conditions","q":"Painful red bump on the edge of the eyelid since yesterday.","a":"s","y":"A stye. Warm compresses 3 to 4 times a day."},{"c":"Eyelid conditions","q":"Stye for 4 days despite warm compresses, and getting bigger.","a":"r","y":"Not better in 48 hours: see a doctor."},{"c":"Otitis externa","q":"12-year-old swimmer. Ear hurts when the earlobe is pulled, and it's a bit itchy. No fever.","a":"s","y":"Mild otitis externa. OTC acidifying or polymyxin B drops."},{"c":"Otitis externa","q":"78 M with diabetes. Severe ear pain that's spreading, with discharge.","a":"r","y":"Possible malignant otitis externa. Urgent referral."},{"c":"Fever","q":"2-month-old baby with a temperature of 38.3 °C.","a":"r","y":"Any fever in a baby under 3 months needs a doctor."},{"c":"Fever","q":"3-year-old with a fever for a day, drinking well and playing.","a":"s","y":"Acetaminophen or ibuprofen dosed by weight, plus fluids."}],"dt":[{"q":"SMX/TMP for 7 days for uncomplicated cystitis.","a":5,"y":"Duration too long. Simple cystitis needs 3 days."},{"q":"Amoxicillin started empirically for uncomplicated cystitis.","a":2,"y":"High E. coli resistance. Not empiric for cystitis."},{"q":"Ciprofloxacin first line for simple cystitis, though she could take SMX/TMP.","a":2,"y":"A better drug is available. Save fluoroquinolones."},{"q":"Nitrofurantoin for a woman with poor kidney function.","a":4,"y":"Unsafe for this patient. Avoid in renal impairment."},{"q":"SMX/TMP for a woman who gets hives from sulfa drugs.","a":4,"y":"Allergy. Sulfa allergy is a contraindication."},{"q":"Takes ciprofloxacin at the same time as her calcium supplement.","a":3,"y":"Interaction lowers cipro levels. Cipro 2 h before or 6 h after."},{"q":"Antibiotic for a sore throat with cough and runny nose (Centor score 0).","a":0,"y":"No indication. Viral sore throat."},{"q":"Penicillin V for 5 days for confirmed strep throat.","a":3,"y":"Duration too short. Should be 10 days."},{"q":"Azithromycin for 10 days for strep throat.","a":5,"y":"Duration too long. Azithromycin is a 5-day course."},{"q":"SMX/TMP for strep throat.","a":2,"y":"Not effective for strep. Penicillin V is first line."},{"q":"30 kg child with strep, prescribed amoxicillin 250 mg twice a day.","a":3,"y":"Weight-based dose is higher (up to 1 g a day)."},{"q":"Clarithromycin for strep in a man already on a QT-prolonging drug.","a":4,"y":"Interaction. Macrolides add QT risk."},{"q":"Positive rapid strep test, but no antibiotic prescribed.","a":1,"y":"Untreated condition. Confirmed strep needs an antibiotic."},{"q":"Clindamycin gel alone for 3 months for acne.","a":2,"y":"Never alone. Pair it with benzoyl peroxide."},{"q":"Doxycycline for acne with no benzoyl peroxide.","a":1,"y":"Always pair an oral antibiotic with benzoyl peroxide."},{"q":"Doxycycline started for acne at 20 weeks of pregnancy.","a":4,"y":"Contraindicated. Tetracyclines affect fetal bone and teeth."},{"q":"Isotretinoin plus minocycline.","a":4,"y":"Don't combine isotretinoin with tetracyclines."},{"q":"Tetracycline for acne, now on month 9.","a":5,"y":"Duration too long. Keep oral antibiotics to the shortest course."},{"q":"Stopped her acne gel after a week because nothing changed.","a":6,"y":"Doesn't understand. Acne treatments take weeks to months."},{"q":"Tylenol No. 3 for acute low back pain.","a":2,"y":"No benefit for back pain. NSAID or acetaminophen first."},{"q":"Cyclobenzaprine for back pain in a 78-year-old who's already unsteady.","a":4,"y":"Unsafe for this patient. Avoid muscle relaxants over 65."},{"q":"Naproxen for back pain at 34 weeks of pregnancy.","a":4,"y":"Avoid NSAIDs in the third trimester."},{"q":"Acetaminophen 1 g every 4 hours around the clock (6 g a day).","a":5,"y":"Over the 4 g daily maximum."},{"q":"Takes ibuprofen and naproxen together for back pain.","a":0,"y":"Duplicate therapy. Two NSAIDs add risk, not relief."},{"q":"Acute back pain keeping him up at night. Not taking anything for it.","a":1,"y":"Untreated condition. Offer an NSAID or acetaminophen."},{"q":"Ferrous gluconate 300 mg once a day for iron deficiency anemia.","a":3,"y":"Only about 35 mg of elemental iron. Treatment needs 105 to 200 mg a day."},{"q":"Takes her iron with her morning antacid.","a":3,"y":"Interaction lowers iron absorption. Separate by about 2 hours."},{"q":"Stopped iron as soon as his hemoglobin came back to normal.","a":3,"y":"Duration too short. Keep going about 3 months to refill stores."},{"q":"Nausea every morning since starting ferrous sulfate on an empty stomach.","a":4,"y":"Side effect. Taking it with food is OK if GI upset is a problem."},{"q":"Keeps forgetting the midday and evening iron doses.","a":6,"y":"Forgets. Once daily may help."},{"q":"Acyclovir for chickenpox in a healthy 6-year-old.","a":0,"y":"Not routinely needed in a healthy child."},{"q":"Takes acyclovir tablets and uses acyclovir cream for the same cold sore.","a":0,"y":"Duplicate therapy. Oral alone is enough."},{"q":"Acyclovir cream for shingles.","a":2,"y":"Topicals aren't recommended. Oral antiviral."},{"q":"Shingles, on valacyclovir, but nothing for the pain.","a":1,"y":"Needs an analgesic for the pain."},{"q":"Simvastatin and several large glasses of grapefruit juice a day.","a":5,"y":"Interaction raises simvastatin levels."},{"q":"New muscle pain and dark urine since starting a statin.","a":4,"y":"Side effect. Report it right away."},{"q":"Uses nitroglycerin spray and also takes sildenafil.","a":4,"y":"Dangerous interaction. Blood pressure can crash."},{"q":"Dry cough keeping her up since starting ramipril.","a":4,"y":"ACE inhibitor cough."},{"q":"Uses his asthma controller only when he's wheezy.","a":6,"y":"Doesn't understand. Controllers need daily use."},{"q":"Uses salbutamol 6 days a week and has no controller.","a":1,"y":"Uncontrolled asthma. Needs a daily controller."},{"q":"Thrush and a hoarse voice on an inhaled steroid. Never rinses after.","a":4,"y":"Side effect. Rinse and spit after each use."},{"q":"Can't afford her glaucoma drops, so uses them every few days.","a":6,"y":"Can't afford it."},{"q":"Uses her mometasone nasal spray only on bad days, with little effect.","a":6,"y":"Needs regular daily use to work."},{"q":"Moderate persistent allergic rhinitis, still congested on an oral antihistamine alone.","a":2,"y":"A better drug is available. An intranasal steroid is first line."},{"q":"Takes loratadine and cetirizine every day.","a":0,"y":"Duplicate therapy. One antihistamine is enough."},{"q":"Antibiotic eye drops for a watery red eye that started after a cold.","a":0,"y":"Viral. Antibiotics won't help."},{"q":"Polysporin drops for a stye.","a":0,"y":"Topical antibiotics aren't needed for a stye."},{"q":"12 kg toddler with fever, given acetaminophen 60 mg.","a":3,"y":"10 to 15 mg/kg is 120 to 180 mg."},{"q":"Child given ibuprofen 6 times in 24 hours.","a":5,"y":"No more than 4 doses in 24 hours."}],"dtps":["Unnecessary drug therapy","Needs additional therapy","Ineffective drug","Dose too low","Adverse drug reaction","Dose too high","Non-adherence"]};
@@ -3762,7 +4109,7 @@ h2.sec:first-child{margin-top:0}
   /* who's here: on/<uid> = {t, v: the screen they're on}; gone when they leave or close the tab */
   var PR={n:0,by:{},unsub:null,on:false};
   function presenceLine(){return '<div class="ig-meta"><span class="ig-dot"></span><b id="pr-n">'+Math.max(1,PR.n)+'</b> '+(Math.max(1,PR.n)===1?'person':'people')+' here right now</div>';}
-  function presenceSet(){var A=G.api;if(!A||!G.uid)return;var v=/^(home|cw|rr|pd|fk|lu|hl|sg|rt|dt)$/.test(G.view)?G.view:"home";A.set("on/"+G.uid,{t:A.TS,v:v}).catch(function(){});
+  function presenceSet(){var A=G.api;if(!A||!G.uid)return;var v=/^(home|cw|rr|pd|fk|lu|hl|dd|sg|rt|dt)$/.test(G.view)?G.view:"home";A.set("on/"+G.uid,{t:A.TS,v:v}).catch(function(){});
     if(!PR.on){PR.on=true;try{A.onDiscRemove("on/"+G.uid);}catch(e){}}}
   function presenceWatch(){var A=G.api;if(!A||PR.unsub)return;PR.unsub=A.on("on",function(v){v=v||{};var now=A.now(),n=0,by={};
       Object.keys(v).forEach(function(u){var x=v[u]||{};if(typeof x.t==="number"&&now-x.t>6*36e5)return;n++;if(x.v&&x.v!=="home")by[x.v]=(by[x.v]||0)+1;});
@@ -3771,7 +4118,7 @@ h2.sec:first-child{margin-top:0}
   function weekDays(){var d=cwDay().split("-").map(Number),dt=new Date(Date.UTC(d[0],d[1]-1,d[2])),dow=(dt.getUTCDay()+6)%7,o=[];
     for(var i=0;i<=dow;i++){var x=new Date(dt.getTime()-(dow-i)*864e5);o.push(x.getUTCFullYear()+"-"+String(x.getUTCMonth()+1).padStart(2,"0")+"-"+String(x.getUTCDate()).padStart(2,"0"));}return o;}
   var LBR=S.get("igloo.range","week");if(!/^(week|term|year)$/.test(LBR))LBR="week";
-  var GAMES=["cw","rr","pd","fk","lu","hl","sg","rt","dt"];
+  var GAMES=["cw","rr","pd","fk","lu","hl","dd","sg","rt","dt"];
   function weekLoad(force){var A=G.api;if(!A)return;var days=weekDays(),tw=termWeek(),today=cwDay(),
       from=LBR==="week"?days[0]:LBR==="term"?tw.tStart:tw.yStart,sig=LBR+":"+from+":"+today;
     if(!force&&WK.sig===sig&&Date.now()-WK.at<(LBR==="week"?5000:60000)){var el=$("wk-lb");if(el)el.innerHTML=WK.html;return;}
@@ -3783,9 +4130,9 @@ h2.sec:first-child{margin-top:0}
           if(!y)o[u]={n:x.n,c:+x.c||0,s:+x.s||0,t:+x.t||0};else{y.c+=+x.c||0;y.s+=+x.s||0;y.t+=+x.t||0;y.n=x.n||y.n;}});});
         return {g:g,v:o};},function(){return {g:g,v:{}};}));});
     Promise.all(jobs).then(function(res){if(sig!==LBR+":"+from+":"+today)return;var T={};
-      res.forEach(function(r){Object.keys(r.v).forEach(function(u){var x=r.v[u]||{},p=r.g==="cw"?(+x.c||0):(+x.s||0),o=T[u]=T[u]||{u:u,n:x.n,s:0,cw:0,rr:0,pd:0,fk:0,lu:0,hl:0,sg:0,rt:0,dt:0,t:0};o.s+=p;o[r.g]+=p;o.n=x.n||o.n;o.t+=+x.t||0;});});
+      res.forEach(function(r){Object.keys(r.v).forEach(function(u){var x=r.v[u]||{},p=r.g==="cw"?(+x.c||0):r.g==="dd"?Math.round((+x.s||0)/100):(+x.s||0),o=T[u]=T[u]||{u:u,n:x.n,s:0,cw:0,rr:0,pd:0,fk:0,lu:0,hl:0,dd:0,sg:0,rt:0,dt:0,t:0};o.s+=p;o[r.g]+=p;o.n=x.n||o.n;o.t+=+x.t||0;});});
       var L=Object.keys(T).map(function(u){return T[u];}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s||a.t-b.t;});
-      WK.sig=sig;WK.at=Date.now();WK.html=lbTable(L,["Cross","Recall","Drugle","Connect","Lineup","H/L","ICE","Total"],function(r){return [r.cw,r.rr,r.pd,r.fk,r.lu,r.hl,r.sg+r.rt+r.dt,'<b>'+r.s+'</b>'];});
+      WK.sig=sig;WK.at=Date.now();WK.html=lbTable(L,["Cross","Recall","Drugle","Connect","Lineup","H/L","Dive","ICE","Total"],function(r){return [r.cw,r.rr,r.pd,r.fk,r.lu,r.hl,r.dd,r.sg+r.rt+r.dt,'<b>'+r.s+'</b>'];});
       var el=$("wk-lb");if(el)el.innerHTML=WK.html;});}
   function rangeSeg(){return '<div class="yseg" role="group" aria-label="Leaderboard range" style="margin:0 0 8px">'+[["week","Week"],["term","Term"],["year","Year"]].map(function(r){
       return '<button data-a="lbrange" data-v="'+r[0]+'" aria-pressed="'+(LBR===r[0])+'">'+r[1]+'</button>';}).join("")+'</div>';}
@@ -3799,7 +4146,7 @@ h2.sec:first-child{margin-top:0}
       '<div class="btnrow" style="justify-content:flex-start;margin-top:6px"><button class="btn primary" data-a="savename">'+(G.name?"Save":"Continue")+'</button>'+(G.name?'<button class="btn" data-a="back">Cancel</button>':'')+'</div>'+
       '<p class="hintline">Saved in this browser.</p></div>';}
   function homeView(){
-    cwLoad();rrLoad();pdLoad();fkLoad();luLoad();hlLoad();ixLoad("sg");ixLoad("rt");ixLoad("dt");var C=CW.st,R=RR.st,Pd=PD.st,F=FK.st,Lu=LU.st,Hl=HL.st;
+    cwLoad();rrLoad();pdLoad();fkLoad();luLoad();hlLoad();ddLoad();ixLoad("sg");ixLoad("rt");ixLoad("dt");var C=CW.st,R=RR.st,Pd=PD.st,F=FK.st,Lu=LU.st,Hl=HL.st;
     var card=function(a,name,desc,status){var v=a.slice(0,2),n=PR.by[v]||0;return '<button class="ig-game" data-a="'+a+'"><span><b>'+name+(n?' <span class="ig-playing"><span class="ig-dot"></span>'+n+' playing</span>':'')+'</b><span class="dim">'+desc+'</span></span><span class="ig-st">'+status+'</span></button>';};
     var cwS=!C.st?'Play':C.done?C.ok.length+'/'+CW.pz.words.length+' ✓':C.ok.length+'/'+CW.pz.words.length,
         rrS=!R.st?'Play':R.done?rrScore().s+' pts ✓':'In progress',
@@ -3807,19 +4154,20 @@ h2.sec:first-child{margin-top:0}
         fkS=!F.st?'Play':F.done?fkScore()+' pts ✓':F.found.length+'/4',
         luS=!Lu.g.length?'Play':Lu.done?(Lu.win?Lu.g.length+'/'+LU_TRIES+' ✓':'X/'+LU_TRIES):Lu.g.length+'/'+LU_TRIES,
         hlS=!Hl.st?'Play':Hl.done?'Streak '+Hl.streak+' ✓':'Streak '+Hl.streak,
+        ddS=!DD.st.st?'Play':DD.st.done?DD.st.tot+' krill ✓':'−'+DD.st.tot+' m',
         ixS=function(g){var X=IX[g],Q=X.st;return !Q.st?'Play':Q.done?Q.ok+'/'+X.n+' ✓':(Q.i+(Q.pick!=null?1:0))+'/'+X.n;};
     var tw=termWeek();
     return '<p class="lede" style="margin:0 0 12px">New puzzles every day. Leaderboard resets every Monday.</p>'+
-      '<p class="ig-grp">Drug list</p><div class="ig-games">'+card("cwopen","Crossword","Brand, generic, classes, terms and abbreviations",cwS)+card("rropen","Recall","Name every drug in today’s class in 3 minutes",rrS)+card("pdopen","Drugle","Guess today’s generic name in 6 tries",pdS)+card("fkopen","Connections","Sort 16 drugs into 4 hidden groups",fkS)+card("luopen","Lineup","Guess the drug from its class, route and strength",luS)+card("hlopen","Higher or Lower","Which drug comes in the stronger tablet?",hlS)+'</div>'+
+      '<p class="ig-grp">Drug list</p><div class="ig-games">'+card("cwopen","Crossword","Brand, generic, classes, terms and abbreviations",cwS)+card("rropen","Recall","Name every drug in today’s class in 3 minutes",rrS)+card("pdopen","Drugle","Guess today’s generic name in 6 tries",pdS)+card("fkopen","Connections","Sort 16 drugs into 4 hidden groups",fkS)+card("luopen","Lineup","Guess the drug from its class, route and strength",luS)+card("hlopen","Higher or Lower","Which drug comes in the stronger tablet?",hlS)+card("ddopen","Deep Dive","Name a drug that fits. Rare answers go deeper",ddS)+'</div>'+
       '<p class="ig-grp">ICE</p><div class="ig-games">'+card("sgopen","Spot the Gap","Find the wrong line in a counselling script",ixS("sg"))+card("rtopen","Refer or Treat","Self-care, prescribe or refer?",ixS("rt"))+card("dtopen","DTP Sort","Name the drug therapy problem",ixS("dt"))+'</div>'+
-      rangeSeg()+lbBox("wk-lb",LBR==="week"?tw.title:LBR==="term"?tw.term:tw.year,LBR==="week"?tw.sub:LBR==="term"?tw.tSub:tw.ySub,"Points: 1 per crossword word, 1 per Recall name, 6 down to 1 for Drugle, up to 8 each for Connections and Lineup, 1 per Higher or Lower streak, and 1 per right answer in the ICE games.")+
+      rangeSeg()+lbBox("wk-lb",LBR==="week"?tw.title:LBR==="term"?tw.term:tw.year,LBR==="week"?tw.sub:LBR==="term"?tw.tSub:tw.ySub,"Points: 1 per crossword word, 1 per Recall name, 6 down to 1 for Drugle, up to 8 each for Connections and Lineup, 1 per Higher or Lower streak, 1 per 100 Deep Dive krill, and 1 per right answer in the ICE games.")+
       '<div style="display:flex;justify-content:center;margin-top:12px">'+presenceLine()+'</div>'+
       '<p class="hintline" style="text-align:center;margin-top:12px">Playing as <b>'+esc2(G.name)+'</b> · <button class="ig-link" data-a="rename">Change name</button></p>'+
       '<p class="hintline" style="text-align:center;margin-top:4px">For studying only. Please don’t use IGLOO during quizzes or exams.</p>';}
-  function stopAll(){[CW,RR,PD,FK,LU,HL,IX.sg,IX.rt,IX.dt].forEach(function(x){if(x.unsub){x.unsub();x.unsub=null;}});clearInterval(CW.tick);clearInterval(RR.tick);}
+  function stopAll(){ddStopTick();[CW,RR,PD,FK,LU,HL,DD,IX.sg,IX.rt,IX.dt].forEach(function(x){if(x.unsub){x.unsub();x.unsub=null;}});clearInterval(CW.tick);clearInterval(RR.tick);}
   function draw(force){
     var v=G.view,h="";
-    if(!/^(cw|rr|pd|fk|lu|hl|sg|rt|dt)$/.test(v))stopAll();
+    if(!/^(cw|rr|pd|fk|lu|hl|dd|sg|rt|dt)$/.test(v))stopAll();
     if(v==="boot")h='<p class="hintline">Loading<span class="ig-dots"><i>.</i><i>.</i><i>.</i></span></p>';
     else if(v==="off")h='<div class="notice">Couldn’t reach IGLOO. Check your internet connection and try again.</div><div class="btnrow" style="justify-content:flex-start"><button class="btn" data-a="retry">Try again</button></div>';
     else if(v==="name")h=nameView();
@@ -3830,18 +4178,19 @@ h2.sec:first-child{margin-top:0}
     else if(v==="fk")h=fkView();
     else if(v==="lu")h=luView();
     else if(v==="hl")h=hlView();
+    else if(v==="dd")h=ddView();
     else if(IX[v])h=ixView(v);
     panel.innerHTML=h;
     var inp=panel.querySelector("[data-enter]");if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act(inp.getAttribute("data-enter"));}});
     if(v==="home")weekLoad(false);
     if(G.api&&G.name&&v!==PR.last){PR.last=v;presenceSet();}
-    if(v==="cw")cwWire();if(v==="rr")rrWire();if(v==="pd")pdWire();if(v==="fk")fkWire();if(v==="lu")luWire();if(v==="hl")hlWire();if(IX[v])ixWire(v);
+    if(v==="cw")cwWire();if(v==="rr")rrWire();if(v==="pd")pdWire();if(v==="fk")fkWire();if(v==="lu")luWire();if(v==="hl")hlWire();if(v==="dd")ddWire();if(IX[v])ixWire(v);
   }
   panel.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT"||b.disabled)return;act(b.getAttribute("data-a"),b.getAttribute("data-v"));});
   panel.addEventListener("input",function(e){if(e.target&&e.target.id==="ig-uname")G.nameDraft=e.target.value;});
   function act(a,v){
     if(a==="lbrange"){if(/^(week|term|year)$/.test(v)&&v!==LBR){LBR=v;S.set("igloo.range",v);draw(true);}return;}
-    if(cwAct(a)||rrAct(a)||pdAct(a,v)||fkAct(a,v)||luAct(a)||hlAct(a,v)||ixAct(a,v))return;
+    if(cwAct(a)||rrAct(a)||pdAct(a,v)||fkAct(a,v)||luAct(a,v)||hlAct(a,v)||ddAct(a)||ixAct(a,v))return;
     if(a==="retry"){G.view="boot";draw(true);enter();return;}
     if(a==="back"){WK.sig="";G.view=G.name?"home":"name";draw(true);return;}
     if(a==="savename")return saveName();
@@ -3854,7 +4203,7 @@ h2.sec:first-child{margin-top:0}
     saveProfile(n).then(function(){G.busy=false;G.nameDraft=null;G.view="home";WK.sig="";draw(true);}).catch(function(){G.busy=false;er.textContent="Couldn’t save right now. Try again in a moment.";});
   }
   function enter(){
-    if(G.api){G.view=G.name?(/^(cw|rr|pd|fk|lu|hl|sg|rt|dt)$/.test(G.view)?G.view:"home"):"name";draw(true);return;}
+    if(G.api){G.view=G.name?(/^(cw|rr|pd|fk|lu|hl|dd|sg|rt|dt)$/.test(G.view)?G.view:"home"):"name";draw(true);return;}
     G.view="boot";draw(true);
     fbBoot().then(function(A){G.api=A;G.uid=A.uid;return A.get("users/"+A.uid);}).then(function(u){G.name=(u&&u.name)||"";G.view=G.name?"home":"name";presenceWatch();draw(true);})
       .catch(function(){G.view="off";draw(true);});
