@@ -4066,11 +4066,11 @@ h2.sec:first-child{margin-top:0}
     DD_AUR=requestAnimationFrame(frame);}
   /* tap on the water: droplets jump up and fall back in an arc */
   function ddSplash(x,n){var box=$("dd-rips");if(!box||!box.animate)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;n=n||14;
-    for(var i=0;i<n;i++){var d=document.createElement("b"),sz=[3,3,4,4,5][Math.floor(Math.random()*5)],ang=(-90+(Math.random()*2-1)*55)*Math.PI/180,v=55+Math.random()*75,vx=Math.cos(ang)*v,vy=Math.sin(ang)*v,g=260,T=(-2*vy/g)+0.12,K=[],st=20;
+    for(var i=0;i<n;i++){var d=document.createElement("b"),sz=[3,3,4,4,5][Math.floor(Math.random()*5)],ang=(-90+(Math.random()*2-1)*55)*Math.PI/180,v=90+Math.random()*90,vx=Math.cos(ang)*v,vy=Math.sin(ang)*v,g=520,T=(-2*vy/g)+0.08,K=[],st=24;
       d.className="dd-drop";d.style.left=Math.round(x)+"px";d.style.width=d.style.height=sz+"px";d.style.background=["#f2fbff","#bfe8fb","#8ccdf0","#5fb0dd"][Math.floor(Math.random()*4)];box.appendChild(d);
-      for(var k=0;k<=st;k++){var t=T*k/st,dx=vx*t,dy=vy*t+0.5*g*t*t;K.push({transform:"translate("+Math.round(dx/2)*2+"px,"+Math.round(dy/2)*2+"px)",opacity:k===st?0:1,easing:"steps(1,end)"});}
-      d.animate(K,{duration:T*1000*1.6,easing:"linear",fill:"forwards"});
-      (function(el,ms){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},ms);})(d,T*1600+60);}}
+      for(var k=0;k<=st;k++){var t=T*k/st,dx=vx*t,dy=vy*t+0.5*g*t*t;K.push({transform:"translate("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px)",opacity:k===st?0:1});}
+      d.animate(K,{duration:T*1000,easing:"linear",fill:"forwards"});
+      (function(el,ms){setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);},ms);})(d,T*1000+60);}}
   function ddSurfaceWire(){var c=$("dd-card");if(!c||c.__rip)return;c.__rip=1;
     var hit=function(e,big){var col=$("dd-col");if(!col)return;var rc=c.getBoundingClientRect(),y=e.clientY-rc.top,wy=DD_WL-ddOff();if(Math.abs(y-wy)>(big?60:36))return;if(big)ddSplash(e.clientX-rc.left);else ddRipple(e.clientX-rc.left,false);};
     c.addEventListener("pointerdown",function(e){hit(e,true);});}
