@@ -330,7 +330,7 @@
 .gc-empty{position:relative;margin:14px 0 6px;text-align:center;font:400 1.0625rem/1.45 "Times New Roman",Times,Georgia,serif;color:rgba(255,255,255,.88);text-shadow:0 1px 0 rgba(0,0,0,.3)}
 @media (max-width:440px){.gc-wr{display:none}.gc-felt{padding:10px 8px 12px}.gc-felt:before{inset:4px}.gc-lb{font-size:.8125rem}.gc-lb td,.gc-lb th{padding-left:5px;padding-right:5px}.gc-lb th{font-size:.625rem;letter-spacing:.05em}.gc-lb th.gc-rk,.gc-lb td.gc-rk{width:2.4rem}.gc-lb .n{width:2.5rem}.gc-lb th.n:last-child,.gc-lb td.n:last-child{width:4rem}.gc-medal{min-width:1.45rem;height:1.45rem;font-size:.75rem}}
 
-.gc-range{margin-top:10px}
+#wk-lb{transition:opacity .18s ease}#wk-lb.wk-busy{opacity:.45}#wk-lb.wk-in{animation:wkin .22s ease}@keyframes wkin{from{opacity:.4}to{opacity:1}}@media (prefers-reduced-motion:reduce){#wk-lb.wk-in{animation:none}}.gc-range{margin-top:10px}
 .gc-sub{text-align:center;margin:-6px 0 0;font:600 .6875rem/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8cfae;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
 .gc-felt .gc-empty:first-child{margin-top:4px}
 .gc-foot{position:relative;margin:8px 2px 0;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.85);text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.3)}
@@ -3539,7 +3539,7 @@ h2.sec:first-child{margin-top:0}
     el.innerHTML=lbTable(L,["Words","Time"],function(r){return [r.c+'/'+r.tot+(r.d&&r.c===r.tot?' <span class="cw-tick">✓</span>':''),cwFmt(r.t)];});}
   function cwAct(a){var S=CW.st;
     if(a==="cwopen"){cwLoad();G.view="cw";draw(true);return true;}
-    if(a==="cwback"){WK.sig="";if(CW.unsub){CW.unsub();CW.unsub=null;}clearInterval(CW.tick);G.view="home";draw(true);return true;}
+    if(a==="cwback"){if(CW.unsub){CW.unsub();CW.unsub=null;}clearInterval(CW.tick);G.view="home";draw(true);return true;}
     if(a==="cwstart"){S.st=Date.now();cwSave();cwPush();draw(true);return true;}
     if(a==="cwgive"){var b=$("cw-btns");if(b&&!b.getAttribute("data-arm")){b.setAttribute("data-arm","1");b.innerHTML='<button class="btn primary" data-a="cwgive">Yes, show the answers</button><button class="btn" data-a="cwkeep">Keep going</button><span class="hintline" style="margin:0 0 0 6px">Your score stays at '+S.ok.length+'.</span>';return true;}
       if(!S.st)S.st=Date.now();S.done=true;if(!S.t)S.t=Date.now()-S.st;cwSave();cwPush();draw(true);return true;}
@@ -4268,7 +4268,7 @@ h2.sec:first-child{margin-top:0}
     return false;}
 
   /* ================= weekly leaderboard: every game, Monday to Sunday ================= */
-  var WK={sig:"",at:0,html:""};
+  var WK={sig:"",at:0,html:""};/* kept for older references */
   /* "Term 1 · Week 13": UBC Winter Session Term 1 starts the Tuesday after Labour Day, Term 2 the first Tuesday from Jan 3 */
   function termWeek(){var p=cwDay().split("-").map(Number),D=864e5,d=Date.UTC(p[0],p[1]-1,p[2]);
     var mon=function(t){return t-((new Date(t).getUTCDay()+6)%7)*D;},tue=function(y,m,from){for(var i=from;i<from+7;i++){var t=Date.UTC(y,m,i);if(new Date(t).getUTCDay()===2)return t;}};
@@ -4292,21 +4292,40 @@ h2.sec:first-child{margin-top:0}
     for(var i=0;i<=dow;i++){var x=new Date(dt.getTime()-(dow-i)*864e5);o.push(x.getUTCFullYear()+"-"+String(x.getUTCMonth()+1).padStart(2,"0")+"-"+String(x.getUTCDate()).padStart(2,"0"));}return o;}
   var LBR=S.get("igloo.range","week");if(!/^(week|term|year)$/.test(LBR))LBR="week";
   var GAMES=["cw","rr","pd","fk","lu","hl","dd","sg","rt","dt"];
-  function weekLoad(force){var A=G.api;if(!A)return;var days=weekDays(),tw=termWeek(),today=cwDay(),
-      from=LBR==="week"?days[0]:LBR==="term"?tw.tStart:tw.yStart,sig=LBR+":"+from+":"+today;
-    if(!force&&WK.sig===sig&&Date.now()-WK.at<(LBR==="week"?5000:60000)){var el=$("wk-lb");if(el)el.innerHTML=WK.html;return;}
-    var el0=$("wk-lb");if(el0&&WK.sig!==sig)el0.innerHTML='<p class="gc-empty">Loading…</p>';
-    var jobs=[];
-    if(LBR==="week"||!A.range)(LBR==="week"?days:[]).forEach(function(d){GAMES.forEach(function(g){jobs.push(A.get(g+"/"+d).then(function(v){return {g:g,v:v||{}};},function(){return {g:g,v:{}};}));});});
-    if(LBR!=="week"&&A.range)GAMES.forEach(function(g){jobs.push(A.range(g,from,today).then(function(v){var o={};v=v||{};
+  /* Week / Term / Year boards: each range is cached, so switching shows the last table right away.
+     While a fresh copy loads, the old table stays (slightly dimmed) instead of blanking to "Loading…" */
+  /* boards already loaded this visit, so switching back is instant */
+  var WKC={},WKF={};
+  /* one request per board at a time */
+  function wkGet(R){if(!WKF[R.sig])WKF[R.sig]=wkFetch(R).then(function(h){delete WKF[R.sig];return h;},function(e){delete WKF[R.sig];throw e;});return WKF[R.sig];}
+  function wkRange(r){var days=weekDays(),tw=termWeek(),today=cwDay(),from=r==="week"?days[0]:r==="term"?tw.tStart:tw.yStart;return {r:r,days:days,from:from,today:today,sig:r+":"+from+":"+today};}
+  function wkFetch(R){var A=G.api,jobs=[];
+    if(R.r==="week"||!A.range)(R.r==="week"?R.days:[]).forEach(function(d){GAMES.forEach(function(g){jobs.push(A.get(g+"/"+d).then(function(v){return {g:g,v:v||{}};},function(){return {g:g,v:{}};}));});});
+    if(R.r!=="week"&&A.range)GAMES.forEach(function(g){jobs.push(A.range(g,R.from,R.today).then(function(v){var o={};v=v||{};
         Object.keys(v).forEach(function(d){var day=v[d]||{};Object.keys(day).forEach(function(u){var x=day[u]||{},y=o[u];
           if(!y)o[u]={n:x.n,c:+x.c||0,s:+x.s||0,t:+x.t||0};else{y.c+=+x.c||0;y.s+=+x.s||0;y.t+=+x.t||0;y.n=x.n||y.n;}});});
         return {g:g,v:o};},function(){return {g:g,v:{}};}));});
-    Promise.all(jobs).then(function(res){if(sig!==LBR+":"+from+":"+today)return;var T={};
+    return Promise.all(jobs).then(function(res){var T={};
       res.forEach(function(r){Object.keys(r.v).forEach(function(u){var x=r.v[u]||{},p=r.g==="cw"?(+x.c||0):r.g==="dd"?Math.round((+x.s||0)/100):(+x.s||0),o=T[u]=T[u]||{u:u,n:x.n,s:0,cw:0,rr:0,pd:0,fk:0,lu:0,hl:0,dd:0,sg:0,rt:0,dt:0,t:0};o.s+=p;o[r.g]+=p;o.n=x.n||o.n;o.t+=+x.t||0;});});
       var L=Object.keys(T).map(function(u){return T[u];}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s||a.t-b.t;});
-      WK.sig=sig;WK.at=Date.now();WK.html=lbTable(L,["Cross","Krill","Connect","Drugle","Lineup","Recall","H/L","ICE","Total"],function(r){return [r.cw,r.dd,r.fk,r.pd,r.lu,r.rr,r.hl,r.sg+r.rt+r.dt,'<b>'+r.s+'</b>'];});
-      var el=$("wk-lb");if(el)el.innerHTML=WK.html;});}
+      var html=lbTable(L,["Cross","Krill","Connect","Drugle","Lineup","Recall","H/L","ICE","Total"],function(r){return [r.cw,r.dd,r.fk,r.pd,r.lu,r.rr,r.hl,r.sg+r.rt+r.dt,'<b>'+r.s+'</b>'];});
+      WKC[R.sig]=html;return html;});}
+  /* swap the table in one step with a quick fade, never blank */
+  function wkShow(html){var el=$("wk-lb");if(!el)return;el.classList.remove("wk-busy");if(el.innerHTML===html)return;
+    el.innerHTML=html;el.classList.remove("wk-in");void el.offsetWidth;el.classList.add("wk-in");}
+  /* show the saved board right away (or keep the old one, dimmed), then quietly load a fresh copy */
+  function weekLoad(){if(!G.api)return;var R=wkRange(LBR),el=$("wk-lb");
+    if(WKC[R.sig])wkShow(WKC[R.sig]);else if(el&&!/Loading/.test(el.textContent))el.classList.add("wk-busy");
+    wkGet(R).then(function(html){if(wkRange(LBR).sig===R.sig)wkShow(html);
+      /* small group, so load the other two ranges once in the background */
+      ["week","term","year"].forEach(function(r){var Q=wkRange(r);if(!WKC[Q.sig])wkGet(Q);});
+    }).catch(function(){var e=$("wk-lb");if(e)e.classList.remove("wk-busy");});}
+  /* switching range changes the header and the table in place, no full redraw */
+  function wkSwitch(v){LBR=v;S.set("igloo.range",v);var el=$("wk-lb"),box=el&&el.closest(".gc"),tw=termWeek();
+    if(!box){draw(true);return;}
+    box.querySelectorAll('[data-a="lbrange"]').forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===v));});
+    var t=box.querySelector(".gc-title"),sb=box.querySelector(".gc-sub");if(t)t.textContent=v==="week"?tw.title:v==="term"?tw.term:tw.year;if(sb)sb.textContent=v==="week"?tw.sub:v==="term"?tw.tSub:tw.ySub;
+    weekLoad(false);}
   function rangeSeg(){return '<div class="gc-tabs gc-range" role="group" aria-label="Leaderboard range">'+[["week","Week"],["term","Term"],["year","Year"]].map(function(r){
       return '<button data-a="lbrange" data-v="'+r[0]+'" aria-pressed="'+(LBR===r[0])+'">'+r[1]+'</button>';}).join("")+'</div>';}
 
@@ -4362,10 +4381,10 @@ h2.sec:first-child{margin-top:0}
   panel.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT"||b.disabled)return;act(b.getAttribute("data-a"),b.getAttribute("data-v"));});
   panel.addEventListener("input",function(e){if(e.target&&e.target.id==="ig-uname")G.nameDraft=e.target.value;});
   function act(a,v){
-    if(a==="lbrange"){if(/^(week|term|year)$/.test(v)&&v!==LBR){LBR=v;S.set("igloo.range",v);draw(true);}return;}
+    if(a==="lbrange"){if(/^(week|term|year)$/.test(v)&&v!==LBR)wkSwitch(v);return;}
     if(cwAct(a)||rrAct(a)||pdAct(a,v)||fkAct(a,v)||luAct(a,v)||hlAct(a,v)||ddAct(a)||ixAct(a,v))return;
     if(a==="retry"){G.view="boot";draw(true);enter();return;}
-    if(a==="back"){WK.sig="";G.view=G.name?"home":"name";draw(true);return;}
+    if(a==="back"){G.view=G.name?"home":"name";draw(true);return;}
     if(a==="savename")return saveName();
     if(a==="rename"){G.nameDraft=null;G.nameMsg="";G.view="name";draw(true);return;}
   }
@@ -4373,7 +4392,7 @@ h2.sec:first-child{margin-top:0}
     var n=(($("ig-uname")||{}).value||"").trim(),er=$("ig-nerr"),p=nameProblem(n);
     if(p){er.textContent=p;return;}
     if(G.busy)return;G.busy=true;er.textContent="";
-    saveProfile(n).then(function(){G.busy=false;G.nameDraft=null;G.view="home";WK.sig="";draw(true);}).catch(function(){G.busy=false;er.textContent="Couldn’t save right now. Try again in a moment.";});
+    saveProfile(n).then(function(){G.busy=false;G.nameDraft=null;G.view="home";draw(true);}).catch(function(){G.busy=false;er.textContent="Couldn’t save right now. Try again in a moment.";});
   }
   function enter(){
     if(G.api){G.view=G.name?(/^(cw|rr|pd|fk|lu|hl|dd|sg|rt|dt)$/.test(G.view)?G.view:"home"):"name";draw(true);return;}
