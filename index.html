@@ -505,6 +505,51 @@ h2.sec:first-child{margin-top:0}
 @media (max-width:520px){.subrows{grid-template-columns:1fr 1fr}.subrow{border-left:0;border-top:1px solid var(--rule)}.subrow:nth-child(even){border-left:1px solid var(--rule)}.subrow:nth-child(-n+2){border-top:0}}
 @media (max-width:520px){.links li.duo{grid-template-columns:minmax(0,1fr) 6rem}.links li.duo .altlink{padding:8px 10px}}
 /* Rx Links: even grid of one-line cells, thin lines between, short rows stretch to fill */
+.screen:has(#p-sources:not([hidden])){overflow:clip}.scsec{margin-top:20px}.scxh{margin:14px 0 0;font-size:.75rem;font-weight:600;color:var(--ink-2);letter-spacing:.02em}.scext{margin-top:6px}.scext .sctile{border-style:solid;background:transparent;text-decoration:none}.scext .sctile:hover{background:var(--accent-soft)}
+.sctiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.sctile{appearance:none;font:inherit;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;padding:9px 11px 10px;border-radius:10px;border:1px dashed var(--rule-2);background:var(--accent-soft);color:var(--ink);transition:border-color .15s,transform .15s}
+.sctile:hover{border-color:var(--accent)}
+.sctile:active{transform:scale(.98)}
+.sctile.on{border-style:solid;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.sctile .scr{align-self:flex-start;font-family:var(--mono);font-size:.6875rem;font-weight:600;line-height:1;padding:3px 6px;border-radius:4px;background:var(--screen);color:var(--accent);border:1px solid var(--rule-2);margin-bottom:5px}
+.sctile .scn{font-size:.875rem;font-weight:700;line-height:1.25}
+.sctile .scdd{font-size:.75rem;color:var(--ink-2);line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.scpanel{margin-top:10px;border:1px solid var(--accent);border-radius:12px;background:var(--screen);padding:14px 16px 12px;animation:wkin .2s ease}
+.schead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.schead h3{margin:0;font-size:1rem}
+.schead .scd{color:var(--ink-2);font-size:.8125rem;flex:1}
+.scbody{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.scform{display:flex;flex-direction:column;gap:6px;min-width:0}
+.scf{display:flex;align-items:center;gap:10px;font-size:.875rem;min-width:0}
+.sccb{padding:7px 10px;border:1px solid var(--rule-2);border-radius:8px;cursor:pointer}
+.sccb:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.sccb input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--accent)}
+.sccb .scl{flex:1;min-width:0}
+.scp{font-family:var(--mono);font-size:.75rem;font-weight:600;color:var(--accent)}
+.scsel,.scnum{flex-wrap:wrap;padding:4px 0}
+.scsel .scl,.scnum .scl{flex:0 0 100%;font-size:.8125rem;font-weight:600;color:var(--ink-2)}
+.scseg{display:flex;flex-wrap:wrap;gap:6px}
+.scrad .scseg{flex-direction:column;width:100%}
+.scopt{position:relative;cursor:pointer;padding:6px 11px;border:1px solid var(--rule-2);border-radius:8px;font-size:.8125rem;line-height:1.3}
+.scopt input{position:absolute;opacity:0;pointer-events:none}
+.scopt.on{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.scopt:has(input:focus-visible),.sccb:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:1px}
+.scin{display:flex;align-items:center;gap:6px}
+.scin input{width:7.5em;font:inherit;font-size:1rem;padding:7px 10px;color:var(--ink);border:1px solid var(--rule-2);border-radius:8px;background:var(--screen)}
+.scin input:focus{outline:none;border-color:var(--accent)}
+.scu{font-size:.8125rem;color:var(--ink-2)}
+.scside{position:sticky;top:8px}
+.scres{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:10px;background:var(--accent-soft);border-left:4px solid var(--rule-2)}
+.scres.t1{border-left-color:#2e9e5b}.scres.t2{border-left-color:#d08a1a}.scres.t3{border-left-color:#d64541}
+.scbig{font-family:var(--mono);font-size:2.25rem;font-weight:600;line-height:1;letter-spacing:-.02em}
+.scbig small{font-size:.8125rem;font-weight:500;margin-left:6px;color:var(--ink-2);letter-spacing:0}
+.scbig.sc0{color:var(--ink-2)}
+.scres.t1 .scbig{color:#2e9e5b}.scres.t2 .scbig{color:#d08a1a}.scres.t3 .scbig{color:#d64541}
+.scband{font-size:.875rem;font-weight:600;line-height:1.4}
+.scx{display:block;font-weight:400;color:var(--ink-2);margin-top:6px;font-size:.8125rem}
+.scnote{margin:12px 0 0;font-size:.8125rem;line-height:1.5;color:var(--ink-2)}
+@media (max-width:760px){.sctiles{grid-template-columns:repeat(2,minmax(0,1fr))}.scbody{grid-template-columns:1fr}.scside{position:sticky;top:6px;order:-1;z-index:2}.sctile .scdd{display:none}.sctile{padding:8px 10px}.scres{flex-direction:row;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}.scbig{font-size:1.75rem;flex:none}}
+@media (min-width:761px) and (max-width:1000px){.sctiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ldir{columns:3 220px;column-gap:14px;margin-top:16px}.ldsec{break-inside:avoid;margin:0 0 12px;display:inline-block;width:100%}.ldsec .sec{margin-top:6px}.ldl{list-style:none;margin:0;padding:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--screen)}.ldl li{display:flex;align-items:center;min-width:0}.ldl li+li{border-top:1px solid var(--rule)}.ldl li>a:first-child,.ldl li>span{flex:1;min-width:0;display:flex;align-items:center;gap:6px;padding:8px 11px;text-decoration:none;color:var(--link,#1d5fc2);font-weight:600;font-size:.875rem}.ldl .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.ldl li>a:first-child:hover{background:var(--hover,rgba(0,0,0,.03))}.ldl .bk{padding:8px 11px;color:var(--ink-3);text-decoration:none;font-size:.8125rem;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}.ldl li.off span{color:var(--ink-3)}.ldl .soon{font-weight:400;font-size:.75rem;color:var(--ink-3)}
 .links.lgrid{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
 .links.lgrid li{position:relative;flex:1 1 calc(50% - 1px);min-width:0;background:var(--screen);border:0}
@@ -988,6 +1033,9 @@ h2.sec:first-child{margin-top:0}
     {id:"insulin",g:"Endocrine",n:"Insulin Prescription Tool",d:"Starting and titrating insulin, with the form.",u:"https://www.diabetes.ca/for-professionals/reduce-complications/insulin-prescription-tool",k:"insulin basal bolus titration prescription"},
     {id:"loewen",g:"Endocrine",n:"Loewen one-pagers",d:"Sodium &amp; water, thyroid and more: published by the UBC faculty member who wrote them.",u:"https://www.peterloewen.com/1-pagers",k:"loewen sodium water hyponatremia thyroid electrolyte one pager ubc"},
     {id:"bcrenal",g:"Kidney",n:"BC Renal: pharmacy &amp; formulary",d:"Provincial renal protocols, formulary, CKD anemia management.",u:"https://www.bcrenal.ca/health-professionals/clinical-resources/pharmacy-formulary",k:"bc renal ckd dialysis anemia esa iron formulary kidney egfr"},
+    {id:"hdanemia",g:"Kidney",n:"BC Renal: hemodialysis anemia protocol",d:"ESA and IV iron dose changes by hemoglobin and iron levels, for patients on dialysis.",u:"https://www.bcrenal.ca/resource-gallery/Documents/Hemodialysis_Anemia_Management_Protocol.pdf",k:"bc renal hemodialysis dialysis anemia protocol esa darbepoetin epoetin iron sucrose hemoglobin tsat ferritin"},
+    {id:"ckdanemia",g:"Kidney",n:"BC Renal: CKD anemia protocol (not on dialysis)",d:"Hemoglobin targets, ESA dosing and iron checks for CKD patients not on dialysis.",u:"https://www.bcrenal.ca/resource-gallery/Documents/CKD_Non-Dialysis-Anemia_Management_Protocol.pdf",k:"bc renal ckd non dialysis anemia protocol esa darbepoetin iron hemoglobin tsat ferritin kidney"},
+    {id:"sparcabout",g:"Cardiovascular",n:"SPARCtool guide (Loewen lab)",d:"What SPARCtool is and how to use it, from the pharmacist who built it.",u:"https://www.peterloewen.com/sparctool",k:"sparctool sparc loewen atrial fibrillation af stroke bleeding anticoagulant guide how to"},
     {id:"equi",g:"Pain &amp; deprescribing",n:"BC equianalgesic table",d:"The provincial morphine equivalence table.",u:"https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/palliative2_-_pain_equianalgesic.pdf",k:"equianalgesic opioid conversion morphine equivalent fentanyl rotation palliative"},
     {id:"palliative",g:"Pain &amp; deprescribing",n:"BC palliative symptom management",d:"Pain and symptom management guidance.",u:"https://www2.gov.bc.ca/assets/gov/health/practitioner-pro/bc-guidelines/palliative2.pdf",k:"palliative pain symptom cancer opioid"},
     {id:"deprescribe",g:"Pain &amp; deprescribing",n:"Deprescribing.org algorithms",d:"PPI, benzodiazepine, antipsychotic, antihyperglycemic, cholinesterase.",u:"https://deprescribing.org/resources/deprescribing-guidelines-algorithms/",k:"deprescribing ppi benzodiazepine bzra antipsychotic taper elderly dementia"},
@@ -4422,26 +4470,132 @@ h2.sec:first-child{margin-top:0}
       (pinned?'<button class="btn sm" data-up="'+i+'"'+(i===0?' disabled':'')+' aria-label="Move up">↑</button><button class="btn sm" data-dn="'+i+'"'+(i===n-1?' disabled':'')+' aria-label="Move down">↓</button><button class="btn sm" data-unpin="'+esc(r.id)+'">'+(r.own?'Delete':'Unpin')+'</button>'
              :'<button class="btn sm" data-pin="'+esc(r.id)+'">+ Pin</button>')+'</span></li>';
   }
+  /* ---- scores & calculators (ICE Shelf). Worked out right here, nothing is sent anywhere ---- */
+  var CALCS=[
+    {id:"chads65",n:"CHADS-65",r:"OAC?",d:"AF: who gets an anticoagulant (CCS algorithm)",
+      f:[["age","cb","Age 65 or older"],["st","cb","Prior stroke or TIA"],["htn","cb","Hypertension"],["hf","cb","Heart failure"],["dm","cb","Diabetes"],["cad","cb","Coronary or peripheral artery disease"]],
+      calc:function(v){var c=v.st||v.htn||v.hf||v.dm;
+        if(v.age)return {big:"OAC",band:"Age 65 or older: oral anticoagulant",tone:3};
+        if(c)return {big:"OAC",band:"A CHADS₂ risk factor (stroke/TIA, hypertension, heart failure, diabetes): oral anticoagulant",tone:3};
+        if(v.cad)return {big:"APT",band:"Only coronary or peripheral artery disease: antiplatelet (e.g. ASA 81 mg daily), not an OAC",tone:2};
+        return {big:"None",band:"Under 65 with none of these: no antithrombotic. Reassess every year",tone:1};},
+      note:"Work down in order and stop at the first yes. A DOAC is preferred over warfarin, except with a mechanical valve or moderate to severe mitral stenosis. It tells you who to have the anticoagulant talk with; the choice is still shared."},
+    {id:"vasc",n:"CHA₂DS₂-VASc",r:"0–9",d:"AF: yearly stroke risk",
+      f:[["age","sel","Age",[["Under 65",0],["65–74",1],["75+",2]]],["sex","sel","Sex",[["Male",0],["Female",1]]],
+         ["hf","cb","Congestive heart failure",1],["htn","cb","Hypertension",1],["dm","cb","Diabetes",1],["st","cb","Prior stroke, TIA or thromboembolism",2],["vas","cb","Vascular disease (prior MI, PAD, aortic plaque)",1]],
+      sum:1,band:function(s){var r=[0.7,1.7,3.5,5.4,7.3,9.2,11,12.9,14.8,16.6][s];return {band:"About "+r+"% stroke risk per year (with no anticoagulant)",tone:s>=2?3:s===1?2:1};},
+      note:"In Canada, CHADS-65 decides who gets an anticoagulant. This score puts a number on the stroke risk, for example when you use SPARCtool."},
+    {id:"hasbled",n:"HAS-BLED",r:"0–9",d:"Bleeding risk on an anticoagulant",
+      f:[["h","cb","Uncontrolled hypertension (systolic over 160)",1],["k","cb","Abnormal kidney function (dialysis, transplant, SCr 200 µmol/L or more)",1],["l","cb","Abnormal liver function (cirrhosis, or bilirubin over 2× and AST/ALT/ALP over 3× normal)",1],
+         ["s","cb","Prior stroke",1],["b","cb","Bleeding history or tendency (e.g. anemia)",1],["inr","cb","Labile INR (time in range under 60%)",1],["e","cb","Elderly (over 65)",1],
+         ["d","cb","Antiplatelet or NSAID (yes, ASA counts)",1],["a","cb","Alcohol, 8 or more drinks a week",1]],
+      sum:1,band:function(s){return s>=3?{band:"High bleeding risk. Fix what you can and follow up more often",tone:3}:{band:"Lower bleeding risk",tone:1};},
+      note:"A high score is not a reason by itself to withhold an anticoagulant. Bleeding risk changes over time, so recheck the fixable parts: blood pressure, INR control, antiplatelets, NSAIDs or SSRIs, alcohol, anemia."},
+    {id:"fager",n:"Fagerström",r:"0–10",d:"Smoking: nicotine dependence",
+      f:[["q1","sel","1. First cigarette after waking",[["After 60 min",0],["31–60 min",1],["6–30 min",2],["Within 5 min",3]]],
+         ["q2","sel","2. Hard not to smoke where it’s not allowed?",[["No",0],["Yes",1]]],
+         ["q3","sel","3. Hardest cigarette to give up",[["Any other",0],["First one in the morning",1]]],
+         ["q4","sel","4. Cigarettes per day",[["10 or less",0],["11–20",1],["21–30",2],["31+",3]]],
+         ["q5","sel","5. Smokes more in the morning than the rest of the day?",[["No",0],["Yes",1]]],
+         ["q6","sel","6. Smokes even when sick in bed most of the day?",[["No",0],["Yes",1]]]],
+      sum:1,band:function(s,v){var h=(v.q1||0)+(v.q4||0);return {band:(s<5?"Low":s===5?"Moderate":s<=7?"High":"Very high")+" nicotine dependence"+(s>=6?". Plan on medication":""),tone:s>=6?3:s===5?2:1,
+        extra:"Heaviness of Smoking Index (questions 1 and 4 only): <b>"+h+"</b>/6, "+(h<=2?"low":h<=4?"moderate":"high")+"."};},
+      note:"The sooner the first cigarette and the more per day, the more dependent. Those two answers also guide the starting NRT dose. Everyone who smokes should get counselling, with medication too when they’re ready."},
+    {id:"pack",n:"Pack-years",r:"#",d:"Smoking history",
+      f:[["cpd","num","Cigarettes per day","",0,200],["yrs","num","Years smoked","",0,90]],
+      calc:function(v){if(!(v.cpd>0)||!(v.yrs>0))return null;var p=v.cpd/20*v.yrs;
+        return {big:scFmt(p,1),unit:"pack-years",band:p>=20?"20 or more: screen for COPD with spirometry, even without symptoms":"Under 20",tone:p>=20?3:1,extra:v.cpd/20===1?"":"That’s "+scFmt(v.cpd/20,2)+" packs a day."};},
+      note:"Pack-years = packs per day × years smoked (1 pack = 20 cigarettes). COPD before age 65 with under 20 pack-years: think alpha-1 antitrypsin deficiency."},
+    {id:"bmi",n:"BMI",def:{u:"m",uw:"m"},r:"kg/m²",d:"Body mass index and waist",
+      f:[["u","sel","Units",[["cm, kg","m"],["in, lb","i"]]],["ht","num","Height","cm|in",0,300],["wt","num","Weight","kg|lb",0,700],["sex","sel","Sex (for waist)",[["Male","M"],["Female","F"]]],["wc","num","Waist (optional)","cm|in",0,300]],
+      calc:function(v){var im=v.u==="i",h=(v.ht||0)*(im?2.54:1)/100,w=(v.wt||0)*(im?0.45359237:1);if(!(h>0.5)||!(w>2))return null;var b=w/(h*h),
+          c=b<18.5?["Underweight",2]:b<25?["Healthy weight",1]:b<30?["Overweight",2]:b<35?["Obesity class I",3]:b<40?["Obesity class II",3]:["Obesity class III",3],
+          wc=(v.wc||0)*(im?2.54:1),lim=v.sex==="F"?88:102,x="";
+        if(wc>0)x="Waist "+scFmt(wc,0)+" cm: "+(wc<lim?"under":"at or over")+" the "+lim+" cm target"+(v.sex==="F"?" for women":v.sex==="M"?" for men":"")+".";
+        return {big:scFmt(b,1),unit:"kg/m²",band:c[0],tone:c[1],extra:x};},
+      note:"Healthy BMI is 18.5 to 24.9. Waist target: under 102 cm for men and under 88 cm for women. For a patient who is overweight with hypertension, aim to lose 4 kg or more."},
+    {id:"crcl",n:"CrCl",r:"mL/min",d:"Cockcroft-Gault kidney function",
+      f:[["age","num","Age","years",1,120],["wt","num","Weight","kg",1,400],["scr","num","Serum creatinine","µmol/L",1,3000],["sex","sel","Sex",[["Male","M"],["Female","F"]]]],
+      calc:function(v){if(!(v.age>0)||!(v.wt>0)||!(v.scr>0)||!v.sex)return null;var c=(140-v.age)*v.wt*(v.sex==="F"?1.04:1.23)/v.scr;
+        return {big:scFmt(Math.max(c,0),0),unit:"mL/min",band:c>50?"Over 50: full DOAC doses":c>=30?"30 to 49: edoxaban 30, rivaroxaban 15, consider dabigatran 110 (apixaban stays 5)":c>=15?"15 to 29: little data, check each drug":"Under 15",tone:c>50?1:c>=30?2:3};},
+      note:"CrCl = (140 − age) × weight (kg) × K ÷ SCr (µmol/L); K = 1.23 for men and 1.04 for women. Apixaban drops to 2.5 mg twice daily only with 2 of: age 80+, weight 60 kg or less, SCr 133 or more."},
+    {id:"curb",n:"CURB-65",r:"0–5",d:"Pneumonia: where to treat",
+      f:[["c","cb","New confusion",1],["u","cb","Urea over 7 mmol/L",1],["r","cb","Breathing 30 or more a minute",1],["b","cb","Systolic under 90 or diastolic 60 or less",1],["a","cb","Age 65 or older",1]],
+      sum:1,band:function(s,v){var crb=s-(v.u?1:0);return {band:s<=1?"Low risk: usually treat at home":s===2?"Moderate risk: think about hospital, or close follow-up at home":"High risk: hospital, and think ICU at 4 to 5",tone:s<=1?1:s===2?2:3,
+        extra:"CRB-65 (no urea needed): <b>"+crb+"</b>/4."};},
+      note:"Predicts the chance of dying: about 0.6% at 0 up to 57% at 5. Without bloodwork, use CRB-65, the same score minus urea."},
+    {id:"centor",n:"Centor",r:"−1–5",d:"Sore throat: test for strep? (McIsaac)",
+      f:[["t","cb","Temperature over 38°C",1],["c","cb","No cough",1],["n","cb","Swollen, tender front neck nodes",1],["x","cb","Swollen tonsils or exudate",1],["age","sel","Age",[["3–14",1],["15–44",0],["45+",-1]]]],
+      sum:1,band:function(s){return s>=3?{band:"Test (throat culture or rapid antigen test). Antibiotic only if it’s positive",tone:3}:{band:"Don’t routinely test. Likely viral: treat the symptoms",tone:1};},
+      note:"In adults, a score of 3 means about a 28 to 35% chance of strep and 4 means about 51 to 53%. Don’t test children under 3."},
+    {id:"mmrc",n:"mMRC",r:"0–4",d:"COPD: how breathless",
+      f:[["g","rad","Pick one",[["Only with hard exercise",0],["Hurrying on flat ground or up a slight hill",1],["Slower than people their age, or stops at their own pace",2],["Stops after about 100 m or a few minutes on flat ground",3],["Too breathless to leave the house, or while dressing",4]]]],
+      sum:1,band:function(s,v){if(v.g==null)return null;return s>=2?{band:"High symptom burden (same as CAT 10 or more): LAMA/LABA",tone:3}:{band:"Lower symptom burden: LAMA or LABA alone if lung function is only mildly reduced",tone:1};},
+      note:"Grade 2 or more counts as high symptoms in the Canadian (CTS) COPD guideline. Use it again at follow-ups to see if treatment is helping."}
+  ];
+  /* calculators that live on other sites: same tile family, opens a new tab */
+  var XCALCS=[
+    {n:"Framingham (CCS)",r:"10-yr %",d:"CV risk and heart age, Canadian version",u:"https://ccs.ca/frs/"},
+    {n:"CVD decision aid",r:"5/10-yr %",d:"CV risk, then how each treatment changes it",u:"https://decisionaid.ca/cvd/"},
+    {n:"SPARCtool",r:"AF",d:"Stroke and bleeding risk on each AF drug",u:"https://www.sparctool.com/"},
+    {n:"FRAX",r:"10-yr %",d:"Osteoporosis fracture risk (choose Canada)",u:"https://www.fraxplus.org/calculation-tool"}
+  ];
+  var SCX=null,SCV={};
+  function scDef(c){var o={};if(c.def)for(var k in c.def)o[k]=c.def[k];return o;}
+  function scFmt(n,d){var s=(+n).toFixed(d);return d?s.replace(/\.?0+$/,""):s;}
+  function scUnit(u,v){if(!u)return "";var p=u.split("|");return p.length>1&&v.u==="i"?p[1]:p[0];}
+  function scField(c,f,v){var k=f[0],t=f[1],id="sc-"+c.id+"-"+k;
+    if(t==="cb")return '<label class="scf sccb"><input type="checkbox" data-sc="'+k+'"'+(v[k]?" checked":"")+'><span class="scl">'+f[2]+'</span>'+(f[3]?'<span class="scp">+'+f[3]+'</span>':'')+'</label>';
+    if(t==="num")return '<label class="scf scnum" for="'+id+'"><span class="scl">'+f[2]+'</span><span class="scin"><input id="'+id+'" type="number" inputmode="decimal" min="'+f[4]+'" max="'+f[5]+'" step="any" data-sc="'+k+'" value="'+(v[k]!=null?v[k]:"")+'">'+(f[3]?'<span class="scu" data-scu="'+k+'">'+scUnit(f[3],v)+'</span>':'')+'</span></label>';
+    var opts=f[3].map(function(o,i){var on=v[k]===o[1];return '<label class="scopt'+(on?" on":"")+'"><input type="radio" name="'+id+'" data-sc="'+k+'" data-i="'+i+'"'+(on?" checked":"")+'><span>'+o[0]+'</span></label>';}).join("");
+    return '<div class="scf scsel'+(t==="rad"?" scrad":"")+'" role="radiogroup" aria-label="'+attr(f[2])+'"><span class="scl">'+f[2]+'</span><span class="scseg">'+opts+'</span></div>';}
+  function scRun(c){var v=SCV[c.id]||{},r;
+    if(c.sum){var s=0;c.f.forEach(function(f){if(f[1]==="cb"&&v[f[0]])s+=f[3];else if(f[1]!=="cb"&&typeof v[f[0]]==="number")s+=v[f[0]];});r=c.band(s,v);if(r)r.big=String(s).replace("-","−");}
+    else r=c.calc(v);
+    return r;}
+  function scOut(c){var r=scRun(c);
+    if(!r)return '<div class="scres"><span class="scbig sc0">–</span><span class="scband">Fill in the boxes</span></div>';
+    return '<div class="scres t'+r.tone+'"><span class="scbig">'+r.big+(r.unit?'<small>'+r.unit+'</small>':'')+'</span><span class="scband">'+r.band+(r.extra?'<span class="scx">'+r.extra+'</span>':'')+'</span></div>';}
+  function scPanel(){var c=CALCS.filter(function(x){return x.id===SCX;})[0];if(!c)return "";var v=SCV[c.id]=SCV[c.id]||scDef(c);
+    return '<div class="scpanel" id="scpanel" data-calc-panel="'+c.id+'"><div class="schead"><h3>'+c.n+'</h3><span class="scd">'+c.d+'</span><button class="btn sm" data-screset>Clear</button></div>'+
+      '<div class="scbody"><div class="scform">'+c.f.map(function(f){return scField(c,f,v);}).join("")+'</div><div class="scside" aria-live="polite">'+scOut(c)+'</div></div>'+
+      '<p class="scnote">'+c.note+'</p></div>';}
+  function scBlock(){return '<h2 class="sec scsec">Scores &amp; calculators</h2><div class="sctiles" role="list">'+CALCS.map(function(c){
+      return '<button class="sctile'+(SCX===c.id?" on":"")+'" role="listitem" data-calc="'+c.id+'" aria-expanded="'+(SCX===c.id)+'"><span class="scr">'+c.r+'</span><span class="scn">'+c.n+'</span><span class="scdd">'+c.d+'</span></button>';}).join("")+'</div>'+scPanel()+'<div class="scxh">Online calculators</div><div class="sctiles scext" role="list">'+XCALCS.map(function(c){return '<a class="sctile" role="listitem" href="'+c.u+'" target="_blank" rel="noopener"><span class="scr">'+c.r+' ↗</span><span class="scn">'+c.n+'</span><span class="scdd">'+c.d+'</span></a>';}).join('')+'</div>';}
+  function scInput(e){var el=e.target,k=el&&el.getAttribute&&el.getAttribute("data-sc"),p=el&&el.closest&&el.closest("[data-calc-panel]");if(!k||!p)return;
+    var c=CALCS.filter(function(x){return x.id===p.getAttribute("data-calc-panel");})[0],v=SCV[c.id],f=c.f.filter(function(x){return x[0]===k;})[0];
+    if(f[1]==="cb")v[k]=el.checked;else if(f[1]==="num"){v[k]=el.value===""?null:parseFloat(el.value);}
+    else{v[k]=f[3][+el.getAttribute("data-i")][1];p.querySelectorAll('input[data-sc="'+k+'"]').forEach(function(x){x.parentNode.classList.toggle("on",x.checked);});
+      if(k==="u"&&c.id==="bmi"&&v.uw!==v.u){var L=v.u==="i"?1/2.54:2.54,W=v.u==="i"?1/0.45359237:0.45359237;
+        [["ht",L],["wt",W],["wc",L]].forEach(function(q){if(typeof v[q[0]]==="number"){v[q[0]]=Math.round(v[q[0]]*q[1]*10)/10;var i=p.querySelector('input[data-sc="'+q[0]+'"]');if(i)i.value=v[q[0]];}});}
+      if(k==="u")v.uw=v.u;
+      if(k==="u")p.querySelectorAll("[data-scu]").forEach(function(s){var ff=c.f.filter(function(x){return x[0]===s.getAttribute("data-scu");})[0];s.textContent=scUnit(ff[3],v);});}
+    p.querySelector(".scside").innerHTML=scOut(c);}
+  refList.addEventListener("input",scInput);refList.addEventListener("change",scInput);
+  refList.addEventListener("click",function(e){var t=e.target.closest("[data-calc]");
+    if(t){SCX=SCX===t.getAttribute("data-calc")?null:t.getAttribute("data-calc");drawRefs();var p=document.getElementById("scpanel");if(p&&p.scrollIntoView&&p.getBoundingClientRect().bottom>innerHeight)p.scrollIntoView({block:"nearest",behavior:"smooth"});return;}
+    if(e.target.closest("[data-screset]")){SCV[SCX]=null;drawRefs();}});
   function drawRefs(){
     var P=pinState(),pinned=P.ids.map(function(id){return refById(id,P);}).filter(Boolean);
     var groups=[];REFS.forEach(function(r){if(P.ids.indexOf(r.id)<0&&groups.indexOf(r.g)<0)groups.push(r.g);});
-    if(grp&&grp!=="Pinned"&&!groups.some(function(g){return plain(g)===grp;}))grp="";
-    chipsEl.innerHTML='<button data-g="" aria-pressed="'+(grp==="")+'">All</button><button data-g="Pinned" aria-pressed="'+(grp==="Pinned")+'">Pinned</button>'+
+    if(grp&&grp!=="Pinned"&&grp!=="Scores"&&!groups.some(function(g){return plain(g)===grp;}))grp="";
+    chipsEl.innerHTML='<button data-g="" aria-pressed="'+(grp==="")+'">All</button><button data-g="Pinned" aria-pressed="'+(grp==="Pinned")+'">Pinned</button>'+'<button data-g="Scores" aria-pressed="'+(grp==="Scores")+'">Scores</button>'+
       groups.map(function(g){return '<button data-g="'+esc(plain(g))+'" aria-pressed="'+(grp===plain(g))+'">'+g+'</button>';}).join("");
-    var h='<div class="pinhead"><h2 class="sec">Pinned</h2><button class="btn sm'+(redit?' primary':'')+'" id="redit">'+(redit?'Done':'Customize')+'</button></div>';
+    var h=grp==="Scores"?'':'<div class="pinhead"><h2 class="sec">Pinned</h2><button class="btn sm'+(redit?' primary':'')+'" id="redit">'+(redit?'Done':'Customize')+'</button></div>';
     if(!grp||grp==="Pinned"){
       h+=pinned.length?'<ul class="links'+(redit?'':' lgrid')+'">'+pinned.map(function(r,i){return redit?editRow(r,true,i,pinned.length):gridCells(r);}).join("")+'</ul>':'<p class="empty">Nothing pinned yet. Tap Customize, then <b>+ Pin</b> on any link.</p>';
       if(redit)h+='<div class="addown"><p class="lbl">Add your own link</p><div class="frow"><input id="own-n" class="finput" type="text" placeholder="Name (e.g. Canvas: PHRM 211)" maxlength="60" aria-label="Link name"><input id="own-u" class="finput" type="url" placeholder="https://…" aria-label="Link address"></div>'+
         '<div class="btnrow" style="justify-content:flex-start;margin-top:8px"><button class="btn primary" id="own-add">Add</button><button class="btn" id="rreset">'+(rresetArm?'Tap again to reset':'Reset to default')+'</button></div>'+
         '<p class="hintline" id="own-msg">Saved in this browser. Reset brings back the default list.</p></div>';
     }
+    if(!redit&&(!grp||grp==="Scores"))h+=scBlock();
     /* "All" view: every other section as a compact list, flowing into columns so it all fits on about one screen. A chip still opens one section as the full grid */
     if(!grp&&!redit)h+='<div class="ldir">'+groups.map(function(g){return '<section class="ldsec"><h2 class="sec">'+g+'</h2><ul class="ldl">'+REFS.filter(function(r){return r.g===g&&P.ids.indexOf(r.id)<0;}).map(dirRow).join("")+'</ul></section>';}).join("")+'</div>';
     else h+=groups.filter(function(g){return !grp||plain(g)===grp;}).map(function(g){
       return '<h2 class="sec">'+g+'</h2><ul class="links'+(redit?'':' lgrid')+'">'+REFS.filter(function(r){return r.g===g&&P.ids.indexOf(r.id)<0;}).map(function(r){return redit?editRow(r,false):gridCells(r);}).join("")+'</ul>';
     }).join("");
     refList.innerHTML=h;
-    document.getElementById("redit").addEventListener("click",function(){redit=!redit;rresetArm=false;drawRefs();});
+    var re=document.getElementById("redit");if(re)re.addEventListener("click",function(){redit=!redit;rresetArm=false;drawRefs();});
     if(!redit)return;
     var mv=function(i,d){var j=i+d;if(j<0||j>=P.ids.length)return;var t=P.ids[i];P.ids[i]=P.ids[j];P.ids[j]=t;savePins(P);drawRefs();};
     refList.querySelectorAll("[data-up]").forEach(function(b){b.addEventListener("click",function(){mv(+b.getAttribute("data-up"),-1);});});
