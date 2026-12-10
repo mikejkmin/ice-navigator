@@ -331,6 +331,24 @@
 @media (max-width:440px){.gc-wr{display:none}.gc-felt{padding:10px 8px 12px}.gc-felt:before{inset:4px}.gc-lb{font-size:.8125rem}.gc-lb td,.gc-lb th{padding-left:5px;padding-right:5px}.gc-lb th{font-size:.625rem;letter-spacing:.05em}.gc-lb th.gc-rk,.gc-lb td.gc-rk{width:2.4rem}.gc-lb .n{width:2.5rem}.gc-lb th.n:last-child,.gc-lb td.n:last-child{width:4rem}.gc-medal{min-width:1.45rem;height:1.45rem;font-size:.75rem}}
 
 #wk-lb{transition:opacity .18s ease}#wk-lb.wk-busy{opacity:.45}#wk-lb.wk-in{animation:wkin .22s ease}@keyframes wkin{from{opacity:.4}to{opacity:1}}@media (prefers-reduced-motion:reduce){#wk-lb.wk-in{animation:none}}.gc-range{margin-top:10px}
+.ig-bonus{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,#f6d365,#fda085);color:#3b2300;box-shadow:0 2px 10px rgba(253,160,133,.35);animation:igbx 2.4s ease-in-out infinite alternate}.ig-bonus b{font-size:.9375rem;letter-spacing:.01em}.ig-bonus span{font-size:.8125rem}.ig-bonus.soon{background:var(--accent-soft);color:var(--ink);box-shadow:none;animation:none;border:1px dashed var(--accent)}@keyframes igbx{from{filter:saturate(1)}to{filter:saturate(1.25) brightness(1.04)}}@media (prefers-reduced-motion:reduce){.ig-bonus{animation:none}}
+.hof-btn{border-color:#c9962c;color:#7a4f12;background:linear-gradient(180deg,#fff7e3,#f3dfae)}
+.hof-wall{padding:14px 12px 16px;background:linear-gradient(180deg,#3b2312,#2a180b);color:#f6e7c8}
+.hof-yr+.hof-yr{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,220,170,.18)}
+.hof-yr h3{margin:0 0 10px;text-align:center;font:400 1.25rem/1 "Times New Roman",Times,Georgia,serif;letter-spacing:.06em;color:#f3d48a}
+.hof-terms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hof-pl{padding:10px 12px;border-radius:8px;background:linear-gradient(180deg,#f2d27a 0%,#d9a93f 48%,#c4902a 100%);color:#3a2405;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.45);text-align:center}
+.hof-pl.soon{background:rgba(255,255,255,.06);color:#d8c29a;box-shadow:inset 0 0 0 1px rgba(255,220,170,.22)}
+.hof-pl p{margin:0}
+.hof-lb{font:700 .625rem/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:4px!important}
+.hof-1{font:400 1.25rem/1.25 "Times New Roman",Times,Georgia,serif}
+.hof-1 .hof-n{font-weight:700}
+.hof-s{font:600 .75rem/1 system-ui,sans-serif;opacity:.75}
+.hof-pl .gc-py{background:rgba(58,36,5,.15)}
+.hof-rest{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:4px!important;font-size:.8125rem}
+.hof-rec{display:flex;flex-direction:column;gap:2px;margin-top:8px!important;padding-top:6px;border-top:1px solid rgba(58,36,5,.2);font-size:.75rem}
+.hof-wait{font-size:.8125rem;font-style:italic}
+@media (max-width:480px){.hof-terms{grid-template-columns:1fr}}
 .gc-sub{text-align:center;margin:-6px 0 0;font:600 .6875rem/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8cfae;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
 .gc-felt .gc-empty:first-child{margin-top:4px}
 .gc-foot{position:relative;margin:8px 2px 0;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.85);text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.3)}
@@ -986,8 +1004,12 @@ h2.sec:first-child{margin-top:0}
     {id:"antibiogram",g:"General",n:"Firstline",d:"Antibiograms",u:"https://app.firstline.org/en/locations",
       sub:[["Vancouver Coastal Health","https://app.firstline.org/en/clients/741-vancouver-coastal-health/teams"],["BC Children’s Hospital","https://app.firstline.org/en/clients/38-bc-childrens-hospital/teams"],["BC Women’s Hospital","https://app.firstline.org/en/clients/39-bc-womens-hospital/teams"],["Providence Health Care","https://app.firstline.org/en/clients/2-providence/teams"],["Azar Lab (addiction)","https://www.azarlab.com/firstline"]],k:"firstline antibiogram susceptibility sensitivity local resistance antimicrobial stewardship guidelines hospital health authority"},
     {id:"vhtools",g:"General",n:"VCH Prescribing Tools",d:"Vancouver Acute Pharmaceutical Sciences dosing charts: renal dosing, vancomycin, opioid conversions, electrolytes",u:"https://www.vhpharmsci.com/prescribing-tools",k:"vch vgh vancouver acute pharmaceutical sciences prescribing tools dosing charts vancomycin renal creatinine clearance equianalgesic opioid potassium ace inhibitor comparison"},
+    {id:"drugbank",g:"General",n:"DrugBank",d:"Mechanism of action, targets and pharmacology for almost any drug. Free account needed.",u:"https://go.drugbank.com/",lg:"Free acct",k:"drugbank drug bank mechanism of action moa target pharmacology pharmacokinetics"},
+    {id:"labbook",g:"UBC Library",n:"Lab results textbook",d:"Interpreting lab values, from first year. UBC ebook.",u:"https://ebookcentral.proquest.com/lib/ubc/reader.action?c=UERG&docID=4865310&ppg=1",cwl:1,k:"lab labs laboratory values results interpretation textbook ebook proquest electrolytes cbc creatinine liver"},
+    {id:"gina",g:"General",n:"GINA asthma report",d:"Global Strategy for Asthma Management, 2025 full report (Nov 2025 update).",u:"https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf",alt:"https://ginasthma.org/reports/",altd:"All GINA reports, including the newest year and the summary guide",k:"gina asthma global initiative strategy report summary guide ics formoterol mart steps"},
     {id:"bccdc",g:"Infectious diseases",n:"BCCDC Communicable Disease Manual",d:"Provincial guidance including the immunization chapter.",u:"http://www.bccdc.ca/health-professionals/clinical-resources/communicable-disease-control-manual",k:"bccdc communicable disease immunization vaccine sti tb provincial"},
     {id:"betalactam",g:"Infectious diseases",n:"BCCDC beta-lactam allergy toolkit",d:"Cross-reactivity and delabelling: BC's own guidance.",u:"https://www.bccdc.ca/Documents/PACE%20Beta-lactam%20Allergy%20Delabeling%20Toolkit.pdf",k:"beta lactam penicillin cephalosporin allergy cross reactivity delabel"},
+    {id:"amrdash",g:"Infectious diseases",n:"BCCDC antimicrobial resistance dashboard",d:"BC resistance data. Pick the Antibiogram tab at the top.",u:"https://reporting.bccdc.ca/amr_dashboard/",k:"bccdc antimicrobial resistance dashboard antibiogram amr utilization susceptibility bc"},
     {id:"drugsint",g:"Infectious diseases",n:"Drugs.com interaction checker",d:"Quick second opinion on a pair.",u:"https://www.drugs.com/drug_interactions.html",k:"interaction checker drug pair"},
     {id:"recalls",g:"Infectious diseases",n:"Health Canada recalls &amp; alerts",d:"Advisories, recalls, shortages.",u:"https://recalls-rappels.canada.ca/en",k:"recall shortage advisory safety health canada"},
     {id:"ccs",g:"Cardiovascular",n:"CCS Pocket Guides",d:"AF, heart failure, lipids, antiplatelet: pocket versions.",u:"https://ccs.ca/pocket-guides/",k:"ccs cardiology pocket atrial fibrillation heart failure lipid dyslipidemia antiplatelet"},
@@ -1011,8 +1033,12 @@ h2.sec:first-child{margin-top:0}
     {id:"formulary",g:"Pharmacist Practice &amp; Regulations",n:"PharmaCare Formulary Search",d:"Is it covered, and under which plan?",u:"https://pharmacareformularysearch.gov.bc.ca",k:"pharmacare formulary coverage covered benefit plan cost"},
     {id:"sa",g:"Pharmacist Practice &amp; Regulations",n:"Special Authority",d:"Criteria and forms when the formulary says no.",u:"https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/pharmacare/programs/special-authority",k:"special authority criteria form coverage exception"},
     {id:"drugsearch",g:"Pharmacist Practice &amp; Regulations",n:"DrugSearch.ca",d:"Faster way to see if a drug is covered or needs Special Authority. Choose Pharmacist when it asks.",u:"https://www.drugsearch.ca/",k:"drugsearch drug search coverage covered special authority sa pharmacare formulary benefit"},
+    {id:"planwotc",g:"Pharmacist Practice &amp; Regulations",n:"Plan W OTC drug list",d:"OTCs covered 100% for First Nations Health Benefits (Plan W) clients.",u:"https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/pharmacare/pharmacies/fnhb-plan-w-otc-drugs",k:"plan w otc over the counter first nations fnha coverage covered pharmacare formulary"},
+    {id:"planwpins",g:"Pharmacist Practice &amp; Regulations",n:"Plan W non-drug OTC PINs",d:"PINs for supplies like spacers, lancets and alcohol swabs under Plan W.",u:"https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/pharmacare/pharmacies/product-identification-numbers/plan-w-non-drug-otc-benefits",k:"plan w pin pins non drug otc supplies spacer lancet alcohol swab syringe first nations fnha coverage"},
+    {id:"nihb",g:"Pharmacist Practice &amp; Regulations",n:"NIHB Drug Benefit List",d:"Federal coverage for First Nations and Inuit clients (Express Scripts).",u:"https://nihb-ssna.express-scripts.ca/en/0205140506092019/16/160407",k:"nihb non insured health benefits drug benefit list dbl express scripts esi first nations inuit federal coverage formulary"},
     {id:"lcardp",g:"Pharmacist Practice &amp; Regulations",n:"Reference Drug Program (RDP)",d:"PharmaCare reference pricing",u:"https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/pharmacare/programs/reference-drug-program",k:"lca rdp spreadsheet reference drug program low cost alternative price pharmacare"},
     {id:"dsr",g:"Pharmacist Practice &amp; Regulations",n:"BC Drug Schedules Regulation",d:"Drug schedules (I, IA, II, III, IV)",u:"https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/9_98",k:"schedule drug schedules regulation dsr bylaws law"},
+    {id:"rxreg",g:"Pharmacist Practice &amp; Regulations",n:"Prescription Regulations",d:"CPBC table: rules for each drug class (verbal orders, refills, part-fills, transfers).",u:"https://library.bcpharmacists.org/6_Resources/6-4_Drug_Distribution/5014-Prescription_Regulation_Table.pdf",k:"prescription regulations table cpbc college narcotic controlled drug benzodiazepine targeted substance schedule verbal refill transfer part fill dispensing rules"},
     {id:"rxreg",g:"Pharmacist Practice &amp; Regulations",n:"CPBC Prescription Regulation Table",d:"Narcotic/controlled categories, Rx requirements, refills, records.",u:"https://library.bcpharmacists.org/6_Resources/6-4_Drug_Distribution/5014-Prescription_Regulation_Table.pdf",k:"narcotic controlled targeted prescription regulation table n/c category cpp"},
     {id:"adapt",g:"Pharmacist Practice &amp; Regulations",n:"CPBC: Adapting a prescription",d:"Renew, change, substitute. PPP-58 is now HPOA bylaws Schedule E.11.",u:"https://www.bcpharmacists.org/adapting-prescription",k:"adapt adaptation renew change substitute ppp-58 ppp58 hpoa schedule e.11 bylaws"},
     {id:"cpbc",g:"Pharmacist Practice &amp; Regulations",n:"College of Pharmacists of BC",d:"Scope, standards, and every 'can a pharmacist…' answer.",u:"https://www.bcpharmacists.org",k:"cpbc college scope standard legal legislation ethics bylaw"},
@@ -3584,7 +3610,7 @@ h2.sec:first-child{margin-top:0}
   function bdTrophies(R){var D=864e5,raw=R.raw,wd=weekDays(),w0=bdDay(wd[0]),lwA=bdIso(w0-7*D),lwB=bdIso(w0-D),tS=termWeek().tStart,
       seen={},lw={},pt={},bow={},per={};
     Object.keys(raw).forEach(function(g){var byDay=raw[g]||{};Object.keys(byDay).forEach(function(d){var day=byDay[d]||{};Object.keys(day).forEach(function(u){var x=day[u]||{},
-        p=g==="cw"?(+x.c||0):g==="dd"?Math.round((+x.s||0)/100):(+x.s||0);
+        p=(g==="cw"?(+x.c||0):g==="dd"?Math.round((+x.s||0)/100):(+x.s||0))*bxOf(d);
       (seen[u]=seen[u]||{})[d]=1;
       var add=function(o){var y=o[u]=o[u]||{s:0,t:0};y.s+=p;y.t+=+x.t||0;};
       if(d>=lwA&&d<=lwB)add(lw);
@@ -4344,14 +4370,18 @@ h2.sec:first-child{margin-top:0}
   /* one request per board at a time */
   function wkGet(R){if(!WKF[R.sig])WKF[R.sig]=wkFetch(R).then(function(h){delete WKF[R.sig];return h;},function(e){delete WKF[R.sig];throw e;});return WKF[R.sig];}
   function wkRange(r){var days=weekDays(),tw=termWeek(),today=cwDay(),from=r==="week"?days[0]:r==="term"?tw.tStart:tw.yStart;return {r:r,days:days,from:from,today:today,sig:r+":"+from+":"+today};}
+  /* double points: every Saturday and Sunday (Vancouver time), plus any date added to BONUS_DATES ("YYYY-MM-DD": multiplier).
+     Scores are saved as played; the multiplier is only applied when the week/term/year boards add them up. */
+  var BONUS_DOW=[6,0],BONUS_DATES={};
+  function bxOf(d){if(BONUS_DATES[d])return BONUS_DATES[d];var p=String(d).split("-").map(Number);if(p.length<3)return 1;return BONUS_DOW.indexOf(new Date(Date.UTC(p[0],p[1]-1,p[2])).getUTCDay())>-1?2:1;}
   function wkFetch(R){var A=G.api,jobs=[];
-    if(R.r==="week"||!A.range)(R.r==="week"?R.days:[]).forEach(function(d){GAMES.forEach(function(g){jobs.push(A.get(g+"/"+d).then(function(v){return {g:g,v:v||{}};},function(){return {g:g,v:{}};}));});});
+    if(R.r==="week"||!A.range)(R.r==="week"?R.days:[]).forEach(function(d){GAMES.forEach(function(g){jobs.push(A.get(g+"/"+d).then(function(v){return {g:g,v:v||{},m:bxOf(d)};},function(){return {g:g,v:{}};}));});});
     if(R.r!=="week"&&A.range)GAMES.forEach(function(g){jobs.push(A.range(g,R.from,R.today).then(function(v){var o={};v=v||{};(R.raw=R.raw||{})[g]=v;
-        Object.keys(v).forEach(function(d){var day=v[d]||{};Object.keys(day).forEach(function(u){var x=day[u]||{},y=o[u];
-          if(!y)o[u]={n:x.n,c:+x.c||0,s:+x.s||0,t:+x.t||0};else{y.c+=+x.c||0;y.s+=+x.s||0;y.t+=+x.t||0;y.n=x.n||y.n;}});});
+        Object.keys(v).forEach(function(d){var day=v[d]||{},m=bxOf(d);Object.keys(day).forEach(function(u){var x=day[u]||{},y=o[u],dp=g==="dd"?Math.round((+x.s||0)/100)*100:+x.s||0;
+          if(!y)o[u]={n:x.n,c:(+x.c||0)*m,s:dp*m,t:+x.t||0};else{y.c+=(+x.c||0)*m;y.s+=dp*m;y.t+=+x.t||0;y.n=x.n||y.n;}});});
         return {g:g,v:o};},function(){return {g:g,v:{}};}));});
     return Promise.all(jobs).then(function(res){var T={};
-      res.forEach(function(r){Object.keys(r.v).forEach(function(u){var x=r.v[u]||{},p=r.g==="cw"?(+x.c||0):r.g==="dd"?Math.round((+x.s||0)/100):(+x.s||0),o=T[u]=T[u]||{u:u,n:x.n,s:0,cw:0,rr:0,pd:0,fk:0,lu:0,hl:0,dd:0,sg:0,rt:0,dt:0,t:0};o.s+=p;o[r.g]+=p;o.n=x.n||o.n;o.t+=+x.t||0;});});
+      res.forEach(function(r){Object.keys(r.v).forEach(function(u){var x=r.v[u]||{},p=(r.g==="cw"?(+x.c||0):r.g==="dd"?Math.round((+x.s||0)/100):(+x.s||0))*(r.m||1),o=T[u]=T[u]||{u:u,n:x.n,s:0,cw:0,rr:0,pd:0,fk:0,lu:0,hl:0,dd:0,sg:0,rt:0,dt:0,t:0};o.s+=p;o[r.g]+=p;o.n=x.n||o.n;o.t+=+x.t||0;});});
       var L=Object.keys(T).map(function(u){return T[u];}).filter(function(r){return r.s>0;}).sort(function(a,b){return b.s-a.s||a.t-b.t;});
       var html=lbTable(L,["Cross","Krill","Connect","Drugle","Lineup","Recall","H/L","ICE","Total"],function(r){return [r.cw,r.dd,r.fk,r.pd,r.lu,r.rr,r.hl,r.sg+r.rt+r.dt,'<b>'+r.s+'</b>'];});
       WKC[R.sig]=html;if(R.r==="year"&&R.raw)bdTrophies(R);return html;});}
@@ -4359,7 +4389,7 @@ h2.sec:first-child{margin-top:0}
   function wkShow(html){var el=$("wk-lb");if(!el)return;el.classList.remove("wk-busy");if(el._h===html&&el.querySelector("table,p")){bdPaint(el);return;}
     el._h=html;el.innerHTML=html;bdPaint(el);el.classList.remove("wk-in");void el.offsetWidth;el.classList.add("wk-in");}
   /* show the saved board right away (or keep the old one, dimmed), then quietly load a fresh copy */
-  function weekLoad(){if(!G.api)return;bdYears();var R=wkRange(LBR),el=$("wk-lb");
+  function weekLoad(){if(!G.api)return;bdYears();if(!HOF.asked){HOF.asked=true;setTimeout(hofSync,3000);}var R=wkRange(LBR),el=$("wk-lb");
     if(WKC[R.sig])wkShow(WKC[R.sig]);else if(el&&!/Loading/.test(el.textContent))el.classList.add("wk-busy");
     wkGet(R).then(function(html){if(wkRange(LBR).sig===R.sig)wkShow(html);
       /* small group, so load the other two ranges once in the background */
@@ -4383,6 +4413,55 @@ h2.sec:first-child{margin-top:0}
       '<p class="ig-err" id="ig-nerr">'+esc2(G.nameMsg)+'</p>'+
       '<div class="btnrow" style="justify-content:flex-start;margin-top:6px"><button class="btn primary" data-a="savename">'+(G.name?"Save":"Continue")+'</button>'+(G.name?'<button class="btn" data-a="back">Cancel</button>':'')+'</div>'+
       '<p class="hintline">Saved in this browser.</p></div>';}
+  /* ---- Hall of Fame: champions of every finished term and school year.
+     The first player to open IGLOO after a term/year ends works out the winners from the saved scores and writes hof/<key> once
+     (the rules only allow writing a key that doesn't exist yet). Everyone else just reads the small hof node. ---- */
+  var HOF={data:null,busy:false,asked:false},HOF_FROM=2026;
+  function hofPeriods(){var D=864e5,p=cwDay().split("-").map(Number),today=Date.UTC(p[0],p[1]-1,p[2]),
+      mon=function(t){return t-((new Date(t).getUTCDay()+6)%7)*D;},tue=function(y,m,from){for(var i=from;i<from+7;i++){var t=Date.UTC(y,m,i);if(new Date(t).getUTCDay()===2)return t;}},
+      iso=function(t){return new Date(t).toISOString().slice(0,10);},L=[];
+    for(var y=HOF_FROM;mon(tue(y,8,2))<=today;y++){var yy=y+"-"+String(y+1).slice(2),s1=mon(tue(y,8,2)),s2=mon(tue(y+1,0,3)),e2=Date.UTC(y+1,3,30),ny=mon(tue(y+1,8,2));
+      L.push({y:y+"–"+String(y+1).slice(2),k:yy+"-Y",lb:"School year",from:iso(s1),to:iso(ny-D),done:today>ny-D,crown:ny});
+      L.push({y:y+"–"+String(y+1).slice(2),k:yy+"-T1",lb:"Term 1",from:iso(s1),to:iso(s2-D),done:today>s2-D,crown:s2});
+      L.push({y:y+"–"+String(y+1).slice(2),k:yy+"-T2",lb:"Term 2",from:iso(s2),to:iso(e2),done:today>e2,crown:e2+D});}
+    return L;}
+  function hofCompute(P,raw){var T={},dive=null,days={};
+    Object.keys(raw).forEach(function(g){var byDay=raw[g]||{};Object.keys(byDay).forEach(function(d){if(d<P.from||d>P.to)return;var day=byDay[d]||{},m=bxOf(d);
+      Object.keys(day).forEach(function(u){var x=day[u]||{},p=(g==="cw"?(+x.c||0):g==="dd"?Math.round((+x.s||0)/100):(+x.s||0))*m,o=T[u]=T[u]||{u:u,n:x.n||"",s:0,t:0};
+        o.s+=p;o.t+=+x.t||0;if(x.n)o.n=x.n;(days[u]=days[u]||{})[d]=1;
+        if(g==="dd"&&(+x.s||0)>0&&(!dive||+x.s>dive.s))dive={u:u,n:x.n||"",s:+x.s};});});});
+    var w=Object.keys(T).map(function(u){return T[u];}).filter(function(o){return o.s>0;}).sort(function(a,b){return b.s-a.s||a.t-b.t;}).slice(0,3)
+      .map(function(o){var e={u:o.u,n:String(o.n).slice(0,16),s:o.s};if(BD.yr[o.u])e.y=BD.yr[o.u];return e;}),
+      e={w:w,at:G.api.TS};
+    if(/-Y$/.test(P.k)){var best=null;Object.keys(days).forEach(function(u){var ds=Object.keys(days[u]).sort(),run=0,prev=0;
+        ds.forEach(function(d){var q=d.split("-").map(Number),t=Date.UTC(q[0],q[1]-1,q[2]);run=prev&&t-prev===864e5?run+1:1;prev=t;if(!best||run>best.d)best={u:u,n:(T[u]||{}).n||"",d:run};});});
+      e.r={};if(dive)e.r.dive={n:String(dive.n).slice(0,16),s:dive.s};if(best&&best.d>1)e.r.streak={n:String(best.n).slice(0,16),d:best.d};}
+    return e;}
+  function hofSync(){var A=G.api;if(!A||HOF.busy)return;HOF.busy=true;
+    A.get("hof").then(function(v){HOF.data=v||{};var todo=hofPeriods().filter(function(P){return P.done&&!HOF.data[P.k];});
+      if(!todo.length||!A.range){HOF.busy=false;if(G.view==="hof")draw(true);return;}
+      /* one period at a time, oldest first (this only ever runs once per finished period, for whoever opens IGLOO first) */
+      var one=function(P){var raw={};return Promise.all(GAMES.map(function(g){return A.range(g,P.from,P.to).then(function(v){raw[g]=v||{};},function(){raw[g]={};});})).then(function(){
+        var e=hofCompute(P,raw);return A.set("hof/"+P.k,e).then(function(){HOF.data[P.k]=e;},function(){return A.get("hof/"+P.k).then(function(x){if(x)HOF.data[P.k]=x;});});});};
+      return todo.reverse().reduce(function(c,P){return c.then(function(){return one(P);}).then(function(){if(G.view==="hof")draw(true);});},Promise.resolve()).then(function(){HOF.busy=false;});
+    }).catch(function(){HOF.busy=false;});}
+  function hofList(w){w=w||[];if(!Array.isArray(w))w=Object.keys(w).sort().map(function(k){return w[k];});return w;}
+  function hofView(){var Ps=hofPeriods(),D=HOF.data,fmt=function(t){var x=new Date(t);return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getUTCMonth()]+" "+x.getUTCDate()+", "+x.getUTCFullYear();},
+      who=function(e,big){return '<span class="hof-n">'+esc2(e.n||"?")+'</span>'+(/^[123]$/.test(e.y||"")?' <span class="gc-py">PY'+e.y+'</span>':'')+' <span class="hof-s">'+e.s+(big?' pts':'')+'</span>';},
+      plaque=function(P){var e=D&&D[P.k],w=e?hofList(e.w):[];
+        if(!P.done)return '<div class="hof-pl soon"><p class="hof-lb">'+P.lb+'</p><p class="hof-wait">To be crowned '+fmt(P.crown)+'</p></div>';
+        if(!e)return '<div class="hof-pl"><p class="hof-lb">'+P.lb+'</p><p class="hof-wait">Engraving…</p></div>';
+        if(!w.length)return '<div class="hof-pl"><p class="hof-lb">'+P.lb+'</p><p class="hof-wait">No champion</p></div>';
+        var r=e.r||{};
+        return '<div class="hof-pl"><p class="hof-lb">'+P.lb+'</p><p class="hof-1">'+(P.lb==="School year"?"🏆":"👑")+' '+who(w[0],true)+'</p>'+
+          (w.length>1?'<p class="hof-rest">'+w.slice(1).map(function(x,i){return '<span>'+(i?"🥉":"🥈")+' '+who(x)+'</span>';}).join("")+'</p>':'')+
+          (r.dive||r.streak?'<p class="hof-rec">'+(r.dive?'<span>🐋 Deepest dive: <b>'+esc2(r.dive.n)+'</b>, '+r.dive.s+' krill</span>':'')+(r.streak?'<span>🔥 Longest streak: <b>'+esc2(r.streak.n)+'</b>, '+r.streak.d+' days</span>':'')+'</p>':'')+'</div>';},
+      years={};Ps.forEach(function(P){(years[P.y]=years[P.y]||[]).push(P);});
+    var body=D==null?'<p class="gc-empty">Loading…</p>':Object.keys(years).sort().reverse().map(function(y){var L=years[y];
+      return '<section class="hof-yr"><h3>'+y+'</h3>'+plaque(L[0])+'<div class="hof-terms">'+plaque(L[1])+plaque(L[2])+'</div></section>';}).join("");
+    return '<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Hall of Fame</span></div>'+
+      '<div class="gc"><div class="gc-top"><div class="gc-title">Hall of Fame</div><div class="gc-sub">Top 3 of every term and school year</div></div><div class="hof-wall">'+body+'</div></div>'+
+      '<p class="hintline" style="text-align:center;margin-top:10px">Points are the same as the leaderboard, weekends doubled. Names are engraved as they were when the term ended.</p>';}
   function homeView(){
     cwLoad();rrLoad();pdLoad();fkLoad();luLoad();hlLoad();ddLoad();ixLoad("sg");ixLoad("rt");ixLoad("dt");var C=CW.st,R=RR.st,Pd=PD.st,F=FK.st,Lu=LU.st,Hl=HL.st;
     var card=function(a,name,desc,status){var v=a.slice(0,2),n=PR.by[v]||0;return '<button class="ig-game" data-a="'+a+'"><span><b>'+name+(n?' <span class="ig-playing"><span class="ig-dot"></span>'+n+' playing</span>':'')+'</b><span class="dim">'+desc+'</span></span><span class="ig-st">'+status+'</span></button>';};
@@ -4395,10 +4474,14 @@ h2.sec:first-child{margin-top:0}
         ddS=(function(D){return !D.st?'Play':D.done?D.tot+' krill ✓':'−'+D.tot+' m';})(DD.daily?DD.daily.st:DD.st),
         ixS=function(g){var X=IX[g],Q=X.st;return !Q.st?'Play':Q.done?Q.ok+'/'+X.n+' ✓':(Q.i+(Q.pick!=null?1:0))+'/'+X.n;};
     var tw=termWeek();
-    return '<p class="lede" style="margin:0 0 12px">New puzzles every day. Leaderboard resets every Monday.</p>'+
+    var bx=bxOf(cwDay()),dow=new Date().toLocaleDateString("en-CA",{timeZone:"America/Vancouver",weekday:"short"}),
+        bxl=bx>1?'<p class="ig-bonus"><b>'+bx+'× points today</b><span>Everything you play today counts '+(bx===2?'double':bx+' times')+' on the leaderboard.</span></p>':
+            dow==="Fri"?'<p class="ig-bonus soon"><b>Double points this weekend</b><span>Saturday and Sunday count 2× on the leaderboard.</span></p>':'';
+    return '<p class="lede" style="margin:0 0 12px">New puzzles every day. Leaderboard resets every Monday.</p>'+bxl+
       '<p class="ig-grp">Drug list</p><div class="ig-games">'+card("cwopen","Crossword","Brand, generic, classes, terms and abbreviations",cwS)+card("ddopen",'Pharmkrillion <span class="ig-beta">Beta</span>',"Name anything that fits. Rare answers go deeper",ddS)+card("fkopen","Connections","Sort 16 drugs into 4 hidden groups",fkS)+card("pdopen","Drugle","Guess today’s generic name in 6 tries",pdS)+card("luopen","Lineup","Guess the drug from its class, route and strength",luS)+card("rropen","Recall","Name every drug in today’s class in 3 minutes",rrS)+card("hlopen","Higher or Lower","Which drug comes in the stronger tablet?",hlS)+'</div>'+
       '<p class="ig-grp">ICE</p><div class="ig-games">'+card("sgopen","Spot the Gap","Find the wrong line in a counselling script",ixS("sg"))+card("rtopen","Refer or Treat","Self-care, prescribe or refer?",ixS("rt"))+card("dtopen","DTP Sort","Name the drug therapy problem",ixS("dt"))+'</div>'+
-      lbBox("wk-lb",LBR==="week"?tw.title:LBR==="term"?tw.term:tw.year,LBR==="week"?tw.sub:LBR==="term"?tw.tSub:tw.ySub,"Points: 1 per crossword word, 1 per Recall name, 6 down to 1 for Drugle, up to 8 each for Connections and Lineup, 1 per Higher or Lower streak, 1 per 100 Pharmkrillion krill, and 1 per right answer in the ICE games.",rangeSeg())+
+      lbBox("wk-lb",LBR==="week"?tw.title:LBR==="term"?tw.term:tw.year,LBR==="week"?tw.sub:LBR==="term"?tw.tSub:tw.ySub,"Points: 1 per crossword word, 1 per Recall name, 6 down to 1 for Drugle, up to 8 each for Connections and Lineup, 1 per Higher or Lower streak, 1 per 100 Pharmkrillion krill, and 1 per right answer in the ICE games. Saturdays and Sundays count double.",rangeSeg())+
+      '<div class="btnrow" style="justify-content:center;margin:10px 0 0"><button class="btn sm hof-btn" data-a="hofopen">🏛️ Hall of Fame</button></div>'+
       '<div style="display:flex;justify-content:center;margin-top:12px">'+presenceLine()+'</div>'+
       '<p class="hintline" style="text-align:center;margin-top:12px">Playing as <b>'+esc2(G.name)+'</b> · <button class="ig-link" data-a="rename">Change name</button></p>'+
       '<p class="hintline" style="text-align:center;margin-top:4px">For studying only. Please don’t use IGLOO during quizzes or exams.</p>';}
@@ -4417,6 +4500,7 @@ h2.sec:first-child{margin-top:0}
     else if(v==="lu")h=luView();
     else if(v==="hl")h=hlView();
     else if(v==="dd")h=ddView();
+    else if(v==="hof")h=hofView();
     else if(IX[v])h=ixView(v);
     panel.innerHTML=h;
     var inp=panel.querySelector("[data-enter]");if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act(inp.getAttribute("data-enter"));}});
@@ -4430,6 +4514,7 @@ h2.sec:first-child{margin-top:0}
     if(a==="lbrange"){if(/^(week|term|year)$/.test(v)&&v!==LBR)wkSwitch(v);return;}
     if(cwAct(a)||rrAct(a)||pdAct(a,v)||fkAct(a,v)||luAct(a,v)||hlAct(a,v)||ddAct(a)||ixAct(a,v))return;
     if(a==="retry"){G.view="boot";draw(true);enter();return;}
+    if(a==="hofopen"){G.view="hof";draw(true);scrollTo(0,0);hofSync();return;}
     if(a==="back"){G.view=G.name?"home":"name";draw(true);return;}
     if(a==="savename")return saveName();
     if(a==="rename"){G.nameDraft=null;G.yrDraft=null;G.nameMsg="";G.view="name";draw(true);return;}
@@ -4456,11 +4541,11 @@ h2.sec:first-child{margin-top:0}
   var refList=document.getElementById("reflist"),chipsEl=document.getElementById("chips"),grp="";
   /* pinned links: each student's own list, saved on this device */
   var redit=false,rresetArm=false;
-  var DEFPINS=["cps","lexi","bugs","pedmed","natmed","medsask","antibiogram","lcardp","dsr","vhtools","drugsearch"];
+  var DEFPINS=["cps","lexi","bugs","pedmed","natmed","medsask","antibiogram","lcardp","dsr","rxreg","vhtools","drugsearch"];
   function defPins(){return DEFPINS.filter(function(id){return REFS.some(function(r){return r.id===id;});});}
   function pinState(){var v=null;try{v=JSON.parse(S.get("nav.refs.pins","")||"null");}catch(e){}
     if(!v||!v.ids)v={ids:defPins(),own:[]};if(!v.own)v.own=[];
-    ["vhtools","drugsearch"].forEach(function(id){if(!S.get("nav.refs.add."+id,"")){S.set("nav.refs.add."+id,"1");if(v.ids.indexOf(id)<0&&S.get("nav.refs.pins","")){v.ids.push(id);savePins(v);}}});
+    ["vhtools","drugsearch","rxreg"].forEach(function(id){if(!S.get("nav.refs.add."+id,"")){S.set("nav.refs.add."+id,"1");if(v.ids.indexOf(id)<0&&S.get("nav.refs.pins","")){var at=id==="rxreg"?v.ids.indexOf("dsr"):-1;if(at>-1)v.ids.splice(at+1,0,id);else v.ids.push(id);savePins(v);}}});
     v.ids=v.ids.filter(function(id){return id.indexOf("u:")===0?v.own.some(function(o){return o.id===id;}):REFS.some(function(r){return r.id===id;});});return v;}
   function savePins(v){S.set("nav.refs.pins",JSON.stringify(v));}
   function ownRefs(){var v;try{v=JSON.parse(S.get("nav.refs.pins","")||"null");}catch(e){}return ((v&&v.own)||[]).map(function(o){return {id:o.id,g:"Pinned",n:esc(o.n),d:esc(o.d||""),u:o.u,k:"",own:1};});}
