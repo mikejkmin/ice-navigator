@@ -348,7 +348,14 @@
 .hof-rest{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin-top:4px!important;font-size:.8125rem}
 .hof-rec{display:flex;flex-direction:column;gap:2px;margin-top:8px!important;padding-top:6px;border-top:1px solid rgba(58,36,5,.2);font-size:.75rem}
 .hof-wait{font-size:.8125rem;font-style:italic}
+.hof-live{font:700 .5625rem/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f3d48a;margin-bottom:2px!important}
+.hof-pl.soon .hof-1{font-size:1.0625rem}.hof-pl.soon .hof-wait{margin-top:6px}
 @media (max-width:480px){.hof-terms{grid-template-columns:1fr}}
+.ac-line{text-align:center;margin-top:2px}
+.ac-g{display:inline-flex;align-items:center;gap:8px}
+.ac-gl{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#4285f4;font:700 .75rem/1 system-ui,sans-serif}
+.ac-or{display:flex;align-items:center;gap:10px;margin:14px 0 10px;color:var(--ink-2);font-size:.75rem;max-width:22rem}
+.ac-or::before,.ac-or::after{content:"";flex:1;height:1px;background:var(--rule-2)}
 .gc-sub{text-align:center;margin:-6px 0 0;font:600 .6875rem/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e8cfae;text-shadow:0 -1px 0 rgba(0,0,0,.5)}
 .gc-felt .gc-empty:first-child{margin-top:4px}
 .gc-foot{position:relative;margin:8px 2px 0;font-size:.75rem;font-weight:600;color:rgba(255,255,255,.85);text-align:center;text-shadow:0 1px 0 rgba(0,0,0,.3)}
@@ -965,7 +972,8 @@ h2.sec:first-child{margin-top:0}
           <li>Always confirm with the original source.</li>
           <li>Check your exam rules for permitted resources.</li>
           <li>Rules and coverage reflect BC as of September 2026.</li>
-          <li>No sign-up and no tracking. Your progress stays in your browser.</li>
+          <li>No sign-up needed. In IGLOO you can save your progress with Google or email to play on any device.</li>
+          <li>ICEberg counts visits, games played, time per game and Shelf link clicks as daily totals, to see what to improve. It never records who you are.</li>
           <li>For studying only. Don’t use this site, including IGLOO, during quizzes or exams.</li>
         </ul>
 
@@ -3398,7 +3406,18 @@ h2.sec:first-child{margin-top:0}
         on:function(p,cb){return D.onValue(D.ref(db,p),function(s){cb(s.val());},function(){cb(null);});},
         onDiscRemove:function(p){return D.onDisconnect(D.ref(db,p)).remove();},
         onDiscCancel:function(p){return D.onDisconnect(D.ref(db,p)).cancel();},
-        openList:function(){return D.get(D.query(D.ref(db,"ig"),D.orderByChild("open"),D.equalTo(true),D.limitToLast(40))).then(function(s){return s.val()||{};});}};});
+        openList:function(){return D.get(D.query(D.ref(db,"ig"),D.orderByChild("open"),D.equalTo(true),D.limitToLast(40))).then(function(s){return s.val()||{};});},
+        inc:function(p,n){return D.set(D.ref(db,p),D.increment(n||1));},
+        me:function(){var u=auth.currentUser;if(!u)return null;var pd=u.providerData||[];return {anon:u.isAnonymous,email:u.email||(pd[0]&&pd[0].email)||""};},
+        google:function(mode){var pr=new Au.GoogleAuthProvider();pr.setCustomParameters({prompt:"select_account"});
+          if(mode!=="link")return Au.signInWithPopup(auth,pr).then(function(){return "switched";});
+          return Au.linkWithPopup(auth.currentUser,pr).then(function(){return "linked";},function(e){
+            /* that Google account already has ICEberg progress: switch to it */
+            if(e&&e.code==="auth/credential-already-in-use"){var c=Au.GoogleAuthProvider.credentialFromError(e);if(c)return Au.signInWithCredential(auth,c).then(function(){return "switched";});}throw e;});},
+        emailLink:function(em,pw){return Au.linkWithCredential(auth.currentUser,Au.EmailAuthProvider.credential(em,pw)).then(function(){return "linked";});},
+        emailIn:function(em,pw){return Au.signInWithEmailAndPassword(auth,em,pw).then(function(){return "switched";});},
+        reset:function(em){return Au.sendPasswordResetEmail(auth,em);},
+        out:function(){return Au.signOut(auth);}};});
     });
     G.boot.catch(function(){G.boot=null;});
     return G.boot;
@@ -3595,7 +3614,7 @@ h2.sec:first-child{margin-top:0}
   function esc2(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   var tt;function toast(m){toastEl.textContent=m;toastEl.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove("on");},2200);}
   function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
-  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}if(k.indexOf("igloo.st")!==0&&typeof syncPush==="function")syncPush(false);}
   function lsTidy(prefix,keep){try{Object.keys(localStorage).forEach(function(x){if(x.indexOf(prefix)===0&&x!==keep)localStorage.removeItem(x);});}catch(e){}}
   function scopeDrugs(){return FDL.drugs.filter(function(d){return !d.nr;});}
   function cleanB(b){return String(b).replace(/\s*\((d\/c|dormant|tabs d\/c)\)/ig,"").trim();}
@@ -3626,7 +3645,7 @@ h2.sec:first-child{margin-top:0}
       if(bow[u])L.push(["🐋","Caught a Bowhead whale in Pharmkrillion"]);
       if(per[u])L.push(["🎯","Perfect game: full crossword, Drugle in one, or Connections with no mistakes"]);
       if(L.length)tr[u]=L.slice(0,2);});
-    BD.tr=tr;bdPaint(document);}
+    BD.tr=tr;bdPaint(document);HOF.raw=R.raw;if(G.view==="hof")draw(true);}
   function bdPaint(root){if(!root||!root.querySelectorAll)return;root.querySelectorAll("[data-bu]").forEach(function(el){var u=el.getAttribute("data-bu"),y=BD.yr[u],t=BD.tr[u]||[],
       h=(/^[123]$/.test(y||"")?'<span class="gc-py" title="Pharmacy year '+y+'">PY'+y+'</span>':'')+t.map(function(x){return '<span class="gc-tr" title="'+x[1]+'">'+x[0]+'</span>';}).join("");
       if(el.innerHTML!==h)el.innerHTML=h;});}
@@ -4406,6 +4425,88 @@ h2.sec:first-child{margin-top:0}
 
   /* ================= views ================= */
   function lbBox(id,t,sub,foot,tabs){return '<div class="gc"><div class="gc-top"><div class="gc-title">'+t+'</div>'+(sub?'<div class="gc-sub">'+sub+'</div>':'')+(tabs||'')+'</div><div class="gc-felt"><div id="'+id+'" style="position:relative"><p class="gc-empty">Loading…</p></div>'+(foot?'<p class="gc-note">'+foot+'</p>':'')+'</div></div>';}
+  /* ================= accounts (optional) =================
+     Everyone starts with an invisible anonymous Firebase account on each device.
+     "Save my progress" links Google or email+password to that same account, so the uid (and every score) stays.
+     On another device, signing in switches to that account and reloads. Progress (localStorage igloo.*) syncs through priv/<uid>. */
+  var AC={mode:"save",msg:"",busy:false,me:null};
+  function acMe(){var A=G.api;AC.me=A&&A.me?A.me():null;return AC.me;}
+  function acSigned(){var m=AC.me||acMe();return !!(m&&!m.anon);}
+  function acErr(e){var c=(e&&e.code)||"";
+    return c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request"?"":
+      c==="auth/popup-blocked"?"Your browser blocked the sign-in window. Allow pop-ups for this site and try again.":
+      c==="auth/email-already-in-use"||c==="auth/credential-already-in-use"?"That email already has an ICEberg account. Use Sign in instead.":
+      c==="auth/invalid-email"?"That email doesn’t look right.":
+      c==="auth/weak-password"?"Use a password with at least 6 characters.":
+      c==="auth/wrong-password"||c==="auth/invalid-credential"||c==="auth/user-not-found"||c==="auth/invalid-login-credentials"?"Email or password is wrong.":
+      c==="auth/too-many-requests"?"Too many tries. Wait a few minutes and try again.":
+      c==="auth/network-request-failed"?"No connection. Check your internet and try again.":
+      "Something went wrong. Try again.";}
+  function acDone(r){AC.busy=false;
+    if(r==="switched"){try{sessionStorage.setItem("igloo.pull","1");}catch(e){}location.reload();return;}
+    acMe();stAdd("acct_saved",1);syncPush(true);AC.msg="";G.view="home";draw(true);}
+  function acFail(e){AC.busy=false;AC.msg=acErr(e);var m=$("ac-msg");if(m)m.textContent=AC.msg;acBusy(false);}
+  function acBusy(on){document.querySelectorAll("#ac-box button,#ac-box input").forEach(function(b){b.disabled=on;});}
+  function acView(){var m=acMe()||{},save=AC.mode==="save";
+    if(m&&!m.anon)return '<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Account</span></div>'+
+      '<div class="qcard" id="ac-box"><p class="lbl">Signed in</p><p style="margin:0 0 10px"><b>'+esc2(m.email||"Google account")+'</b></p>'+
+      '<p class="hintline" style="margin:0 0 12px">Your scores, streak and today’s games follow you to any device where you sign in.</p>'+
+      '<div class="btnrow" style="justify-content:flex-start"><button class="btn" data-a="acout">Sign out on this device</button></div>'+
+      '<p class="hintline">Signing out starts this device fresh. Your account and scores stay saved.</p></div>';
+    return '<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">'+(save?"Save my progress":"Sign in")+'</span></div>'+
+      '<div class="qcard" id="ac-box"><p class="lbl">'+(save?"Play on any device":"Welcome back")+'</p>'+
+      '<p class="hintline" style="margin:0 0 12px">'+(save?"Right now your scores only live in this browser. Save them to an account and they’ll follow you to your phone and laptop. Your name, scores and streak stay the same.":"Sign in to pick up your scores and streak on this device. Anything played here without an account won’t carry over.")+'</p>'+
+      '<button class="btn primary ac-g" data-a="acgoogle"><span class="ac-gl" aria-hidden="true">G</span>'+(save?"Save with Google":"Sign in with Google")+'</button>'+
+      '<p class="ac-or"><span>or use email</span></p>'+
+      '<input id="ac-em" class="finput" type="email" autocomplete="email" placeholder="Email" style="display:block;width:100%;max-width:22rem;box-sizing:border-box">'+
+      '<input id="ac-pw" class="finput" type="password" autocomplete="'+(save?"new-password":"current-password")+'" placeholder="'+(save?"Make a password (6+ characters)":"Password")+'" style="display:block;width:100%;max-width:22rem;box-sizing:border-box;margin-top:8px" data-enter="'+(save?"acemail":"acemailin")+'">'+
+      '<p class="ig-err" id="ac-msg" role="alert">'+esc2(AC.msg)+'</p>'+
+      '<div class="btnrow" style="justify-content:flex-start;margin-top:6px"><button class="btn" data-a="'+(save?"acemail":"acemailin")+'">'+(save?"Save with email":"Sign in")+'</button>'+(save?'':'<button class="ig-link" data-a="acreset">Forgot password?</button>')+'</div>'+
+      '<p class="hintline" style="margin-top:14px">'+(save?'Already saved on another device? <button class="ig-link" data-a="acmode" data-v="in">Sign in instead</button>':'New here? <button class="ig-link" data-a="acmode" data-v="save">Save this device’s progress</button>')+'</p>'+
+      '<p class="hintline">Sign-in only saves your IGLOO progress. ICE Shelf doesn’t need an account.</p></div>';}
+  function acAct(a,v){var A=G.api;if(!A||AC.busy&&a!=="acmode")return true;
+    var em=($("ac-em")||{}).value,pw=($("ac-pw")||{}).value;em=(em||"").trim();
+    if(a==="acopen"){AC.mode=v||"save";AC.msg="";G.view="acct";draw(true);scrollTo(0,0);return true;}
+    if(a==="acmode"){AC.mode=v;AC.msg="";draw(true);return true;}
+    if(a==="acgoogle"){AC.busy=true;AC.msg="";acBusy(true);A.google(AC.mode==="save"?"link":"in").then(acDone,acFail);return true;}
+    if(a==="acemail"||a==="acemailin"){if(!/^\S+@\S+\.\S+$/.test(em)){acFail({code:"auth/invalid-email"});return true;}if((pw||"").length<6){acFail({code:a==="acemail"?"auth/weak-password":"auth/wrong-password"});return true;}
+      AC.busy=true;acBusy(true);(a==="acemail"?A.emailLink(em,pw):A.emailIn(em,pw)).then(acDone,acFail);return true;}
+    if(a==="acreset"){if(!/^\S+@\S+\.\S+$/.test(em)){acFail({code:"auth/invalid-email"});return true;}A.reset(em).then(function(){AC.msg="If that email has an account, a reset link is on its way.";var m=$("ac-msg");if(m)m.textContent=AC.msg;},acFail);return true;}
+    if(a==="acout"){AC.busy=true;syncPush(true).then(function(){return A.out();}).then(function(){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("igloo.")===0)localStorage.removeItem(k);});}catch(e){}location.reload();},acFail);return true;}
+    return false;}
+  function acLine(){var m=acMe();if(!m)return "";
+    return m.anon?'<p class="hintline ac-line"><span>Scores are saved on this device only.</span> <button class="ig-link" data-a="acopen" data-v="save">Save my progress</button> · <button class="ig-link" data-a="acopen" data-v="in">Sign in</button></p>':
+      '<p class="hintline ac-line"><span>Signed in as <b>'+esc2(m.email||"Google account")+'</b>.</span> <button class="ig-link" data-a="acopen">Account</button></p>';}
+
+  /* ---- progress sync for signed-in players: every igloo.* key in localStorage, as one small blob ---- */
+  var SY={t:0,last:""};
+  function syncBlob(){var o={};try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("igloo.")===0&&k.indexOf("igloo.st")!==0&&k!=="igloo.range")o[k]=localStorage.getItem(k);});}catch(e){}return JSON.stringify(o);}
+  function syncPush(now){var A=G.api;if(!A||!acSigned())return Promise.resolve();clearTimeout(SY.t);
+    var go=function(){var d=syncBlob();if(d===SY.last||d.length>100000)return Promise.resolve();SY.last=d;return A.set("priv/"+A.uid,{d:d,at:A.TS}).catch(function(){SY.last="";});};
+    if(now)return go();SY.t=setTimeout(go,3000);return Promise.resolve();}
+  function syncPull(){var A=G.api;if(!A||!acSigned())return Promise.resolve();var pull=false;try{pull=sessionStorage.getItem("igloo.pull")==="1";sessionStorage.removeItem("igloo.pull");}catch(e){}
+    return A.get("priv/"+A.uid).then(function(v){var o={};try{o=JSON.parse((v&&v.d)||"{}")||{};}catch(e){}
+      Object.keys(o).forEach(function(k){if(k.indexOf("igloo.")!==0||k.indexOf("igloo.st")===0)return;var here=localStorage.getItem(k);
+        if(here==null||pull)localStorage.setItem(k,o[k]);
+        else if(k==="igloo.ddstreak"){try{var a=JSON.parse(here)||{},b=JSON.parse(o[k])||{},w=(b.last||"")>(a.last||"")?b:(a.last||"")>(b.last||"")?a:((b.n||0)>(a.n||0)?b:a);
+          localStorage.setItem(k,JSON.stringify({last:w.last,n:w.n||0,best:Math.max(a.best||0,b.best||0),pb:Math.max(a.pb||0,b.pb||0)}));}catch(e){}}});
+      SY.last=syncBlob();},function(){});}
+
+  /* ---- usage counts: totals per day only (st/<day>/<metric>), never who did it ---- */
+  var ST={q:{},t:0,view:"",since:0};
+  function stAdd(k,n){k=String(k).toLowerCase().replace(/[^a-z0-9_]/g,"_").slice(0,48);if(!k||!(n>0))return;ST.q[k]=(ST.q[k]||0)+Math.round(n);clearTimeout(ST.t);ST.t=setTimeout(stFlush,15000);}
+  function stFlush(){var A=G.api;if(!A||!A.inc)return;var day=cwDay(),q=ST.q;ST.q={};Object.keys(q).forEach(function(k){A.inc("st/"+day+"/"+k,q[k]).catch(function(){});});}
+  function stView(v){var now=Date.now();if(ST.view&&ST.since){var s=Math.min(1800,Math.round((now-ST.since)/1000));if(s>=2)stAdd("sec_"+ST.view,s);}
+    ST.view=/^(home|cw|rr|pd|fk|lu|hl|dd|hof|acct|sg|rt|dt)$/.test(v||"")?v:"";ST.since=now;
+    if(ST.view&&ST.view!=="home"){var key="igloo.stv."+ST.view;try{if(sessionStorage.getItem(key)!=="1"){sessionStorage.setItem(key,"1");stAdd("open_"+ST.view,1);}}catch(e){}}}
+  function stDaily(){var d=cwDay();if(lsGet("igloo.stday")!==d){lsSet("igloo.stday",d);
+    stAdd("players",1);stAdd(/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?"dev_phone":"dev_computer",1);if(acSigned())stAdd("players_signed_in",1);}
+    /* Shelf link clicks are kept on the device (no connection from the Shelf) and handed in here */
+    var q={};try{q=JSON.parse(localStorage.getItem("iceberg.stq")||"{}")||{};localStorage.removeItem("iceberg.stq");}catch(e){}
+    Object.keys(q).forEach(function(k){stAdd("shelf_"+k,q[k]);});}
+  function stScore(p,v){var m=/^(cw|rr|pd|fk|lu|hl|dd|sg|rt|dt)\/(\d{4}-\d\d-\d\d)\/[^/]+$/.exec(p||"");if(!m||!v||!v.d)return;var k="igloo.stdone."+m[1];if(lsGet(k)===m[2])return;lsSet(k,m[2]);stAdd("done_"+m[1],1);}
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){stView(ST.view);ST.since=0;stFlush();syncPush(true);}else if(ST.view)ST.since=Date.now();});
+  function acHook(A){if(A._hk)return;A._hk=1;var set=A.set;A.set=function(p,v){var r=set.call(A,p,v);r.then(function(){stScore(p,v);},function(){});return r;};}
   function nameView(){
     return '<div class="qcard"><p class="lbl">Pick a username</p><p class="hintline" style="margin:0 0 10px">Shown on the leaderboard. Doesn’t have to be your real name. Up to 16 letters, numbers, _ or -.</p>'+
       '<input id="ig-uname" class="finput" style="width:100%;max-width:22rem;box-sizing:border-box" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Username" value="'+esc2(G.nameDraft!=null?G.nameDraft:G.name)+'" data-enter="savename">'+
@@ -4416,7 +4517,7 @@ h2.sec:first-child{margin-top:0}
   /* ---- Hall of Fame: champions of every finished term and school year.
      The first player to open IGLOO after a term/year ends works out the winners from the saved scores and writes hof/<key> once
      (the rules only allow writing a key that doesn't exist yet). Everyone else just reads the small hof node. ---- */
-  var HOF={data:null,busy:false,asked:false},HOF_FROM=2026;
+  var HOF={data:null,busy:false,asked:false,err:false},HOF_FROM=2026;
   function hofPeriods(){var D=864e5,p=cwDay().split("-").map(Number),today=Date.UTC(p[0],p[1]-1,p[2]),
       mon=function(t){return t-((new Date(t).getUTCDay()+6)%7)*D;},tue=function(y,m,from){for(var i=from;i<from+7;i++){var t=Date.UTC(y,m,i);if(new Date(t).getUTCDay()===2)return t;}},
       iso=function(t){return new Date(t).toISOString().slice(0,10);},L=[];
@@ -4438,19 +4539,20 @@ h2.sec:first-child{margin-top:0}
       e.r={};if(dive)e.r.dive={n:String(dive.n).slice(0,16),s:dive.s};if(best&&best.d>1)e.r.streak={n:String(best.n).slice(0,16),d:best.d};}
     return e;}
   function hofSync(){var A=G.api;if(!A||HOF.busy)return;HOF.busy=true;
-    A.get("hof").then(function(v){HOF.data=v||{};var todo=hofPeriods().filter(function(P){return P.done&&!HOF.data[P.k];});
+    A.get("hof").then(function(v){HOF.data=v||{};HOF.err=false;var todo=hofPeriods().filter(function(P){return P.done&&!HOF.data[P.k];});
       if(!todo.length||!A.range){HOF.busy=false;if(G.view==="hof")draw(true);return;}
       /* one period at a time, oldest first (this only ever runs once per finished period, for whoever opens IGLOO first) */
       var one=function(P){var raw={};return Promise.all(GAMES.map(function(g){return A.range(g,P.from,P.to).then(function(v){raw[g]=v||{};},function(){raw[g]={};});})).then(function(){
         var e=hofCompute(P,raw);return A.set("hof/"+P.k,e).then(function(){HOF.data[P.k]=e;},function(){return A.get("hof/"+P.k).then(function(x){if(x)HOF.data[P.k]=x;});});});};
       return todo.reverse().reduce(function(c,P){return c.then(function(){return one(P);}).then(function(){if(G.view==="hof")draw(true);});},Promise.resolve()).then(function(){HOF.busy=false;});
-    }).catch(function(){HOF.busy=false;});}
+    }).catch(function(){HOF.busy=false;if(!HOF.data){HOF.data={};HOF.err=true;}if(G.view==="hof")draw(true);});}
   function hofList(w){w=w||[];if(!Array.isArray(w))w=Object.keys(w).sort().map(function(k){return w[k];});return w;}
   function hofView(){var Ps=hofPeriods(),D=HOF.data,fmt=function(t){var x=new Date(t);return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][x.getUTCMonth()]+" "+x.getUTCDate()+", "+x.getUTCFullYear();},
       who=function(e,big){return '<span class="hof-n">'+esc2(e.n||"?")+'</span>'+(/^[123]$/.test(e.y||"")?' <span class="gc-py">PY'+e.y+'</span>':'')+' <span class="hof-s">'+e.s+(big?' pts':'')+'</span>';},
       plaque=function(P){var e=D&&D[P.k],w=e?hofList(e.w):[];
-        if(!P.done)return '<div class="hof-pl soon"><p class="hof-lb">'+P.lb+'</p><p class="hof-wait">To be crowned '+fmt(P.crown)+'</p></div>';
-        if(!e)return '<div class="hof-pl"><p class="hof-lb">'+P.lb+'</p><p class="hof-wait">Engraving…</p></div>';
+        if(!P.done){var lv=HOF.raw&&P.from<=cwDay()?hofList(hofCompute(P,HOF.raw).w):[];
+          return '<div class="hof-pl soon"><p class="hof-lb">'+P.lb+'</p>'+(lv.length?'<p class="hof-live">Leading now</p><p class="hof-1">'+who(lv[0],true)+'</p>'+(lv.length>1?'<p class="hof-rest">'+lv.slice(1).map(function(x,i){return '<span>'+(i+2)+'. '+who(x)+'</span>';}).join("")+'</p>':''):'')+'<p class="hof-wait">To be crowned '+fmt(P.crown)+'</p></div>';}
+        if(!e)return '<div class="hof-pl"><p class="hof-lb">'+P.lb+'</p><p class="hof-wait">'+(HOF.err?'Couldn’t load this one. Try again later.':'Engraving…')+'</p></div>';
         if(!w.length)return '<div class="hof-pl"><p class="hof-lb">'+P.lb+'</p><p class="hof-wait">No champion</p></div>';
         var r=e.r||{};
         return '<div class="hof-pl"><p class="hof-lb">'+P.lb+'</p><p class="hof-1">'+(P.lb==="School year"?"🏆":"👑")+' '+who(w[0],true)+'</p>'+
@@ -4483,7 +4585,7 @@ h2.sec:first-child{margin-top:0}
       lbBox("wk-lb",LBR==="week"?tw.title:LBR==="term"?tw.term:tw.year,LBR==="week"?tw.sub:LBR==="term"?tw.tSub:tw.ySub,"Points: 1 per crossword word, 1 per Recall name, 6 down to 1 for Drugle, up to 8 each for Connections and Lineup, 1 per Higher or Lower streak, 1 per 100 Pharmkrillion krill, and 1 per right answer in the ICE games. Saturdays and Sundays count double.",rangeSeg())+
       '<div class="btnrow" style="justify-content:center;margin:10px 0 0"><button class="btn sm hof-btn" data-a="hofopen">🏛️ Hall of Fame</button></div>'+
       '<div style="display:flex;justify-content:center;margin-top:12px">'+presenceLine()+'</div>'+
-      '<p class="hintline" style="text-align:center;margin-top:12px">Playing as <b>'+esc2(G.name)+'</b> · <button class="ig-link" data-a="rename">Change name</button></p>'+
+      '<p class="hintline" style="text-align:center;margin-top:12px">Playing as <b>'+esc2(G.name)+'</b> · <button class="ig-link" data-a="rename">Change name</button></p>'+acLine()+
       '<p class="hintline" style="text-align:center;margin-top:4px">For studying only. Please don’t use IGLOO during quizzes or exams.</p>';}
   function stopAll(){ddStopTick();[CW,RR,PD,FK,LU,HL,DD,IX.sg,IX.rt,IX.dt].forEach(function(x){if(x.unsub){x.unsub();x.unsub=null;}});clearInterval(CW.tick);clearInterval(RR.tick);}
   function draw(force){
@@ -4501,20 +4603,23 @@ h2.sec:first-child{margin-top:0}
     else if(v==="hl")h=hlView();
     else if(v==="dd")h=ddView();
     else if(v==="hof")h=hofView();
+    else if(v==="acct")h=acView();
     else if(IX[v])h=ixView(v);
     panel.innerHTML=h;
     var inp=panel.querySelector("[data-enter]");if(inp)inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();act(inp.getAttribute("data-enter"));}});
-    if(v==="home")weekLoad(false);
+    if(v==="home"){weekLoad(false);stDaily();}
+    if(v!==ST.view)stView(v);
     if(G.api&&G.name&&v!==PR.last){PR.last=v;presenceSet();}
     if(v==="cw")cwWire();if(v==="rr")rrWire();if(v==="pd")pdWire();if(v==="fk")fkWire();if(v==="lu")luWire();if(v==="hl")hlWire();if(v==="dd")ddWire();if(IX[v])ixWire(v);
   }
   panel.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b||b.tagName==="INPUT"||b.disabled)return;act(b.getAttribute("data-a"),b.getAttribute("data-v"));});
   panel.addEventListener("input",function(e){if(e.target&&e.target.id==="ig-uname")G.nameDraft=e.target.value;});
   function act(a,v){
+    if(/^ac/.test(a)&&acAct(a,v))return;
     if(a==="lbrange"){if(/^(week|term|year)$/.test(v)&&v!==LBR)wkSwitch(v);return;}
     if(cwAct(a)||rrAct(a)||pdAct(a,v)||fkAct(a,v)||luAct(a,v)||hlAct(a,v)||ddAct(a)||ixAct(a,v))return;
     if(a==="retry"){G.view="boot";draw(true);enter();return;}
-    if(a==="hofopen"){G.view="hof";draw(true);scrollTo(0,0);hofSync();return;}
+    if(a==="hofopen"){G.view="hof";if(HOF.err){HOF.data=null;HOF.err=false;}draw(true);scrollTo(0,0);hofSync();return;}
     if(a==="back"){G.view=G.name?"home":"name";draw(true);return;}
     if(a==="savename")return saveName();
     if(a==="rename"){G.nameDraft=null;G.yrDraft=null;G.nameMsg="";G.view="name";draw(true);return;}
@@ -4530,11 +4635,11 @@ h2.sec:first-child{margin-top:0}
   function enter(){
     if(G.api){G.view=G.name?(/^(cw|rr|pd|fk|lu|hl|dd|sg|rt|dt)$/.test(G.view)?G.view:"home"):"name";draw(true);return;}
     G.view="boot";draw(true);
-    fbBoot().then(function(A){G.api=A;G.uid=A.uid;return A.get("users/"+A.uid);}).then(function(u){G.name=(u&&u.name)||"";bdYears();G.view=G.name?"home":"name";presenceWatch();draw(true);})
+    fbBoot().then(function(A){G.api=A;G.uid=A.uid;acHook(A);acMe();return A.get("users/"+A.uid).then(function(u){return syncPull().then(function(){return u;},function(){return u;});});}).then(function(u){G.name=(u&&u.name)||"";bdYears();G.view=G.name?"home":"name";presenceWatch();draw(true);})
       .catch(function(){G.view="off";draw(true);});
   }
   igHooks.enter=function(){igHooks.pending="";PR.last="";enter();if(G.api)presenceWatch();};
-  igHooks.leave=function(){stopAll();presenceLeave();PR.last="";};
+  igHooks.leave=function(){stView("");stFlush();stopAll();presenceLeave();PR.last="";};
   })();
 
   /* ---- references ---- */
@@ -4572,6 +4677,11 @@ h2.sec:first-child{margin-top:0}
     ["Centor (McIsaac)","Strep throat","https://www.mdcalc.com/calc/104/centor-score-modified-mcisaac-strep-pharyngitis"],
     ["FRAX","10-year fracture risk","https://www.fraxplus.org/calculation-tool"]
   ];
+  /* count Shelf link clicks on this device only; IGLOO hands the totals in later (the Shelf itself never connects anywhere) */
+  var STQM=null;
+  document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("#p-sources a[href^='http']");if(!l)return;
+    if(!STQM){STQM={};REFS.forEach(function(r){STQM[href(r)]=r.id;if(r.alt)STQM[r.alt]=r.id+"_backup";});XCALCS.forEach(function(c){STQM[c[2]]="calc_"+c[0];});}
+    var id=STQM[l.getAttribute("href")]||"custom";try{var q=JSON.parse(localStorage.getItem("iceberg.stq")||"{}")||{};q[id]=(q[id]||0)+1;localStorage.setItem("iceberg.stq",JSON.stringify(q));}catch(x){}},true);
   function scBlock(){return '<h2 class="sec scsec">Scores &amp; calculators</h2><div class="sctiles" role="list">'+XCALCS.map(function(c){
       return '<a class="sctile" role="listitem" href="'+c[2]+'" target="_blank" rel="noopener"><span class="scn">'+c[0]+'<span class="sca" aria-hidden="true">↗</span></span><span class="scdd">'+c[1]+'</span></a>';}).join("")+'</div>';}
   function drawRefs(){
