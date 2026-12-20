@@ -4659,12 +4659,7 @@ h2.sec:first-child{margin-top:0}
       return Promise.all([A.range("st",from,to),A.get("reports")]).then(function(r){SV.data=r[0]||{};SV.rp=r[1]||{};if(G.view==="stats")draw(true);},function(){fail("rules");});
     },function(){fail("rules");});}
   function svView(){var top='<div class="cw-top"><button class="ig-link" data-a="back">‹ Games</button><span class="lbl" style="margin:0">Stats · last 30 days</span><button class="ig-link" data-a="svload" style="margin-left:auto">Refresh</button></div>';
-    if(SV.err){var me=acMe()||{},w=SV.why||"",msg=w==="noentry"?'No admin entry for this ID yet. In Firebase, under <b>admin</b>, the name must be exactly the ID below and the value <b>true</b>.':
-        /^badvalue/.test(w)?'Found your admin entry, but its value is '+esc2(w.slice(9))+'. Change it to <b>true</b>.':
-        'Your admin entry is there, but the database still blocks it. Publish the new rules in Firebase (Realtime Database → Rules → paste → Publish).';
-      return top+'<div class="qcard"><p style="margin:0 0 6px">Only the site owner can see this.</p><p class="dim" style="margin:0 0 8px">'+msg+'</p>'+
-        '<p style="margin:0 0 4px">Your ID: <code id="sv-uid">'+esc2(G.uid)+'</code> <button class="ig-link" data-a="svcopy">Copy</button></p>'+
-        '<p class="dim" style="margin:0">'+(me.anon===false?'Signed in as '+esc2(me.email||"Google account")+'.':'Not signed in. Sign in first (bottom of the IGLOO home page), then come back, because signing in can change your ID.')+'</p></div>';}
+    if(SV.err)return top+'<div class="qcard"><p style="margin:0 0 6px">Only the site owner can see this.</p><p style="margin:0">ID: <code>'+esc2(G.uid)+'</code> <button class="ig-link" data-a="svcopy">Copy</button></p></div>';
     if(!SV.data)return top+'<p class="hintline">Loading…</p>';
     var D=SV.data,days=Object.keys(D).sort(),tot=function(k){return days.reduce(function(a,d){return a+(+(D[d]||{})[k]||0);},0);},
       pre=function(px){var o={};days.forEach(function(d){Object.keys(D[d]||{}).forEach(function(k){if(k.indexOf(px)===0){var n=k.slice(px.length);o[n]=(o[n]||0)+(+D[d][k]||0);}});});return o;},
