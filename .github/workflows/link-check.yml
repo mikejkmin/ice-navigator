@@ -1,0 +1,40 @@
+# Checks every link in index.html on the 1st of each month and opens an issue listing the broken ones.
+# You can also run it any time from the Actions tab (Link check > Run workflow).
+name: Link check
+on:
+  schedule:
+    - cron: "17 14 1 * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull out the links
+        run: |
+          grep -oE 'https?://[^"'"'"' <>\\`]+' index.html \
+            | sed -E 's/[),.;]+$//' \
+            | grep -vE 'gstatic\.com|googleapis\.com|firebaseio\.com|firebaseapp\.com|w3\.org|github\.io/ice-navigator|localhost|example\.com|cdnjs|jsdelivr' \
+            | sort -u > links.txt
+          wc -l links.txt
+      - name: Check them
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 30 --max-retries 2
+            --accept 200..=299,401,403,429,999
+            --user-agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+            links.txt
+          output: lychee-report.md
+          fail: false
+      - name: Open an issue if anything is broken
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links on ICEberg
+          content-filepath: lychee-report.md
+          labels: links
