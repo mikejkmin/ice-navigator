@@ -534,7 +534,7 @@
 .cres{appearance:none;border:0;border-bottom:1px solid var(--rule);background:none;font:inherit;color:var(--ink);cursor:pointer;width:100%;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:10px 2px}.cres b{font-size:1.0625rem}.cres span{grid-column:1;color:var(--ink-2);font-size:.9375rem}.cres i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:var(--ink-3)}.cres:hover b{color:var(--accent)}
 .pc-b{display:inline-block;margin-left:10px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:700 .75rem/1.2 var(--ui);vertical-align:3px}
 .pc h3:focus{outline:none}.pc h4{margin:0 0 4px;font-size:.8125rem;font-weight:700;color:var(--ink-2)}.pc p{margin:0}.pc p.pt-f{margin:14px 0 0}.pc ul{margin:0;padding-left:18px}.pc li{margin:0 0 2px}
-.pc-p{text-align:center}.pc-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px auto 0;max-width:30rem}
+.pc-p{text-align:center}.pc-g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 auto;max-width:46rem}.pc-y1{display:flex;justify-content:space-between;align-items:baseline;margin:20px auto 8px;max-width:46rem}.pc-y1 h4{margin:0;font-size:.9375rem}.pc-y1 .ig-link{font-size:.875rem}.pc .pc-x{min-height:1.2rem;margin-top:10px}
 .pc-g button{appearance:none;font:600 1rem/1.25 var(--ui);color:var(--ink);background:var(--screen);border:1px solid var(--rule-2);border-radius:14px;padding:16px 12px;cursor:pointer}
 .pc-g button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}.pc-g button:disabled,.pc .btn:disabled{opacity:.45;cursor:default}
 .pc .pc-e{margin-top:14px;color:#b3261e}[data-theme="dark"] .pc .pc-e{color:#ff9a8c}.pc-z{text-align:center;padding:60px 0;color:var(--ink-2)}
@@ -550,11 +550,12 @@
 .pc-d{padding:12px 0;border-top:1px solid var(--rule);font-size:.9375rem;line-height:1.42}.pc-h+.pc-d{border-top:0}.pc-d label{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:10px;cursor:pointer}.pc-d input{width:1.15rem;height:1.15rem;margin:2px 0 0;accent-color:var(--accent)}.pc-d p{margin:5px 0 0 calc(1.25rem + 10px)}
 .pc .pc-l{font-size:.8125rem;color:var(--ink-2)}.pc-l em{font-style:normal;font-weight:700;margin-right:4px}.pc-l em.high{color:#b3261e}[data-theme="dark"] .pc-l em.high{color:#ff9a8c}.pc-l em.medium{color:var(--ink)}.pc-l a{color:var(--accent)}
 .pc .pc-w{margin:20px 0 0;text-align:center;font-size:.8125rem;color:var(--ink-2)}
+.foot a{color:var(--accent)}
 .pc-1{max-width:44rem;margin:0 auto}.pc-k{display:flex;gap:8px;margin:0 0 14px}.pc-k button{appearance:none;width:2.4rem;height:2.4rem;border-radius:50%;border:0;background:var(--screen-2);color:var(--ink);font:700 .9375rem/1 var(--ui);cursor:pointer}.pc-k button[aria-pressed="true"]{background:var(--accent);color:var(--screen)}
 .pc .pc-q{font-size:1.1875rem;line-height:1.4;font-weight:600;margin:0 0 16px}.pc-o{background:var(--screen-2);border-radius:14px;padding:11px 15px;margin:0 0 16px}.pc-o p{white-space:pre-line;overflow-wrap:anywhere}
 .pc-f{display:block;margin:0 0 12px}.pc-a{padding:11px 0;border-top:1px solid var(--rule);line-height:1.42}.pc .yo{white-space:pre-line;color:var(--ink-2);margin:0 0 6px}.yo span{font-weight:700;font-size:.8125rem;margin-right:8px}.pc-a .an{background:var(--accent-soft);border-radius:12px;padding:9px 14px}
 @media (min-width:861px) and (min-height:700px){.pc-s.st{position:sticky;top:16px}}
-@media (max-width:860px){.pt-seg button{white-space:nowrap}.pcm,.pcm tbody,.pcm tr,.pcm th,.pcm td{display:block;width:auto!important}.pcm tr{padding:7px 0;border-top:1px solid var(--rule)}.pcm tr:first-child{border-top:0}.pc-ch .pcm th,.pc-ch .pcm td{border:0;padding:0}.pc-2{grid-template-columns:minmax(0,1fr);gap:22px}.pt-seg button{padding-left:13px;padding-right:13px}.pc-t h3{font-size:1.25rem}.pc-ch{padding:14px 15px;font-size:1rem}.pc-d,.pc-y{font-size:1rem}.pc .pt-n .btn{width:100%;min-height:48px;font-size:1rem;margin-bottom:8px}.pc .ig-link{min-height:44px}.pc-m li{grid-template-columns:1.1rem minmax(0,1fr) 2.75rem}.pc-m button,.pc-k button{height:2.75rem}.pc-k button{width:2.75rem}}
+@media (max-width:860px){.pc-g{grid-template-columns:1fr 1fr}.pc-g button{padding:13px 8px}.pc-y1{margin:12px auto 2px;align-items:center}.pt-seg button{white-space:nowrap}.pcm,.pcm tbody,.pcm tr,.pcm th,.pcm td{display:block;width:auto!important}.pcm tr{padding:7px 0;border-top:1px solid var(--rule)}.pcm tr:first-child{border-top:0}.pc-ch .pcm th,.pc-ch .pcm td{border:0;padding:0}.pc-2{grid-template-columns:minmax(0,1fr);gap:22px}.pt-seg button{padding-left:13px;padding-right:13px}.pc-t h3{font-size:1.25rem}.pc-ch{padding:14px 15px;font-size:1rem}.pc-d,.pc-y{font-size:1rem}.pc .pt-n .btn{width:100%;min-height:48px;font-size:1rem;margin-bottom:8px}.pc .ig-link{min-height:44px}.pc-m li{grid-template-columns:1.1rem minmax(0,1fr) 2.75rem}.pc-m button,.pc-k button{height:2.75rem}.pc-k button{width:2.75rem}}
 @media (max-width:460px){.pt-seg button{padding-left:9px;padding-right:9px;font-size:.9375rem}}
 .rvw{overflow-x:auto}.rvw table{width:100%;border-collapse:collapse;font-size:.9063rem}.rvw td{padding:8px 14px 8px 0;border-top:1px solid var(--rule);vertical-align:top}.rvw td:first-child{white-space:nowrap}.rvw code{font-size:.8125rem;color:var(--ink-3)}
 </style>
@@ -1507,7 +1508,10 @@ h2.sec:first-child{margin-top:0}
     shell.classList.toggle("wide",wide);
     foot.style.maxWidth=wide?"54rem":"34rem";
     yrBtn.hidden=(name!=="home"&&name!=="fdl");
-    var ft=document.getElementById("foot");if(ft){ft.hidden=(name==="about");ft.textContent=(name==="ice"||name==="cases"||name==="stations")?"Made by Mike Min and Jay Dorani":"Made by Mike Min";}
+    var ft=document.getElementById("foot");if(ft){ft.hidden=(name==="about");ft.innerHTML=
+      name==="ice"&&ixP==="cases/practice"?'Made by Mike Min in collaboration with <a href="https://mikejkmin.github.io/ubcpharmacyaiclub/" target="_blank" rel="noopener noreferrer">UBC Pharmacy AI Club</a>, powered by IceBox<br>There may be mistakes.':
+      name==="ice"?"Made by Mike Min and Jay Dorani":
+      name==="sources"?"Made by Mike Min and Taylor Ko":"Made by Mike Min";}
     if(name==="fdl"&&typeof drawFdl==="function")drawFdl();
     if(prevPage==="igloo"&&name!=="igloo"&&igHooks.leave)igHooks.leave();
     if(name==="igloo"&&igHooks.enter)igHooks.enter();
@@ -1969,28 +1973,51 @@ h2.sec:first-child{margin-top:0}
 
   /* ---- Practice cases. The patients and answers come from icebox-engine.js and icebox-packs.js (made in IceBox).
      Nothing clinical is written here. To offer another condition, add it to PCC once IceBox has DTPs for it. ---- */
-  var PCC=[["hf","Heart failure"],["af","Atrial fibrillation"],["copd","COPD"],["lipids","High cholesterol"]],PCMAX=3,PCN=3,PCLIM={af:2,lipids:1};
+  /* id in IceBox, name on the button, year */
+  var PCC=[["uti","UTI",1],["strep","Strep throat",1],["backPain","Low back pain",1],["iron","Iron deficiency",1],["acne","Acne",1],["coldSore","Cold sores",1],["shingles","Shingles",1],
+    ["hf","Heart failure",2],["af","Atrial fibrillation",2],["copd","COPD",2],["lipids","High cholesterol",2]];
+  /* most conditions in one case, DTPs in one case, and fewer DTPs for these when they are picked alone */
+  var PCMAX=3,PCN=3,PCLIM={af:2,lipids:1,uti:2,strep:2,backPain:2,iron:2,acne:2,coldSore:2,shingles:2};
+  function pcN(ids){return Math.min(PCN,ids.length===1&&PCLIM[ids[0]]||PCN);}
+  function pcY1(id){return PCC.some(function(c){return c[0]===id&&c[2]===1;});}
   var PCF=[["goals","Goals"],["rec","Recommendation"],["alt","Alternative"],["why","Why"],["mon","Monitoring"]];
   var PC={sel:[],c:null,step:"open",pick:false,busy:false,err:"",mine:["","",""],notes:"",got:{},k:0,plan:{},shown:{}},PCSAVE=["sel","seed","ids","sig","step","mine","notes","got","k","plan","shown"];
   function pcSave(){var o={};PCSAVE.forEach(function(k){o[k]=PC[k];});try{S.set("nav.ice.case",JSON.stringify(o));}catch(e){}}
   function pcSig(c){return c.dtps.map(function(d){return d.id;}).join()+"|"+c.chart.who+c.chart.age;}
   function pcScript(src,ok,no){var s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=function(){s.remove();no();};document.head.appendChild(s);}
-  function pcLoad(then){
-    if(window.PackEngine&&PackEngine.makeCase&&window.IcePacks)return then();
-    var no=function(){PC.busy=false;PC.pick=true;PC.err="Practice cases didn’t load. Check your internet and try again.";pcShow();};
-    pcScript("icebox-engine.js",function(){pcScript("icebox-packs.js",function(){if(window.PackEngine&&PackEngine.makeCase&&window.IcePacks)then();else no();},no);},no);}
+  function pcReady(){return !!(window.PackEngine&&PackEngine.makeCase&&window.IcePacks);}
+  /* both files load once, however many times this is called. "quiet" = getting ready in the background, so no error is shown */
+  var PCQ=null;
+  function pcLoad(then,quiet){
+    if(pcReady())return then();
+    var no=function(){if(quiet)return;PC.busy=false;PC.pick=true;PC.err="Practice cases didn’t load. Check your internet and try again.";pcShow();};
+    if(PCQ){PCQ.push([then,no]);return;}
+    PCQ=[[then,no]];
+    var end=function(){var q=PCQ,i=pcReady()?0:1;PCQ=null;q.forEach(function(x){x[i]();});};
+    pcScript("icebox-engine.js",function(){pcScript("icebox-packs.js",end,end);},end);}
+  /* why these can't share a patient, or "" */
+  function pcNo(ids){try{return pcReady()&&PackEngine.cannotMix&&ids.length>1?PackEngine.cannotMix(IcePacks,ids)||"":"";}catch(e){return "";}}
   function pcMake(ids,seed){
-    var n=Math.min(PCN,ids.length===1&&PCLIM[ids[0]]||PCN),c=null;
+    var n=pcN(ids),c=null;
     for(var i=0;i<6;i++){c=PackEngine.makeCase(IcePacks,ids,n,seed+i);if(c.chart&&c.dtps.length)return c;}
     return null;}
   function pcNew(ids){
     PC.busy=true;PC.pick=false;PC.err="";pcShow();
     setTimeout(function(){pcLoad(function(){
+      if(pcNo(ids)){PC.busy=false;PC.pick=true;PC.err="Those can’t be in the same patient. Take one off.";pcShow();return;}
       var c=null;try{c=pcMake(ids,Math.floor(Math.random()*1e9));}catch(e){if(window.console)console.warn(e);}
       PC.busy=false;
       if(!c){PC.err="Couldn’t make that case. Try again.";PC.pick=true;pcShow();return;}
       PC.c=c;PC.seed=c.seed;PC.ids=c.conditions;PC.sig=pcSig(c);PC.step="open";PC.mine=["","",""];PC.notes="";PC.got={};PC.k=0;PC.plan={};PC.shown={};
       pcSave();pcShow(1);});},30);}
+  /* Year 1: 1 or 2 topics that can share a patient. Year 2: 2 or 3 conditions. */
+  function pcAny(y){
+    PC.busy=true;PC.pick=false;PC.err="";pcShow();
+    pcLoad(function(){
+      var L=PCC.filter(function(c){return c[2]===y;}).map(function(c){return c[0];}),i,j,t,n=y+Math.floor(Math.random()*2),out=[];
+      for(i=L.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=L[i];L[i]=L[j];L[j]=t;}
+      L.forEach(function(x){if(out.length<n&&!pcNo(out.concat(x)))out.push(x);});
+      PC.sel=out;pcNew(out.slice());});}
   /* a damaged save is skipped piece by piece, so it can never blank the page */
   function pcOk(k,v){
     var str=function(x){return typeof x==="string";};
@@ -2006,7 +2033,7 @@ h2.sec:first-child{margin-top:0}
     var o=null;try{o=JSON.parse(S.get("nav.ice.case",""));}catch(e){}
     PC.tried=true;if(!o||!Array.isArray(o.ids))return false;
     PC.busy=true;setTimeout(function(){pcLoad(function(){
-      PC.busy=false;try{var c=PackEngine.makeCase(IcePacks,o.ids,Math.min(PCN,o.ids.length===1&&PCLIM[o.ids[0]]||PCN),o.seed);
+      PC.busy=false;try{var c=PackEngine.makeCase(IcePacks,o.ids,pcN(o.ids),o.seed);
         if(c.chart&&pcSig(c)===o.sig){PCSAVE.forEach(function(k){if(pcOk(k,o[k]))PC[k]=o[k];});PC.c=c;}}catch(e){}
       pcShow();});},0);return true;}
   function pcU(t){return esc(String(t).replace(/umol/g,"µmol").replace(/\/uL/g,"/µL").replace(/m2\b/g,"m²"));}
@@ -2015,18 +2042,20 @@ h2.sec:first-child{margin-top:0}
   function pcSec(t,b,c){return '<section class="'+(c||"")+'"><h4>'+t+'</h4>'+b+'</section>';}
   function pcUL(a){return '<ul>'+a.map(function(x){return '<li>'+pcU(x)+'</li>';}).join("")+'</ul>';}
   function pcChart(){
-    var h=PC.c.chart;
-    return '<div class="pc-ch">'+pcSec("Conditions",'<p>'+h.conditions.map(pcU).join(", ")+'</p>')+
+    var h=PC.c.chart,y=PC.c.conditions.filter(pcY1).length; /* the first lines are what the patient says, one for each Year 1 topic */
+    return '<div class="pc-ch">'+(y?pcSec("Why they came in",pcUL(h.history.slice(0,y))):"")+pcSec("Conditions",'<p>'+h.conditions.map(pcU).join(", ")+'</p>')+
       pcSec("Medicines",h.meds.length?'<table class="pcm">'+h.meds.map(function(m){return '<tr><th scope="row">'+pcU(m.name.charAt(0).toUpperCase()+m.name.slice(1))+'</th><td>'+pcU(m.dose)+(m["for"]?'<i>For '+pcU(m["for"])+'</i>':"")+'</td></tr>';}).join("")+'</table>':'<p>None</p>')+
-      pcSec("Allergies",'<p>'+h.allergies.map(pcU).join(", ")+'</p>')+pcSec("History",pcUL(h.history))+
+      pcSec("Allergies",'<p>'+h.allergies.map(pcU).join(", ")+'</p>')+pcSec("History",pcUL(h.history.slice(y)))+
       pcSec("Vitals and labs",'<table class="pcl">'+h.vitals.concat(h.labs).map(function(r){return '<tr><th scope="row">'+pcU(r.label)+'</th><td>'+pcU(r.value)+' <small>'+pcU(r.unit)+'</small></td><td>'+(r.normal?pcU(r.normal):"")+'</td></tr>';}).join("")+'</table>')+'</div>';}
   function pcTop(){return '<div class="pc-t"><h3 tabindex="-1">'+pcU(pcWho())+PCB+'</h3><button class="ig-link" data-pc="pick">New case</button></div>';}
   function pcPick(){
-    var full=PC.sel.length>=PCMAX;
-    return '<div class="pt-c pc-p"><h3 tabindex="-1">Practice case'+PCB+'</h3><p>Pick 1 to '+PCMAX+' conditions. You get a new patient every time.</p><div class="pc-g">'+
-      PCC.map(function(x){var on=PC.sel.indexOf(x[0])>-1;return '<button data-pcs="'+x[0]+'" aria-pressed="'+on+'"'+(!on&&full?" disabled":"")+'>'+x[1]+'</button>';}).join("")+'</div>'+
+    var full=PC.sel.length>=PCMAX,mix=false,G=function(y){return '<div class="pc-y1"><h4>Year '+y+'</h4><button class="ig-link" data-pcy="'+y+'">Pick for me</button></div><div class="pc-g">'+
+      PCC.filter(function(x){return x[2]===y;}).map(function(x){var on=PC.sel.indexOf(x[0])>-1,no=!on&&!full&&pcNo(PC.sel.concat(x[0]));if(no)mix=true;
+        return '<button data-pcs="'+x[0]+'" aria-pressed="'+on+'"'+(!on&&(full||no)?" disabled":"")+'>'+x[1]+'</button>';}).join("")+'</div>';},g=G(1)+G(2);
+    return '<div class="pt-c pc-p"><h3 tabindex="-1">Practice case'+PCB+'</h3><p>Pick 1 to '+PCMAX+', from either year. You get a new patient every time.</p>'+g+
+      '<p class="pc-h pc-x">'+(mix?"The faded ones can’t share a patient with your pick.":"")+'</p>'+
       (PC.err?'<p class="pc-e" role="alert">'+PC.err+'</p>':"")+
-      '<div class="pt-n"><button class="btn primary" data-pc="new"'+(PC.sel.length?"":" disabled")+'>Start</button> <button class="btn" data-pc="any">Pick for me</button></div>'+(PC.c?'<p class="pt-f"><button class="ig-link" data-pc="resume">Back to '+pcU(PC.c.chart.who)+'’s case</button></p>':"")+'</div>';}
+      '<div class="pt-n"><button class="btn primary" data-pc="new"'+(PC.sel.length?"":" disabled")+'>Start</button></div>'+(PC.c?'<p class="pt-f"><button class="ig-link" data-pc="resume">Back to '+pcU(PC.c.chart.who)+'’s case</button></p>':"")+'</div>';}
   function pcOpen(){
     var side,D=PC.c.dtps;
     if(PC.step==="open")side='<h4>Your DTPs, most urgent first</h4><ol class="pc-m">'+PC.mine.map(function(t,i){return '<li><textarea rows="2" data-pcm="'+i+'" aria-label="DTP '+(i+1)+'">'+esc(t)+'</textarea><button data-pcu="'+i+'" aria-label="Move DTP '+(i+1)+' up"'+(i?"":" disabled")+'>↑</button></li>';}).join("")+'</ol><button class="ig-link" data-pc="add">Add another</button>'+
@@ -2053,6 +2082,7 @@ h2.sec:first-child{margin-top:0}
     if(ixP!=="cases/practice")return;
     title.textContent="Cases";
     if(!PC.c&&!PC.busy&&!PC.tried)pcBack();
+    if(!pcReady()&&!PCQ&&!PC.warm){PC.warm=1;pcLoad(function(){if(PC.sel.length&&!PC.busy&&(PC.pick||!PC.c))pcShow();},true);}
     var h=HALF.cases,el=document.getElementById("ixbody");
     el.innerHTML='<div class="pc">'+ptTop("cases",h[2])+(PC.busy?'<p class="pc-z" role="status">Making a patient…</p>':!PC.c||PC.pick?pcPick():PC.step==="closed"?pcClosed():pcOpen())+'</div>';
     if(focus){var f=el.querySelector("h3");if(f)f.focus({preventScroll:true});window.scrollTo(0,0);}}
@@ -2063,13 +2093,13 @@ h2.sec:first-child{margin-top:0}
     else if(a("data-pcg")){if(t.checked)PC.got[a("data-pcg")]=1;else delete PC.got[a("data-pcg")];document.getElementById("pcg").textContent=Object.keys(PC.got).length+" of "+PC.c.dtps.length;}else return;
     pcSave();});
   document.getElementById("p-ice").addEventListener("click",function(e){
-    var b=e.target.closest("[data-pc],[data-pcs],[data-pcu],[data-pck]");if(!b)return;
+    var b=e.target.closest("[data-pc],[data-pcs],[data-pcu],[data-pck],[data-pcy]");if(!b)return;
     var a=b.getAttribute("data-pc"),s=b.getAttribute("data-pcs"),u=b.getAttribute("data-pcu"),k=b.getAttribute("data-pck"),i;
     if(s){i=PC.sel.indexOf(s);if(i>-1)PC.sel.splice(i,1);else if(PC.sel.length<PCMAX)PC.sel.push(s);PC.err="";pcShow();document.querySelector('[data-pcs="'+s+'"]').focus();return;}
     if(u!=null){i=+u;var x=PC.mine[i];PC.mine[i]=PC.mine[i-1];PC.mine[i-1]=x;pcSave();pcShow();document.querySelector('[data-pcm="'+(i-1)+'"]').focus();return;}
     if(k!=null){PC.k=+k;pcSave();pcShow(1);return;}
+    if(b.hasAttribute("data-pcy")){pcAny(+b.getAttribute("data-pcy"));return;}
     if(a==="new"){pcNew(PC.sel.slice());return;}
-    if(a==="any"){var L=PCC.map(function(c){return c[0];}).sort(function(){return Math.random()-.5;}).slice(0,2+Math.floor(Math.random()*(PCMAX-1)));PC.sel=L;pcNew(L.slice());return;}
     if(a==="add"){PC.mine.push("");pcSave();pcShow();document.querySelector('[data-pcm="'+(PC.mine.length-1)+'"]').focus();return;}
     if(a==="pick"||a==="resume"){PC.pick=a==="pick";PC.err="";pcShow(1);return;}
     if(a==="show"){PC.shown[PC.c.dtps[PC.k].id]=1;}

@@ -343,7 +343,7 @@
     function any(list, next) { list = shuffle(list, rand); for (var i = 0; i < list.length; i++) { var r = next(list[i]); if (r) return r; } return null; }
 
     function solve(goals, st) {
-      if (!st || tries >= 60 || ++looks > 20000) return null;
+      if (!st || tries >= 60/*cases*/ / (opts.hurry || 1)/*end cases*/ || ++looks > 20000) return null;
       if (!goals.length) return finish(st);
       var g = goals[0], rest = goals.slice(1);
       return g.rule ? verdict(g, rest, st) : g.lines ? points(g, rest, st) : g.gates ? gate(g, rest, st) : truth(g, rest, st);
@@ -359,7 +359,8 @@
       var x = a[0], y = a[1], k = known(y);
       if (!k && known(x)) { k = known(x); x = y; op = FLIP[op]; } else if (k && known(x)) return OPS[op](known(x).v, k.v) === want ? solve(rest, st) : null;
       if (!k) return solve(rest, st);                                          // one variable against another: left to chance, and checked at the end
-      if (x.rule) return any(verdicts(rule(pack, x.rule)).filter(function (v) { return (v === k.v) === want; }), function (v) { return solve([{ rule: x.rule, then: v }].concat(rest), st); });
+/*cases*/      if (x.condition) return OPS[op](ids.indexOf(x.condition) >= 0, k.v) === want ? solve(rest, st) : null;           // "does not have this condition"
+/*end cases*/      if (x.rule) return any(verdicts(rule(pack, x.rule)).filter(function (v) { return (v === k.v) === want; }), function (v) { return solve([{ rule: x.rule, then: v }].concat(rest), st); });
       function limit(name) { var c = { 'var': x.var, by: by }; c[name] = k.v; return c; }
       if (x.var === 'score') {
         var ways = op !== '==' ? [limit(AS[op][want ? 0 : 1])] : want ? [{ atLeast: k.v, atMost: k.v }] : [limit('below'), limit('above')];
@@ -461,6 +462,12 @@
       });
     });
 /*cases*/    packs.forEach(function (p) { if (!p.chart) return; if (out.chart) problems.push('only one pack may have a "chart" table'); else out.chart = JSON.parse(JSON.stringify(p.chart)); });
+    // chart.with adds details to a condition for full cases only, so the quick questions on the club site stay as they are.
+    var extra = (out.chart || {})['with'] || {}; Object.keys(extra).forEach(function (id) {
+      var c = out.conditions[id], x = extra[id]; if (!c) return problems.push('chart.with names a condition that is not here: ' + id);
+      Object.keys(x.vars || {}).forEach(function (n) { c.vars[n] = Object.assign({}, c.vars[n], x.vars[n]); });
+      ['meds', 'mayTake'].forEach(function (k) { if (x[k]) c[k] = (c[k] || []).concat(x[k]); });
+    });
 /*end cases*/    var info = packs.map(function (p) { return p.pack || {}; });
     out.pack = { id: packs.map(name).join('+'), title: info.map(function (p) { return p.title; }).join(' + '), version: info.map(function (p) { return p.version; }).join('+'), madeFrom: info.map(function (p) { return { id: p.id, version: p.version, reviewedBy: p.reviewedBy || [] }; }) };
     return { pack: problems.length ? null : out, problems: problems };
@@ -734,8 +741,12 @@
   }
   function chartOf(pack, p, meds, who, seed) {
     var C = pack.chart, v = p.vars, seen = {}, c = { who: who, age: v.age, sex: v.sex, weight: v.weight, conditions: [], meds: meds, allergies: [], history: [], vitals: [], labs: [] };
-    p.conditions.forEach(function (id) { if (!pack.conditions[id].baseline) c.conditions.push(pack.conditions[id].label); });
-    (C.conditions || []).forEach(function (x) { if (yes(pack, x.when, p)) c.conditions.push(x.text); });
+    p.conditions.forEach(function (id) {
+      if (pack.conditions[id].baseline) return; if (!own(C.complaints || {}, id)) return c.conditions.push(pack.conditions[id].label);
+      c.history.push(fill(pack, first(pack, C.complaints[id], p).text, p, { sum: '' }));                                 // what the patient says, not the diagnosis
+    });
+    (C.conditions || []).forEach(function (x) { if (yes(pack, x.when, p) && c.conditions.indexOf(x.text) < 0) c.conditions.push(x.text); });
+    if (!c.conditions.length) c.conditions.push('No long-term conditions');
     var al = C.allergies.filter(function (x) { return x.must && yes(pack, x.when, p); }), any = C.allergies.filter(function (x) { return !x.must; });
     c.allergies = al.length ? al.map(function (x) { return x.text; }) : [any[Math.floor(stream(seed, 'allergy')() * any.length)].text];
     C.show.forEach(function (x) {
@@ -764,10 +775,18 @@
     });
     return out;
   }
+  // Why these conditions cannot share one patient, or '' when they can. For greying out a choice before a case is made.
+  function cannotMix(pack, ids) {
+    var both = function (a, b) { return ids.indexOf(a) >= 0 && ids.indexOf(b) >= 0; }, why = '';
+    ((pack.chart || {}).apart || []).forEach(function (x) { if (both(x.pair[0], x.pair[1])) why = why || x.why; });
+    ids.forEach(function (a) { (pack.conditions[a].excludes || []).forEach(function (b) { if (ids.indexOf(b) >= 0) why = why || a + ' and ' + b + ' cannot be in the same patient'; }); });
+    return why;
+  }
   function makeCase(pack, ids, count, seed) {
     if (!pack.chart) throw new Error('This pack has no "chart" table');
     seed = seed == null ? 1 : seed; ids = ids.filter(function (x, i) { return ids.indexOf(x) === i; }).sort();
     ids.forEach(function (id) { if (!own(pack.conditions, id) || pack.conditions[id].baseline) throw new Error('No condition called "' + id + '"'); });
+    var no = cannotMix(pack, ids); if (no) return { ok: false, problems: [no], seed: seed, conditions: ids, chart: null, dtps: [], fine: [], planted: [] };
     var pool = plantable(pack, ids), best = null, C = pack.chart, who = initials(seed);
     if (!pool.length) return { ok: false, problems: ['No drug therapy problems are written yet for ' + ids.join(', ')], seed: seed, conditions: ids, chart: null, dtps: [], fine: [], planted: [] };
     for (var i = 0; i < 600; i++) {
@@ -775,7 +794,7 @@
       var s = seed + '|' + i, rand = stream(s, 'case'), used = {}, want = Math.max(0, count - (i % 3 === 2 ? 1 : 0) - (i % 7 === 6 ? 1 : 0));
       var wants = shuffle(pool, rand).filter(function (w) { if (used[w.rule]) return false; used[w.rule] = true; return true; }).slice(0, want);
       var all = wants.concat(ids.filter(function (c) { return own(C.steady || {}, c); }).map(function (c) { return { rule: C.steady[c] }; }));
-      var g = all.length ? search(pack, ids, all, { seed: s }).got : resolve(pack, ids, { seed: s }); if (!g || g.ok === false) continue;
+      var g = all.length ? search(pack, ids, all, { seed: s, hurry: 20 }).got : resolve(pack, ids, { seed: s }); if (!g || g.ok === false) continue;
       var p = JSON.parse(JSON.stringify(g.patient));
       (C.derive || []).forEach(function (d) { if (own(p.vars, d['var'])) p.vars[d['var']] = evaluate(pack, d.is, p); });
       if ((C.never || []).some(function (x) { return yes(pack, x.when, p); })) continue;
@@ -813,11 +832,12 @@
         if (!d.monitoring || d.monitoring.effect.length !== 2 || d.monitoring.safety.length !== 1) bad.push(at + ' needs 2 effect and 1 safety checks'); else d.monitoring.effect.concat(d.monitoring.safety).forEach(function (x) { words(at + ' monitoring', x); });
       });
     });
+    ((pack.chart || {}).apart || []).forEach(function (x) { if (!x.why || x.pair.some(function (c) { return !own(pack.conditions, c); })) bad.push('chart.apart has a pair that is not here, or no reason'); });
     ((pack.chart || {}).defer || []).forEach(function (x) { if (!own(pack.rules, x.rule) || (x.as && !(pack.rules[x.rule].dtp || {})[x.as])) bad.push('chart.defer points to something missing in ' + x.rule); });
     return bad;
   }
 /*end cases*/  var API = { resolve: resolve, plant: plant, ask: ask, introduce: introduce, merge: merge, applies: applies, fair: fair, evaluate: evaluate, detect: detect, asked: asked, explain: explain, options: options, total: total, verdicts: verdicts, shape: shape, check: check, FORMULAS: FORMULAS };
-/*cases*/  API.makeCase = makeCase; API.checkCases = checkCases;
+/*cases*/  API.makeCase = makeCase; API.cannotMix = cannotMix; API.checkCases = checkCases;
 /*end cases*/  root.PackEngine = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
